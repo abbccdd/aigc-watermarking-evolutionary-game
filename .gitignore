@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.npz
+.DS_Store
+Thumbs.db
+mpl-cache*/
+*.tmp
+*.log

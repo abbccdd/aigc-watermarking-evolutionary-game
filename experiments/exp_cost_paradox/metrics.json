@@ -1,0 +1,247 @@
+{
+  "analytic": {
+    "assertions": {
+      "face_regulator_independence": true,
+      "face_regulator_root": true,
+      "face_root_uniqueness_for_gain_0_to_40": true,
+      "face_platform_equilibrium": true,
+      "auditor_eigenvalue": true,
+      "critical_cost": true,
+      "transversality": true,
+      "adaptive_preserves_benchmark": true,
+      "zero_gain_recovers_baseline_at_arbitrary_states": true,
+      "adaptive_auditor_eigenvalue": true,
+      "mixed_branch_is_positive_below_critical_cost": true,
+      "nonzero_center_manifold_quadratic": true,
+      "complementary_modes_hurwitz_at_exchange": true,
+      "linear_feedback_infeasible_over_closed_cost_range": true,
+      "exact_adaptive_gain_infimum": true,
+      "chosen_gain_gives_strict_stability": true,
+      "illustrative_small_gains_fail": true,
+      "chosen_gain_covers_complete_sweep_range": true
+    },
+    "general_face_regulator_payoff_difference": "-C_g - L_g*x + L_g - S_a + k_p*x**2 - 9*k_p*x/5 + 4*k_p/5 - 16*x + 16",
+    "face_equilibrium_with_Cg_Sa_Lg_at_benchmark": [
+      "C_p/16 - M_p/16",
+      "4/5",
+      "0",
+      "1"
+    ],
+    "dependence_note": "The regulator root can shift when Cg, Sa, Lg change. Those effects are retained in the variable-parameter Sobol audit.",
+    "auditor_eigenvalue": "B/5 + C_a - (C_p/16 - M_p/16)*(F_a + S_a)",
+    "critical_cost_formula": "M_p + (16*B/5 + 16*C_a)/(F_a + S_a)",
+    "critical_cost_exact": "172/15",
+    "critical_cost": 11.466666666666667,
+    "benchmark_margin_fraction": 0.044444444444444446,
+    "auditor_slope": -0.75,
+    "transcritical": {
+      "mixed_branch_dCp_d_deficit_at_crossing": "-97/17",
+      "center_manifold_q_squared_coefficient": "-291/68",
+      "coordinate": "q=1-z on y=0",
+      "exchange": "The mixed branch has q>0 below the threshold and is locally stable there. The z=1 branch is locally stable above the threshold."
+    },
+    "remedy": {
+      "formula": "F_a + gamma_a*(1/2 - w)**2",
+      "benchmark_equilibrium": [
+        0.5,
+        0.8,
+        0.0,
+        1.0
+      ],
+      "interpretation": "A quadratic fine surcharge anchored at w=1/2. Implemented in both the regulator and auditor payoffs.",
+      "linear_feedback_necessary_open_gain_bounds": [
+        "80/3",
+        "880/39"
+      ],
+      "quadratic_gain_infimum_exact": "24*sqrt(21)/5 + 936/5",
+      "quadratic_gain_infimum": 209.19636333578802,
+      "strict_condition": "gamma_a must exceed the infimum. Equality gives a zero eigenvalue at the reported worst-case cost.",
+      "cost_at_infimum": 10.822020185321557,
+      "chosen_gain": 250,
+      "guarantee_cost_range": [
+        9.6,
+        14.4
+      ],
+      "candidate_endpoint_eigenvalues_at_Cp_9_6": {
+        "0": 1.4,
+        "15": 1.281875,
+        "20": 1.2425,
+        "250": -0.56875
+      }
+    }
+  },
+  "phase_map": {
+    "grid_shape": [
+      200,
+      200
+    ],
+    "horizon": 30.0,
+    "collapse_cutoff": 0.9,
+    "predicted_unstable_count": 21500,
+    "collapse_count": 17815,
+    "threshold_agreement_fraction": 0.907875,
+    "false_collapse_on_analytically_stable_side": 0,
+    "uncollapsed_on_analytically_unstable_side": 3685,
+    "single_crossing_rows": 102,
+    "median_empirical_minus_analytic_cost_across_single_crossing_rows": -0.5740583143826061,
+    "mean_z_by_analytic_side": [
+      0.6542169361112119,
+      0.9998068983442189
+    ],
+    "near_curve_and_far_accuracy": {
+      "within_0_5_cost": 0.4907257338375653,
+      "beyond_0_5_cost": 0.9751212006851104
+    },
+    "benchmark_critical_cost": 11.466666666666667,
+    "local_perturbation_check": {
+      "horizon": 2.0,
+      "initial_auditor_deficit": 1e-07,
+      "matching_signs": 40000
+    }
+  },
+  "sobol": {
+    "source": "outputs/data/sim_results.npz, exp5_inputs_A then exp5_inputs_B",
+    "sample_count": 8192,
+    "horizon": 15.0,
+    "initial_state": [
+      0.35,
+      0.65,
+      0.25,
+      0.75
+    ],
+    "collapse_cutoff": 0.9,
+    "baseline_terminal_xz_max_abs_error": 2.1649348980190553e-15,
+    "baseline": {
+      "collapse_count": 2425,
+      "collapse_rate": 0.2960205078125,
+      "positive_lambda_z_count": 3303,
+      "positive_lambda_z_rate": 0.4031982421875,
+      "mean_x": 0.8314772852238721,
+      "mean_z": 0.9121229379381035,
+      "max_lambda_z": 3.3441072410030035
+    },
+    "remedy": {
+      "collapse_count": 1160,
+      "collapse_rate": 0.1416015625,
+      "positive_lambda_z_count": 1817,
+      "positive_lambda_z_rate": 0.2218017578125,
+      "mean_x": 0.8145108962043147,
+      "mean_z": 0.9608798592965768,
+      "max_lambda_z": 1.7936732017593089
+    },
+    "net_collapse_reduction_count": 1265,
+    "collapse_reduction_percentage_points": 15.44189453125,
+    "relative_collapse_reduction": 0.5216494845360824,
+    "rescued_count": 1265,
+    "newly_collapsed_count": 0
+  },
+  "sweep": {
+    "points": 201,
+    "horizon": 40.0,
+    "late_window": [
+      30,
+      40
+    ],
+    "amplitude_definition": "Half the range of x in the late window",
+    "candidates": {
+      "baseline": {
+        "gamma": 0,
+        "collapse_count": 81,
+        "minimum_z": 0.10522657621577884,
+        "positive_lambda_count": 100,
+        "max_late_x_amplitude": 0.07553795128384228
+      },
+      "gamma_15": {
+        "gamma": 15,
+        "collapse_count": 83,
+        "minimum_z": 0.5052626448959987,
+        "positive_lambda_count": 99,
+        "max_late_x_amplitude": 0.00297105796105418
+      },
+      "gamma_20": {
+        "gamma": 20,
+        "collapse_count": 82,
+        "minimum_z": 0.5064606374238616,
+        "positive_lambda_count": 99,
+        "max_late_x_amplitude": 0.0010358056065929988
+      },
+      "remedy": {
+        "gamma": 250,
+        "collapse_count": 0,
+        "minimum_z": 0.9998609217946458,
+        "positive_lambda_count": 0,
+        "max_late_x_amplitude": 3.1801208472403975e-05
+      }
+    },
+    "grid_bracket_for_exact_eigenvalue_sign_change": [
+      11.465,
+      11.5
+    ],
+    "interpolated_finite_horizon_z_0_9_crossings": [
+      8.859692790064317,
+      8.882005083311647,
+      9.013303676810619,
+      9.018212073108709,
+      10.892378576777837
+    ],
+    "finite_horizon_crossings_minus_critical_cost": [
+      -2.60697387660235,
+      -2.58466158335502,
+      -2.453362989856048,
+      -2.4484545935579582,
+      -0.5742880898888298
+    ],
+    "long_horizon_diagnostic": {
+      "horizon": 400.0,
+      "collapse_count": 74,
+      "changed_collapse_flags_vs_T40": 9,
+      "max_late_x_amplitude": 0.16910554901640107
+    },
+    "near_equilibrium_auditor_growth_rates": [
+      0.07497186140931375,
+      0.007494959971109756,
+      0.0007456213051184347,
+      -0.0007542475620136845,
+      -0.007503718122371471,
+      -0.07500134380572426
+    ],
+    "near_equilibrium_test_costs": [
+      11.366666666666667,
+      11.456666666666667,
+      11.465666666666667,
+      11.467666666666666,
+      11.476666666666667,
+      11.566666666666666
+    ],
+    "terminal_wxz_and_amplitudes_source": "results.npz, sweep_*_terminal and sweep_*_amplitude"
+  },
+  "meta": {
+    "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+    "pytorch_version": "2.11.0+cu128",
+    "dtype": "float64",
+    "dt": 0.005,
+    "initial_state": [
+      0.35,
+      0.65,
+      0.25,
+      0.75
+    ],
+    "cuda_event_seconds_by_experiment": {
+      "baseline": 0.033534782409667965,
+      "gamma_15": 0.03653376007080078,
+      "gamma_20": 0.03660537719726562,
+      "remedy": 0.03680284881591797,
+      "local_crossing": 0.013674624443054199,
+      "baseline_long": 0.3340843505859375,
+      "map": 0.23083695983886718,
+      "map_local": 0.01529580783843994,
+      "sobol_baseline": 0.024388511657714843,
+      "sobol_remedy": 0.028571168899536134
+    },
+    "cuda_event_seconds_total": 0.7903281917572021,
+    "gpu_section_wall_seconds": 0.8629165999882389,
+    "peak_torch_allocated_bytes": 6080000,
+    "peak_torch_reserved_bytes": 23068672,
+    "seconds_through_computation": 1.6427897000103258
+  }
+}
