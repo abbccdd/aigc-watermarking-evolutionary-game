@@ -1,0 +1,35 @@
+\begin{table}[tbp]
+\centering
+\caption{Empirical watermark detection under attack with cluster-bootstrap $95\%$ confidence intervals ($B=2{,}000$ resamples by base text prompt or image).}
+\label{tab:v2-watermarks}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrcc@{}}
+\toprule
+Detector & Condition & $n_{\mathrm{base}}$ & FPR (\%) & AUC $[95\%\text{ CI}]$ & TPR (\%) $[95\%\text{ CI}]$ \\
+\midrule
+KGW & Clean & 416 & 0.96 & 1.0000 [1.0000, 1.0000] & 100.00 [100.00, 100.00] \\
+KGW & Delete 20\% & 416 & 0.72 & 0.9997 [0.9992, 1.0000] & 99.52 [98.80, 100.00] \\
+KGW & Delete 35\% & 416 & 0.96 & 0.9963 [0.9934, 0.9983] & 89.18 [74.04, 95.43] \\
+KGW & Replace 20\% & 416 & 0.96 & 0.9994 [0.9987, 0.9999] & 98.80 [96.39, 99.76] \\
+KGW & Replace 35\% & 416 & 0.48 & 0.9885 [0.9826, 0.9936] & 75.72 [61.54, 89.66] \\
+KGW & Paraphrase & 416 & 0.96 & 0.8209 [0.7907, 0.8500] & 20.91 [13.94, 36.06] \\
+Image FFT & Clean & 1500 & 1.00 & 1.0000 [1.0000, 1.0000] & 100.00 [100.00, 100.00] \\
+Image FFT & JPEG 70 & 1500 & 1.00 & 0.9999 [0.9998, 1.0000] & 99.93 [99.80, 100.00] \\
+Image FFT & JPEG 50 & 1500 & 1.00 & 0.9999 [0.9996, 1.0000] & 99.93 [99.80, 100.00] \\
+Image FFT & Crop 75\% & 1500 & 1.00 & 0.5021 [0.4983, 0.5055] & 0.87 [0.60, 1.40] \\
+Image FFT & Blur + noise & 1500 & 1.00 & 1.0000 [1.0000, 1.0000] & 100.00 [100.00, 100.00] \\
+Image FFT & Composite & 1500 & 1.00 & 0.5192 [0.5144, 0.5237] & 1.33 [0.60, 2.13] \\
+Image CNN & Clean & 1500 & 1.00 & 1.0000 [1.0000, 1.0000] & 100.00 [100.00, 100.00] \\
+Image CNN & JPEG 70 & 1500 & 1.00 & 0.9999 [0.9998, 1.0000] & 99.73 [99.40, 100.00] \\
+Image CNN & JPEG 50 & 1500 & 1.00 & 0.9995 [0.9993, 0.9998] & 99.00 [98.40, 99.53] \\
+Image CNN & Crop 75\% & 1500 & 1.00 & 0.4140 [0.4081, 0.4194] & 0.33 [0.07, 0.80] \\
+Image CNN & Blur + noise & 1500 & 1.00 & 1.0000 [1.0000, 1.0000] & 100.00 [100.00, 100.00] \\
+Image CNN & Composite & 1500 & 1.00 & 0.4941 [0.4875, 0.5008] & 1.40 [0.67, 1.87] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.98\linewidth}
+\footnotesize Each row evaluates matched attacked positives and negatives on $n_{\mathrm{base}}=416$ independent text prompts (KGW; $4{,}992$ repeated scores) or $n_{\mathrm{base}}=1{,}500$ held-out \texttt{Flowers102} natural images (FFT and CNN; $36{,}000$ repeated scores; $40{,}992$ total evaluations across $1{,}916$ independent base clusters). Cluster bootstrap resamples base items with replacement to preserve cross-attack and paired-modality dependence. Reported TPR maximizes empirical recall subject to $\mathrm{FPR}\le 1\%$.
+\end{minipage}
+\end{table}

@@ -1,0 +1,507 @@
+{
+  "version": "v2.3.0",
+  "generated_at": "2026-12-07 18:21:49",
+  "file_count": 100,
+  "files": [
+    {
+      "path": "CLAIM_LEDGER_v2_2.md",
+      "size": 5371,
+      "sha256": "c9a05ab49bdaafabb98eaacba980fce0c77daf2125ec988c4835cc1cfa0cde29"
+    },
+    {
+      "path": "outputs/cluster_bootstrap_and_minimax.json",
+      "size": 11437,
+      "sha256": "1f7c3bcb84fb9eb29f408bb105fa80091a0a37375af6a0e77c9077e4780a8183"
+    },
+    {
+      "path": "outputs/figures/fig0_system_architecture.pdf",
+      "size": 121287,
+      "sha256": "955d5c2fd4b5b1bcbc9c48e4c768b371e1da8cc2a6a743190cdc6e58cf6a828e"
+    },
+    {
+      "path": "outputs/figures/fig0_system_architecture.png",
+      "size": 158069,
+      "sha256": "27b8b50751614089c43afe4dcccdfd3c3abfd564161001af02cf18f56fa470f6"
+    },
+    {
+      "path": "outputs/figures/fig1_feasibility_and_wedge.pdf",
+      "size": 88457,
+      "sha256": "4a8760bc1b8a144a6e0ff72faf5fb3986938f7e2c512efaee876f15aa5e7eb35"
+    },
+    {
+      "path": "outputs/figures/fig1_feasibility_and_wedge.png",
+      "size": 203538,
+      "sha256": "667668ab2d51b0637cba2195e1fd3859a3ca1e31ccb76d9751351e54f50a86db"
+    },
+    {
+      "path": "outputs/figures/fig2_zero_delay_instability_and_basins.pdf",
+      "size": 58242,
+      "sha256": "59d6794b4282bdcb3f928d65635d7b27c04b8e35e3effb78b83385b7440fd122"
+    },
+    {
+      "path": "outputs/figures/fig2_zero_delay_instability_and_basins.png",
+      "size": 208324,
+      "sha256": "a49d3756d8014364e9ad050b0281df565d4306ebd4ff356f2b6a443561e3da20"
+    },
+    {
+      "path": "outputs/figures/fig3_xi_variance_and_tradeoff.pdf",
+      "size": 111014,
+      "sha256": "b36cee106b4d0930742472f0ca08c93bf330998d820a00cbfb87a01cd4079954"
+    },
+    {
+      "path": "outputs/figures/fig3_xi_variance_and_tradeoff.png",
+      "size": 311398,
+      "sha256": "9faf161e772e1c4a3e2e7956a7b1bffd91e7817731e22944c30b7c1f56f23f9e"
+    },
+    {
+      "path": "outputs/figures/fig5_empirical_mechanism_bridge.pdf",
+      "size": 56774,
+      "sha256": "328bec171082ec95ef603c353dcc6278fee04431cda81495429f00c80d47ac8a"
+    },
+    {
+      "path": "outputs/figures/fig5_empirical_mechanism_bridge.png",
+      "size": 155357,
+      "sha256": "6dac02174820bc956a58966d3bee56af52b20505fb9ea19aa413ecfcb74a12ac"
+    },
+    {
+      "path": "outputs/figures/fig8_multi_scramble_sobol_gsa.pdf",
+      "size": 66755,
+      "sha256": "4ac150464d8374506a307e3148efa98ee93e5f6581cb38922357154710146a4d"
+    },
+    {
+      "path": "outputs/figures/fig8_multi_scramble_sobol_gsa.png",
+      "size": 89848,
+      "sha256": "917a1af95e97ca3ee02dae3baadb79ab0bd51bb8c294bf519b13c5f7468f31d9"
+    },
+    {
+      "path": "outputs/figures/fig_t2_1_fisher_crlb_and_minimax.pdf",
+      "size": 98383,
+      "sha256": "ef5f9ffa9781fb34ac65a65cca3d53c55fa24d5e1ff80d314b654ab279042a81"
+    },
+    {
+      "path": "outputs/figures/fig_t2_1_fisher_crlb_and_minimax.png",
+      "size": 177418,
+      "sha256": "b29d4469c38e8e00337f3872c6646f0b5449120d4de58745038579722daae285"
+    },
+    {
+      "path": "outputs/figures/fig_t2_2_info_acquisition_and_phase_transition.pdf",
+      "size": 92573,
+      "sha256": "4abaf03c112174a555e380ea941e93f5251d31b1de2149b17fc87060cc5f934a"
+    },
+    {
+      "path": "outputs/figures/fig_t2_2_info_acquisition_and_phase_transition.png",
+      "size": 182296,
+      "sha256": "948da10b7816290a2ba4e12c9406650b1f080171036894325651197f55e13180"
+    },
+    {
+      "path": "outputs/figures/fig_t2_3_filter_phase_shift_hopf.pdf",
+      "size": 97392,
+      "sha256": "da71dbd89a267fc097d1f902ddcd58769bd2b85f08f1315166d7ac819c6b041f"
+    },
+    {
+      "path": "outputs/figures/fig_t2_3_filter_phase_shift_hopf.png",
+      "size": 213850,
+      "sha256": "c8179923b07579d26930a33d824663029b954210ba050842153c472f88408171"
+    },
+    {
+      "path": "outputs/figures/fig_t2_4_empirical_closedloop_benchmark.pdf",
+      "size": 85017,
+      "sha256": "33a459dc3ec882b1bb6e3331d43861ff08edf519a8f4d4beb2a6f714231654c7"
+    },
+    {
+      "path": "outputs/figures/fig_t2_4_empirical_closedloop_benchmark.png",
+      "size": 137043,
+      "sha256": "1d650a356ab33978787b0d7191ef121d902ab8d506a38ccd76c26712163afc90"
+    },
+    {
+      "path": "outputs/figures/fig_t2_5_minimal_resource_and_unified_switch.pdf",
+      "size": 68932,
+      "sha256": "245db9065e6eabbbe6982ec78ac76c636b555963dc0f6e3acc6f2f0bb96dd9b2"
+    },
+    {
+      "path": "outputs/figures/fig_t2_5_minimal_resource_and_unified_switch.png",
+      "size": 233377,
+      "sha256": "4cfaca0f60d33466641d30b4295153e312f49293e5d195c3a62230fc69a50727"
+    },
+    {
+      "path": "outputs/manuscript_v2_2_audit_report.json",
+      "size": 385,
+      "sha256": "b8b227056facfee9b8887d3e1140f77ffcf4fdb7b0956d8619059e555bda70d6"
+    },
+    {
+      "path": "outputs/module3_resource_theory.json",
+      "size": 152928,
+      "sha256": "2af3adf02ac626f9199073b854c868ec11b98c37fec8b410b1461d99a399e089"
+    },
+    {
+      "path": "outputs/module3_resource_theory.npz",
+      "size": 58871441,
+      "sha256": "c6a2d8ab8e42d67fc2b50970fa04710147a4d39b56fc001efe473e294ef2bacf"
+    },
+    {
+      "path": "outputs/t2_false_rate_counterfactual.json",
+      "size": 80877,
+      "sha256": "0511aab0a5c5ff0f005558e27087853200605102c4c3d5b97c496f08c0bcd35b"
+    },
+    {
+      "path": "outputs/t2_gpu_closedloop_arrays.npz",
+      "size": 158052115,
+      "sha256": "cfcb55ad0f9768d0b93c956899dc9d742ad4d3065730499e23b73b20abf73f59"
+    },
+    {
+      "path": "outputs/t2_gpu_closedloop_results.json",
+      "size": 835756,
+      "sha256": "5f0e109c523916d8cab17d130314c532575a0dde23f6a1d2aca11fb9f9e464e8"
+    },
+    {
+      "path": "outputs/t2_theory_arrays.npz",
+      "size": 182727,
+      "sha256": "388457450bd1f643270a16a299df6c8f743d325d701015d32597073badcc3a0b"
+    },
+    {
+      "path": "outputs/t2_theory_results.json",
+      "size": 127236,
+      "sha256": "946778a3e1d8302254d20d9b4d61cf013f46b8594e690a8db77321dc11216b03"
+    },
+    {
+      "path": "outputs/tables/t2_round1_to_round2_metrics.csv",
+      "size": 915228,
+      "sha256": "5b298243129b8ba333bb5085ff94d0a3d03d6326e008e9e5f9982ed7a5dd7fad"
+    },
+    {
+      "path": "outputs/tables/table1_parameters.tex",
+      "size": 2627,
+      "sha256": "1f019ef0d4f0ff81e8c01459385a887c1573db3b328e647e0a995c15c7535ff5"
+    },
+    {
+      "path": "outputs/tables/table2_empirical_watermarks_v22.tex",
+      "size": 2637,
+      "sha256": "85683f283475a9b2978ce6c30da81a840e8fe5ad76e6b5d2aafd2850b8620684"
+    },
+    {
+      "path": "outputs/tables/table4_results_summary.tex",
+      "size": 2038,
+      "sha256": "7e69b51018e3bf3013944cc7a6db9d1b9a42285a85ad8a03b8219707652e2886"
+    },
+    {
+      "path": "outputs/tables/table5_t2_deepening_summary.tex",
+      "size": 14521,
+      "sha256": "898ce5fe3480828f7307a86323fd8dcaecc034159b6f3db0ff18cc86c2da0a1d"
+    },
+    {
+      "path": "outputs/tables/table_welfare_robustness.tex",
+      "size": 2504,
+      "sha256": "c756a1c73bfa780d5ce2c2a85051fbd532a9cf3182497b8ea4c7002400a6fce1"
+    },
+    {
+      "path": "outputs/welfare_robustness.json",
+      "size": 13456,
+      "sha256": "ad6acb4cd023b2dfe77d8c709fa9839dde6fc0730681ce677c3a0029a6a0133d"
+    },
+    {
+      "path": "paper/main.pdf",
+      "size": 1686395,
+      "sha256": "09cfe88bd015e589b599d4fd528c88a69809acdd069c8476cd3227e7e953c878"
+    },
+    {
+      "path": "paper/main.tex",
+      "size": 139173,
+      "sha256": "8c32d8bd3500877dc94d4eb7931c18e73161580aeaa787838935518fa1769336"
+    },
+    {
+      "path": "paper/references.bib",
+      "size": 21284,
+      "sha256": "a2eb8378664627eb15126f49bbf1299e0373af159b86327290d86a822eb862ee"
+    },
+    {
+      "path": "paper/supplementary.pdf",
+      "size": 752159,
+      "sha256": "b99c50aa2ce51e19fbf8cff1286393395e57791c9df29c571e13221167f148fd"
+    },
+    {
+      "path": "paper/supplementary.tex",
+      "size": 15285,
+      "sha256": "c1c060db1b93978cb0241ef93eada0aab1ad371653446aab068c0f03d1dd3955"
+    },
+    {
+      "path": "PROMPTS/01_codex_t2_deepening_theory_and_gpu.md",
+      "size": 5696,
+      "sha256": "4f7fad8db8c492bb8ef1b955cb412504ac82065fd11e5ef9fb81b6864bdd309c"
+    },
+    {
+      "path": "PROMPTS/02_codex_t2_v21_alignment_and_endogenous_w.md",
+      "size": 7117,
+      "sha256": "0e97d34fd5fa9ce7c0c2c007b02a1edc75c099ccad2a642c1d037c860493b561"
+    },
+    {
+      "path": "PROMPTS/03_codex_module3_minimal_info_resource_theory.md",
+      "size": 8563,
+      "sha256": "1dc22dbfdbb90db7227146c9d174afa2d55b35015e2cc6b7ce3147a617d30325"
+    },
+    {
+      "path": "reviews/codex_module3_theory_audit.md",
+      "size": 16579,
+      "sha256": "13aba1b3756226404eb813aede65d3edb4886b42eb3f2369dd17c32e52cfeb6f"
+    },
+    {
+      "path": "reviews/codex_t2_deepening_audit.md",
+      "size": 12115,
+      "sha256": "299e56903ed322fa957bd77acebba713f3a8d291c3062ef4d8f7cab0b49e47f3"
+    },
+    {
+      "path": "reviews/compare_round1.py",
+      "size": 4466,
+      "sha256": "6e1fbda21700ad4db87acdd5b0aa90aa1c8067b473f67c6c0d7adbd7d1b153bb"
+    },
+    {
+      "path": "reviews/figure_qa/fig1_feasibility_and_wedge.alignment.json",
+      "size": 2865,
+      "sha256": "9ad7e2e4fbbb558151737120ecedb7b6fdb08ea232ea50426276fd9ac4df3afe"
+    },
+    {
+      "path": "reviews/figure_qa/fig2_zero_delay_instability_and_basins.alignment.json",
+      "size": 2097,
+      "sha256": "7b8f6b40fdbc12675ac419570358181a67ee72adda1da209e6484916da836b78"
+    },
+    {
+      "path": "reviews/figure_qa/fig3_xi_variance_and_tradeoff.alignment.json",
+      "size": 3962,
+      "sha256": "74fa0e1dd722d69948d619a7a6885b6dd4caf4fd837f2fea13a4bfebd738e0ca"
+    },
+    {
+      "path": "reviews/figure_qa/fig5_empirical_mechanism_bridge.alignment.json",
+      "size": 2855,
+      "sha256": "bc7b7e28db4e8b05dd6fcc50fec181eae7e28d7741bfa20e06a30f92da1a1b14"
+    },
+    {
+      "path": "reviews/figure_qa/fig8_multi_scramble_sobol_gsa.alignment.json",
+      "size": 2144,
+      "sha256": "61ebe0b6c6306c83763b4237648f0c5f09f2442ef5cee0a729e76aad0dcef0f6"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_1_fisher_crlb_and_minimax.alignment.json",
+      "size": 2489,
+      "sha256": "3b9a139766aad72e28e1c3bad352b050843a5e5cbf911134ad1a5f3d77992859"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_1_fisher_crlb_and_minimax.collision.json",
+      "size": 591,
+      "sha256": "91b694d20bf31ebd5f6411a7ce14050ef415ed2a3b5e84a89590a8a3c6525d51"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_1_fisher_crlb_and_minimax.text.json",
+      "size": 356,
+      "sha256": "1a6c60e4ad519a176bd3f39f7ecd72534a74f995378f5fc9044e268a930775d8"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_2_info_acquisition_and_phase_transition.alignment.json",
+      "size": 2489,
+      "sha256": "3b9a139766aad72e28e1c3bad352b050843a5e5cbf911134ad1a5f3d77992859"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_2_info_acquisition_and_phase_transition.collision.json",
+      "size": 607,
+      "sha256": "7e177465ab259739ef268ae050736831c083c3e29f2839549a4a1ab2fae6216b"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_2_info_acquisition_and_phase_transition.text.json",
+      "size": 370,
+      "sha256": "01e5a1acf3ad0a70bb513e0cbeb162c0da603b027af316dc5d7243829ed92a3b"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_3_filter_phase_shift_hopf.alignment.json",
+      "size": 2489,
+      "sha256": "3b9a139766aad72e28e1c3bad352b050843a5e5cbf911134ad1a5f3d77992859"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_3_filter_phase_shift_hopf.collision.json",
+      "size": 594,
+      "sha256": "c49e3b2bd362b4366c3903da9530e548f818e46e5ec0a17fb8b5eeee4254771e"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_3_filter_phase_shift_hopf.text.json",
+      "size": 356,
+      "sha256": "38046c019f1994b56fe574fee584a89dd4f3aa80804b04b532fa5b3d2a1e80b6"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_4_empirical_closedloop_benchmark.alignment.json",
+      "size": 2489,
+      "sha256": "3b9a139766aad72e28e1c3bad352b050843a5e5cbf911134ad1a5f3d77992859"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_4_empirical_closedloop_benchmark.collision.json",
+      "size": 559,
+      "sha256": "b90528e2cf9cb21d448ce2f6810d41c3a3ce8f70dac4201dfdc5f38ecda6db3b"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_4_empirical_closedloop_benchmark.text.json",
+      "size": 321,
+      "sha256": "3068d289902e29fb9ef48e78f2518de5a40c9e86f4d7d7ec580d5ab2d2f230c8"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_5_minimal_resource_and_unified_switch.alignment.json",
+      "size": 2479,
+      "sha256": "2e66fcfb487c9fadea5e54285e104fb252f93ce310b82dfc5bcd419eec644a08"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_5_minimal_resource_and_unified_switch.collision.json",
+      "size": 564,
+      "sha256": "ac60ccbe4e445bb5c79aa17c0ccb2cedbbf50e5001b7d14b7e2421f3389c84bf"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_5_minimal_resource_and_unified_switch.layout.json",
+      "size": 1871,
+      "sha256": "50b386e22780d5566ac46ce9473d9a4ff9214c63e5beafdb781537b472c8caf3"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_5_minimal_resource_and_unified_switch.source.json",
+      "size": 4008,
+      "sha256": "2833d59694c25dc84a5fccaec72ee528332c8ff627fe29cd04e5761c9947c684"
+    },
+    {
+      "path": "reviews/figure_qa/fig_t2_5_minimal_resource_and_unified_switch.text.json",
+      "size": 323,
+      "sha256": "7cfd5dce8529583fcfde660ea420e88571d70f6cc84903d0d498258d979ee1a3"
+    },
+    {
+      "path": "reviews/figure_qa/source_preflight.json",
+      "size": 4063,
+      "sha256": "87052159664bd1835bb98a21f587365c6e0db4152f0a8bd55643dff55602cbf6"
+    },
+    {
+      "path": "reviews/frozen_integrity.json",
+      "size": 16812,
+      "sha256": "96f3b952216cca0281829d8843d2697b18247c3ac49e47d06c2e2f3e2fa4ef63"
+    },
+    {
+      "path": "reviews/gpt_submission_round1_theory_and_arch.md",
+      "size": 11987,
+      "sha256": "add6d6265c38412350ee80b30ec159f8b38e0accb87854bd1216a1abffc8644a"
+    },
+    {
+      "path": "reviews/gpt_submission_round2_manuscript_check.md",
+      "size": 6734,
+      "sha256": "42bced23c42e9e986706584f3e3126204958f9953af2c00bd01a70951225abdb"
+    },
+    {
+      "path": "reviews/gpt_submission_round3_full_manuscript.md",
+      "size": 1748,
+      "sha256": "650647d3915ca91d564fc787b03f6dd5971c0c0041b60bba12cd4542287c8b05"
+    },
+    {
+      "path": "reviews/gpt_web_review_round1.md",
+      "size": 21977,
+      "sha256": "4267536a24aaaed741f91c176a6b6c3790a1b543747d03f1cb126b8d6efab41d"
+    },
+    {
+      "path": "reviews/gpt_web_review_round2.md",
+      "size": 6711,
+      "sha256": "3af92f7241f088c62c5479c3c44431c6ba11594503a5ce9ab5d6c08bdca02105"
+    },
+    {
+      "path": "reviews/gpt_web_review_round3_full_audit.md",
+      "size": 45206,
+      "sha256": "1481236abab44e007c78ecbf72e50cae4035dfcd771705398336e483d5089ff8"
+    },
+    {
+      "path": "reviews/math_rigor_revision_log.md",
+      "size": 28080,
+      "sha256": "10298888792914451fef8211576d15a0e5e480546d50116bfbd7707a50571268"
+    },
+    {
+      "path": "reviews/verify_delivery.py",
+      "size": 10347,
+      "sha256": "a70753c57b8ab906d1b274ea5f038c3fa868fe9e2bb02240fcfe5da69cb16a90"
+    },
+    {
+      "path": "SPEC_v2_2_T2.md",
+      "size": 9650,
+      "sha256": "486707c10a96f3598e367dbe92baaeb587eabf602c8ec434193ef2f4e8b8be91"
+    },
+    {
+      "path": "src/02_t2_gpu_empirical_closedloop.py",
+      "size": 24250,
+      "sha256": "2d0ffc8e01c41c1fc564460711db61d3bba58bd035085b3f5f17bea869e726ef"
+    },
+    {
+      "path": "src/03_plot_t2_figures.py",
+      "size": 12559,
+      "sha256": "a063c9b05c631a1fcbf596b33bafa541de495122808e576e3159abe0d785b165"
+    },
+    {
+      "path": "src/04_make_t2_table.py",
+      "size": 3965,
+      "sha256": "d101851619e4d45110276d2def8caacb415df1d13ed4300cc3ed98532f231fa2"
+    },
+    {
+      "path": "src/04_module3_resource_theory.py",
+      "size": 38974,
+      "sha256": "76101c96b6dc90adc17ffda391fceedd4a41e4d02030830c9dbd3ff218c76658"
+    },
+    {
+      "path": "src/05_plot_module3_figures.py",
+      "size": 8796,
+      "sha256": "3d714b3f6d3dc8cb716349231a0fd0ffe338f97de530ca0cf75321bd1aa16b7f"
+    },
+    {
+      "path": "src/06_audit_manuscript_v2_2.py",
+      "size": 9344,
+      "sha256": "f697afbc7c44049442ee30b50102cd393de27d4ba88b73d7d2765db6b47ecdf9"
+    },
+    {
+      "path": "src/07_plot_architecture_diagram.py",
+      "size": 4905,
+      "sha256": "967fac5415e6855e00cb7e58bf85f6cade62c3688b278806b87ab587009f27b6"
+    },
+    {
+      "path": "src/08_plot_fig2_interior_grid.py",
+      "size": 5599,
+      "sha256": "5003ad2464ef805f102b0b2395bab1cc3ee9030e179669938b7ee6198bfd2762"
+    },
+    {
+      "path": "src/09_plot_clean_v2_figures.py",
+      "size": 15600,
+      "sha256": "5164a08739901b9f0a7aeedaa06efac6fcf410de800158e1e14d616500befe75"
+    },
+    {
+      "path": "src/10_cluster_bootstrap_and_minimax.py",
+      "size": 8922,
+      "sha256": "d868b04c40af300ac92c1340dc17ed8087273f5aa5510b93269f4ce2ee2ce2f4"
+    },
+    {
+      "path": "src/11_welfare_robustness_replay.py",
+      "size": 9856,
+      "sha256": "0e31ef0ff3cc667bdd4579b6d053081c3309b369ca2f559f42330479cb54240b"
+    },
+    {
+      "path": "src/chatgpt_cdp_bridge.mjs",
+      "size": 8913,
+      "sha256": "325b6c6ac2e1f59d5f5c045c97ab82b4aa50c255527c03c057f7308ba0a45b18"
+    },
+    {
+      "path": "src/module3_welfare_replay.py",
+      "size": 10522,
+      "sha256": "a62045dad015b0ae0afcc03e381891f644b6cc1da6d05f6c8272d3c6460da245"
+    },
+    {
+      "path": "src/t2_closedloop.cu",
+      "size": 11471,
+      "sha256": "bc66177e7b40a74470d3734602955a306443ca5857d3a835a12a8789e14f3b17"
+    },
+    {
+      "path": "src/t2_ledger_calibration.json",
+      "size": 1074,
+      "sha256": "01280034592aeb1240c33a9055649a51e4b2f2a84fda24f8ebf8f224f41b176b"
+    },
+    {
+      "path": "src/t2_theory.py",
+      "size": 36934,
+      "sha256": "ba1625476b6473bf236d8bade8527dd557af99e78e499b9c336fa3727ed3d19e"
+    },
+    {
+      "path": "SUMMARY_v2_2_T2.md",
+      "size": 17698,
+      "sha256": "4803895c9ec33df020f281ff084a61427819eef8c2f0d2b8ccd2382e00446dbb"
+    }
+  ]
+}

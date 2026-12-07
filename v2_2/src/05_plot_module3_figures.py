@@ -129,7 +129,8 @@ def welfare(axis,data,report):
     yerr = totals[:,0]-totals[:,1]
     axis.errorbar(totals[:,0],ys+.27,xerr=yerr,color=DARK,fmt='o',ms=3,capsize=2,lw=.85)
     axis.axvline(0,color=GREY,lw=.7)
-    axis.set(yticks=ys,yticklabels=[row['label'] for row in report['contrasts'][:4]],
+    label_map = {'Prop2 Xi vs HT': 'Baseline adaptive vs HT'}
+    axis.set(yticks=ys,yticklabels=[label_map.get(row['label'], row['label']) for row in report['contrasts'][:4]],
              xlabel='Welfare change (dots show paired total and 95% CI)',ylim=(3.72,-.59))
     axis.set_xlim(min(neg)*1.07,max(pos)*1.12)
     axis.grid(False)

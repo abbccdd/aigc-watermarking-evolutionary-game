@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\graphicspath{{../outputs/figures/}{../../v2/outputs/figures/}{./}}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+\onehalfspacing
+\DeclareRobustCommand{\textsc}[1]{{\normalfont\scshape #1}}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\title{\textbf{Supplementary Material for ``From Static Deterrence to Stable AIGC Governance: Statistical Efficiency Limits, Minimal Information Resources, and Joint Regulatory Design''}}
+\author{Ziheng Gong$^{1,*}$ \\ \small $^{1}$Southeast University, Nanjing 211189, China \\ \small $^{*}$Corresponding author: \href{mailto:gzh.veritas@gmail.com}{gzh.veritas@gmail.com}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+This Supplementary Material compiles the extended nonlinear, delay, and high-dimensional diagnostics (Section~\ref{supp:extended}), solver convergence and archival reference values including the fixed-sample minimax risk ladder (Section~\ref{supp:numerics}), the complete equal-budget closed-loop benchmark table (Section~\ref{supp:closedloop}), and the cluster-bootstrap uncertainty and welfare-specification sensitivity results (Section~\ref{supp:robustness}). All theoretical proofs remain in Appendix~A of the main manuscript.
+
+\section{Extended Nonlinear, Delay, Six-Dimensional, and Sensitivity Diagnostics}
+\label{supp:extended}
+Figures~\ref{fig:fig_v21_xi}--\ref{fig:fig12} and Table~\ref{tab:results-summary} summarize the baseline review-floor profiles, fractional-delay Hopf bifurcations \cite{kuang1993delay}, six-dimensional linkage deviations, dual-compliance comparative statics, and five-scramble Sobol global sensitivity indices \cite{sobol2001global,jansen1999analysis,saltelli2010variance} supporting Sections~3--6 of the main manuscript:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item \textbf{Baseline review rate as statistical feedback control (Fig.~\ref{fig:fig_v21_xi}):} Across the $650{,}000$-path stochastic benchmark ($N=32,\alpha_w=0.85,\beta_w=0.32,\eta_w=0.99,w=0.9,V=0.07$), severe collusion raises the required review floor from the static incentive threshold $\xi_{\mathrm{inc}}=0.3258$ to the statistical floor $\xi_{\mathrm{stat}}=0.6190$.
+    \item \textbf{Fractional-delay supercritical and subcritical Hopf bifurcations (Fig.~\ref{fig:fig10}):} On the honest-auditor invariant face $\{x_c=0,y=0,z=1\}$ ($\rho_0=0.25$, $e(w)=0.25+0.75w$), the prototype dynamics obey $\dot{w}=w(1-w)\,3\alpha_w(x_w^*-x_w)$ and $\dot{x}_w=x_w(1-x_w)[e(w)(\alpha_w-\beta_w)F_w(t)-C_w]$, where $C_w=4 e(w^*)(\alpha_w-\beta_w)$ and $F_w(t)=\mathrm{clip}(4+k_w(x_w^*-x_w(t-\tau_{\mathrm{obs}})),0,16)$. Cubic Hermite fractional-delay RK4 integration at $(w^*,x_w^*,\alpha_w,\beta_w,k_w)=(0.50,0.75,0.80,0.20,4)$ yields supercritical log-amplitude slope $0.4857$ ($\tau_c=2.57$, $l_1=-0.039$). At $(0.30,0.97,0.90,0.225,4)$, the bifurcation turns subcritical ($\tau_c=7.76$, $l_1=+0.00123$): at $0.94\tau_c=7.30$, $61$ of $72$ initializations decay while $11$ jump to a period-$123.5$, half-range $0.3462$ limit cycle. Discounted transient welfare on $(\beta_w,r,\mu_{\mathrm{fp}},\tau_{\mathrm{obs}},T)=(0.22,0.15,5,2.1,20)$ displays two local maxima at $k_w=0.6808$ ($J=-48.76$) and $k_w=5.0200$ ($J=-48.43$) separated by an interior trough at $k_w=1.030$.
+    \item \textbf{Dual-compliance sign reversal and six-dimensional deviations (Fig.~\ref{fig:fig11}):} Under linked copyright enforcement ($\delta_w=0.60$), statutory penalty $F_{w0}$ raises equilibrium compliance $x_c^*$ ($+0.0976$), whereas detector sensitivity $\alpha_w$ depresses it ($-0.0813$); in six-dimensional runs ($T=25$), $\kappa_{wc}=0$ matches the five-dimensional reduction within $1.31\times 10^{-13}$ ($\max|D|=1.67\times 10^{-15}$), while payoff interactions $\kappa_{wc}=\pm 2$ generate $\max|D|=0.179$ ($+2$) and $0.0521$ ($-2$).
+    \item \textbf{Five-scramble Sobol global sensitivity analysis (Fig.~\ref{fig:fig12}):} Across $5\times 2{,}048$ ($102{,}400$) designs, static deterrence slack is governed primarily by $\gamma_{\mathrm{rem}}$ ($S_T=0.4087$), $\xi$ ($0.239$), and $\alpha_w$ ($0.181$); report-feedback spectral abscissa by $h_w$ ($0.4422$), $k_w$ ($0.416$), and $\gamma_{\mathrm{rem}}$ ($0.235$); and discounted true-gap welfare by $F_{w0}$ ($0.4780$), $C_w$ ($0.335$), and $\gamma_{\mathrm{rem}}$ ($0.123$).
+\end{itemize}
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.88\linewidth]{fig3_xi_variance_and_tradeoff.pdf}
+    \caption{Baseline review rate $\xi$ as statistical feedback control ($650{,}000$ trajectories). (a) $O(1/\xi)$ HT+RG conditional variance against $V=0.07$. (b) Gap between static deterrence floor $\xi_{\mathrm{inc}}$ and statistical floor $\xi_{\mathrm{stat}}$. (c)--(d) Discounted welfare across five estimators. (e) Paired fixed-$35\%$ shrinkage divergence. (f) Review-price sensitivity of optimal $\xi^*$.}
+    \label{fig:fig_v21_xi}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.88\linewidth]{fig6_subcritical_hopf_and_bimodal_welfare.pdf}
+    \caption{Fractional-delay Hopf bifurcations and bimodal discounted welfare. (a) Three-step supercritical scaling. (b) Subcritical stability boundary below $\tau_c$. (c)--(d) Coexisting equilibrium and large cycle (half-range $0.3462$) at $0.94\tau_c$. (e)--(f) Bimodal welfare ($k_w=0.6808$ and $5.0200$) with mechanism decomposition.}
+    \label{fig:fig10}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.88\linewidth]{fig7_dual_compliance_6d_vs_5d.pdf}
+    \caption{Dual-compliance comparative statics and 6D vs.\ 5D divergence. (a)--(b) Active-branch derivatives with respect to $F_{w0}$ and $\alpha_w$ across independent and linked compliance regimes. (c)--(d) Finite-horizon ($T=25$) linkage disequilibrium $D(t)$ and joint share $p_{11}(t)$ under $\kappa_{wc}\in\{-2,0,+2\}$.}
+    \label{fig:fig11}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.88\linewidth]{fig8_multi_scramble_sobol_gsa.pdf}
+    \caption{Five-scramble Sobol sensitivity indices ($R=5\times 2{,}048$, $t_4$ $95\%$ CIs) across (a) static deterrence slack, (b) Structure~II report-feedback spectral abscissa, and (c) discounted true-gap welfare.}
+    \label{fig:fig12}
+\end{figure}
+\clearpage
+
+\input{../outputs/tables/table4_results_summary.tex}
+
+\clearpage
+\section{Numerical Convergence, Solver Precision, and High-Accuracy Reference Values}
+\label{supp:numerics}
+Tables~\ref{tab:app-convergence}, \ref{tab:app-reference}, and~\ref{tab:minimax-ladder} compile the symbolic residuals, step-size convergence tolerances, full-precision reference values, and the fixed-sample minimax risk ladder ($N=32$) supporting Theorem~4 of the main manuscript.
+
+\begin{table}[!htbp]
+\centering
+\caption{Symbolic verification, convex-program tolerances, and solver convergence diagnostics.}
+\label{tab:app-convergence}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.26\linewidth}p{0.44\linewidth}p{0.24\linewidth}@{}}
+\toprule
+Verification Suite & Scope / Design & Achieved Precision \\
+\midrule
+Symbolic identities & SymPy~1.14.0: $26$ closed-loop/bias/Hopf + $25$ resource/covariance/KKT identities & Exact zero residual \\
+Convex \textsc{R-Truth} programs & $197$ perspective instances (SciPy SLSQP multi-start) & KKT stat.\ $\le 7.75\times 10^{-16}$, comp.\ $\le 3.32\times 10^{-19}$, SLSQP $\le 1.13\times 10^{-12}$ \\
+Closed-loop logit-SDE & $450$ cells ($\Delta t\in\{0.025,0.0125,0.00625\}$, $5{,}000$ CRN paths/cell) & Max step gap $0.001455 \to 0.000684$ \\
+Equal-budget parity & Pilot bisection and holdout gap ($N=32$, $\Delta t=0.00625$) & Pilot $\le 4.43\times 10^{-5}$; holdout $\le 9.71\times 10^{-4}$ ($0.0625\%$) \\
+Pathwise welfare replay & $255{,}000$ trajectories ($51$ finest-step method--cell pairs); $13$ robustness specs & Identity residual $\le 1.28\times 10^{-13}$ ($1.17\times 10^{-13}$ replay) \\
+Auxiliary cross-checks & Delay DDE vs.\ \texttt{DOP853}; bimodal $J$; $810{,}000$ joint-ROC paths; Sobol vs.\ Saltelli & $\le 1.34\times 10^{-9}$; $\le 2.53\times 10^{-12}$; $\le 3.95\times 10^{-4}$; $\le 0.00644$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Full-precision archival reference values for Sections~3--6 of the main manuscript and Section~\ref{supp:extended}.}
+\label{tab:app-reference}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.27\linewidth}p{0.68\linewidth}@{}}
+\toprule
+Topic / Section & Full-Precision Reference Values \\
+\midrule
+Dynamics, ROC \& Sobol (Secs.~3, 6.3; Sec.~\ref{supp:extended}) & 2D scan ($4.21\times 10^6$ pts: $1.06\times 10^6$ wedge, $271{,}740$ static-feasible, $226{,}450$ unstable); 3D wedge $16{,}990/16{,}990$ unstable; 5D $12{,}132/17{,}021$ unstable ($69$ via $c_1<0$), $4{,}889$ stable (min abscissa $-0.05798$); supercritical slope $0.4857$; subcritical cycle half-range $0.3462$; Sobol $S_T$: $0.4087$ ($\gamma_{\mathrm{rem}}$), $0.4422$ ($h_w$), $0.4780$ ($F_{w0}$). KGW Delete~$35\%$ ($868$ unstable points): report $+0.12035$ vs.\ true-state $-0.000875$. Joint-ROC gains over $1\%$ FPR: $+4.5176$ ($[4.4693, 4.5658]$) on KGW, $+7.2518$ ($[7.1900, 7.3136]$) on CNN; over Youden: $+0.8020$, $+3.8848$ (min lower CI $0.1151$). Review floors: $\xi_{\mathrm{inc}}=0.3258$, $\xi_{\mathrm{stat}}=0.6190$. \\
+\addlinespace[3pt]
+Estimation \& budgets (Sec.~4) & Bernoulli empty-review $P(M=0,L>0)=0.026071$, H\'ajek bias $-0.007678$; matched-expectation WOR vs.\ CRLB variance $0.046581$ vs.\ $0.046434$; worst-case HT+RG-to-CRLB variance ratio $3.4493$; finite-sample minimax risk bounds $[0.033923, 0.130752]$. HT slope switch $h_w=0.171717$; \textsc{R-Signal} cost-ratio thresholds $7.1470$ and $52.5787$; continuous / naive ceiling / reoptimized budgets $9.9713$ / $11.6493$ / $9.9782$. At $V=0.190902$: asymptotic $(N=3,p=0.6968)$ gives H\'ajek $\mathrm{MSE}=0.197308$, bias $-0.027869$, $P(M=0,L>0)=0.094890$, WOR var.\ $0.135523$; exact feasible $N=4$ optima give $B=10.4359$ ($p=0.5415$, H\'ajek) and $B=11.1332$ ($p=0.3687$, WOR). \\
+\addlinespace[3pt]
+Switching \& filter--control (Sec.~5) & Static vs.\ stable switching $\gamma_{\mathrm{rem}}$ (KGW, FFT, CNN): $(0.536421, 0.432650, 0.429745)$ vs.\ $(0.450379, 0.364539, 0.362091)$. Theorem~6 $H_\theta V<\bar{V}_c$ check ($\widetilde{V}_c=10^{-4}<\bar{V}_c=10^{-2}$): $B^*=2515.62$ at $\widetilde{p}_{1,w}=0.899010$ vs.\ $2515.71$ at $0.900000$. Calibrated 4D cross-covariance $P_{x\delta}=-0.001914$ ($H_{\mathrm{wf}}=0.119405 < H_\theta=0.124690$). Endogenous 4D shrinkage crossings ($k_w=2,4,8$): $0.787234$, $1.045717$, $1.422221$ (vs.\ $2.013176$ on $w=1$); unbiased 4D long-memory scan ($61\times 121$ grid, $\tau_f\in[0.05,1800]$): $1{,}614/7{,}381$ unstable vs.\ $0/7{,}381$ on $w=1$, crossings $168.395$, $180.173$, $204.533$. Sampled-data unit-circle ladder ($\Delta_{\mathrm{audit}}\in\{0.10,0.05,0.02,0.01,0.002\}$): $1.044941, 1.045523, 1.045686, 1.045710, 1.045717 \to \tau_{\mathrm{crit}}^{\mathrm{cont}}=1.045717$ (gap $0.000776$ at $0.10$; $0.95\times=0.992694$; $1.05\times=1.097188$). \\
+\addlinespace[3pt]
+Paired welfare differentials (Sec.~6.2) & Finest step ($\Delta t=0.00625$): Empirical Bayes vs.\ HT+RG $-0.217903$ (severe FFT), $-0.897098$ (severe CNN); Kalman vs.\ EMA $-0.021573$ (severe FFT); adaptive review on moderate baseline $-0.057278$; \textsc{R-Truth} Neyman vs.\ HT+RG $+4.649579$ (severe FFT), $+3.322271$ (severe CNN), $-0.304902$ (severe KGW). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Fixed-sample minimax risk ladder as penetration review shrinks ($N=32,\alpha_w=0.98,\beta_w=0.12,h_w\le 0.9$, $6{,}545$ multinomial outcomes).}
+\label{tab:minimax-ladder}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Review rate $p_{\mathrm{rev}}$ & Minimax lower bound & Shrinkage HT upper bound & $P(M=0,L>0)$ at $u=0.8,h_w=0.9$ \\
+\midrule
+$0.120$ & $0.033923$ & $0.130752$ & $0.026071$ \\
+$0.050$ & $0.072832$ & $0.184821$ & $0.230067$ \\
+$0.020$ & $0.145320$ & $0.219907$ & $0.560076$ \\
+$0.010$ & $0.190812$ & $0.234138$ & $0.749365$ \\
+$0.005$ & $0.218470$ & $0.241848$ & $0.865940$ \\
+$0.001$ & $0.243360$ & $0.248332$ & $0.971673$ \\
+$0.000$ & $0.250000$ & $\infty$ & $1.000000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Complete Closed-Loop Benchmark Results}
+\label{supp:closedloop}
+Table~\ref{tab:t2-deepening-summary} reports the complete finest-step ($\Delta t=0.00625$) equal-budget results across all $9$ estimators and controllers in each of the $12$ empirical ROC scenarios and all $11$ estimators in each of the three high-variance baseline calibrations.
+
+\input{../outputs/tables/table5_t2_deepening_summary.tex}
+
+\clearpage
+\section{Cluster-Bootstrap Contrasts and Welfare-Function Robustness}
+\label{supp:robustness}
+To account for repeated-measurement dependence across attack transformations and across detectors evaluated on the same underlying media items, the cluster bootstrap \cite{field2007cluster} resamples $416$ independent text prompts and $1{,}500$ independent \texttt{Flowers102} test images with replacement ($B=2{,}000$). Relative to clean conditions, paraphrasing drops KGW AUC by $0.1796$ ($95\%$ CI $[0.1500, 0.2093]$) and TPR at $\le 1\%$ FPR by $77.08$ percentage points ($[63.94, 86.06]$); $75\%$ cropping drops FFT and CNN AUCs by $0.4979$ ($[0.4945, 0.5017]$) and $0.5862$ ($[0.5806, 0.5919]$), while composite attacks drop AUCs by $0.4808$ ($[0.4763, 0.4856]$) and $0.5058$ ($[0.4992, 0.5125]$). On identical base images, FFT retains a modest AUC edge over CNN under $75\%$ cropping ($+0.0883$, $[0.0817, 0.0953]$) and composite distortion ($+0.0250$, $[0.0171, 0.0329]$), though their $\le 1\%$ FPR composite TPR difference is statistically indistinguishable ($+0.09$ pp, $[-0.87, +1.07]$).
+
+Table~\ref{tab:welfare-robustness} re-evaluates the closed-loop GPU trajectories across $13$ social-loss specifications spanning infringement weights $\lambda_w\in[0.65,5.20]$, false-penalty weights $\mu_{\mathrm{fp}}\in[0.5\times,4.0\times]$, discount rates $r\in[0.01,0.30]$, and linear, quadratic, cubic, and piecewise asymmetric penalty-cost functions. The separation between estimator MSE and social welfare holds robustly across all moderate-to-high infringement weights, all tested discount rates, and all four functional shapes, but reverses for Empirical Bayes shrinkage on severe FFT when infringement harm is quadrupled down ($\lambda_w=0.65$: $+0.045$) or false-penalty cost is quadrupled up ($\mu_{\mathrm{fp}}=4.0\times$: $+0.108$), underscoring that MSE--welfare divergence is a mechanism- and preference-contingent property rather than an unconditional law.
+
+\input{../outputs/tables/table_welfare_robustness.tex}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

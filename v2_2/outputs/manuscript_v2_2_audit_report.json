@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "tex_lines": 817,
+  "tex_bytes": 139173,
+  "supp_lines": 160,
+  "abstract_words": 235,
+  "banned_tokens_found": 0,
+  "citations_used_main": 58,
+  "citations_used_total": 58,
+  "citations_verified_ids": 58,
+  "tables_resolved": 6,
+  "figures_resolved": 14,
+  "crossrefs_resolved": 74,
+  "key_numbers_verified": 57,
+  "v2_frozen_files_intact": 52
+}

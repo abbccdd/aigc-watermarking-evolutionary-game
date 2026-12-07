@@ -1,0 +1,30 @@
+\begin{table}[tbp]
+\centering
+\caption{Welfare-specification sensitivity of paired closed-loop contrasts ($\Delta t=0.00625$, $5{,}000$ common-random-number paths per cell).}
+\label{tab:welfare-robustness}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Welfare specification & FFT EB vs.\ HT & CNN EB vs.\ HT & FFT Kal.\ vs.\ EMA & Adap.\ Rev. \\
+\midrule
+Baseline (calibrated) & $-0.218$ $[-0.223,-0.213]$ & $-0.897$ $[-0.919,-0.875]$ & $-0.022$ $[-0.022,-0.021]$ & $12/12$ \\
+$\lambda_w=0.65$ & $+0.045$ $[+0.045,+0.046]$ & $+0.010$ $[+0.007,+0.012]$ & $-0.022$ $[-0.023,-0.022]$ & $12/12$ \\
+$\lambda_w=1.30$ & $-0.042$ $[-0.044,-0.041]$ & $-0.293$ $[-0.302,-0.284]$ & $-0.022$ $[-0.022,-0.022]$ & $12/12$ \\
+$\lambda_w=5.20$ & $-0.569$ $[-0.581,-0.557]$ & $-2.106$ $[-2.154,-2.059]$ & $-0.021$ $[-0.022,-0.019]$ & $12/12$ \\
+$\mu_{\mathrm{fp}}=0.5\times$ & $-0.272$ $[-0.278,-0.266]$ & $-1.011$ $[-1.034,-0.988]$ & $-0.010$ $[-0.011,-0.010]$ & $12/12$ \\
+$\mu_{\mathrm{fp}}=2.0\times$ & $-0.109$ $[-0.113,-0.106]$ & $-0.669$ $[-0.688,-0.649]$ & $-0.044$ $[-0.045,-0.043]$ & $12/12$ \\
+$\mu_{\mathrm{fp}}=4.0\times$ & $+0.108$ $[+0.106,+0.110]$ & $-0.212$ $[-0.228,-0.197]$ & $-0.089$ $[-0.090,-0.087]$ & $12/12$ \\
+$r=0.01$ & $-0.314$ $[-0.322,-0.307]$ & $-1.159$ $[-1.188,-1.130]$ & $-0.028$ $[-0.029,-0.027]$ & $12/12$ \\
+$r=0.15$ & $-0.117$ $[-0.120,-0.114]$ & $-0.586$ $[-0.599,-0.572]$ & $-0.014$ $[-0.014,-0.014]$ & $12/12$ \\
+$r=0.30$ & $-0.045$ $[-0.046,-0.044]$ & $-0.313$ $[-0.320,-0.306]$ & $-0.007$ $[-0.007,-0.007]$ & $12/12$ \\
+Linear ($3F/8$) & $-0.277$ $[-0.283,-0.271]$ & $-1.044$ $[-1.067,-1.021]$ & $-0.007$ $[-0.007,-0.006]$ & $12/12$ \\
+Cubic ($F^3/24$) & $-0.104$ $[-0.108,-0.100]$ & $-0.540$ $[-0.560,-0.520]$ & $-0.049$ $[-0.050,-0.048]$ & $12/12$ \\
+Piecewise asymmetric & $-0.268$ $[-0.274,-0.262]$ & $-1.011$ $[-1.034,-0.988]$ & $-0.010$ $[-0.011,-0.009]$ & $12/12$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.98\linewidth}
+\footnotesize Positive values favor the first-named method; $95\%$ CIs in brackets. Baseline $\mu_{\mathrm{fp}}$ equals $0.48$ on empirical cells. Under $\lambda_w=0.65$ (weak infringement harm) and $\mu_{\mathrm{fp}}=4.0\times$ (heavy false-penalty cost), lower-MSE shrinkage turns beneficial on severe FFT ($+0.045$, $+0.108$), whereas adaptive Kalman continues to underperform fixed EMA and state-adaptive review wins $12/12$ empirical cells across all specifications.
+\end{minipage}
+\end{table}

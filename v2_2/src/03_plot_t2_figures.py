@@ -144,7 +144,7 @@ def hopf(data, result, theory):
     a.set(xlabel=r'Filter ratio $\tau_f/\tau_{\mathrm{crit}}$',ylabel='4D spectral abscissa')
     above(a)
     for name,label,color,style in ((full,'Endogenous',BLUE,'-'),(boundary,r'$w=1$',ORANGE,'--'),
-                                   ('frozen_stress_witness','Frozen witness',GREY,':')):
+                                   ('frozen_stress_witness','Stress calibration',GREY,':')):
         ts = theory[f'ledger_unbiased_tau__{name}']
         b.plot(ts,theory[f'ledger_unbiased_surface__{name}'][:,20],color=color,ls=style,label=label)
     b.axhline(0,color=GREY,lw=.65)
