@@ -8,7 +8,7 @@
 \usepackage{cite}
 \usepackage{setspace}
 \usepackage{enumitem}
-\usepackage{microtype}
+\usepackage[expansion=false]{microtype}
 
 \graphicspath{{../outputs/figures/}{../../v2/outputs/figures/}{./}}
 \hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
@@ -73,7 +73,7 @@ Figures~\ref{fig:fig_v21_xi}--\ref{fig:fig12} and Table~\ref{tab:results-summary
 \input{../outputs/tables/table4_results_summary.tex}
 
 \clearpage
-\section{Numerical Convergence, Solver Precision, and High-Accuracy Reference Values}
+\section{Numerical Convergence, Solver Precision, and Reference Values}
 \label{supp:numerics}
 Tables~\ref{tab:app-convergence}, \ref{tab:app-reference}, and~\ref{tab:minimax-ladder} compile the symbolic residuals, step-size convergence tolerances, full-precision reference values, and the fixed-sample minimax risk ladder ($N=32$) supporting Theorem~4 of the main manuscript.
 
@@ -107,7 +107,7 @@ Auxiliary cross-checks & Delay DDE vs.\ \texttt{DOP853}; bimodal $J$; $810{,}000
 \toprule
 Topic / Section & Full-Precision Reference Values \\
 \midrule
-Dynamics, ROC \& Sobol (Secs.~3, 6.3; Sec.~\ref{supp:extended}) & 2D scan ($4.21\times 10^6$ pts: $1.06\times 10^6$ wedge, $271{,}740$ static-feasible, $226{,}450$ unstable); 3D wedge $16{,}990/16{,}990$ unstable; 5D $12{,}132/17{,}021$ unstable ($69$ via $c_1<0$), $4{,}889$ stable (min abscissa $-0.05798$); supercritical slope $0.4857$; subcritical cycle half-range $0.3462$; Sobol $S_T$: $0.4087$ ($\gamma_{\mathrm{rem}}$), $0.4422$ ($h_w$), $0.4780$ ($F_{w0}$). KGW Delete~$35\%$ ($868$ unstable points): report $+0.12035$ vs.\ true-state $-0.000875$. Joint-ROC gains over $1\%$ FPR: $+4.5176$ ($[4.4693, 4.5658]$) on KGW, $+7.2518$ ($[7.1900, 7.3136]$) on CNN; over Youden: $+0.8020$, $+3.8848$ (min lower CI $0.1151$). Review floors: $\xi_{\mathrm{inc}}=0.3258$, $\xi_{\mathrm{stat}}=0.6190$. \\
+Dynamics, ROC \& Sobol (Secs.~3, 6.3; Sec.~\ref{supp:extended}) & 2D scan ($4.21\times 10^6$ pts across $k_w\in\{0,1,4,16\},\kappa_{zx}\in\{-1,0,1\}$: $1.06\times 10^6$ wedge, $271{,}740$ static-feasible; $203{,}805/203{,}805=100\%$ unstable for $k_w>0$, $22{,}645$ saddle-unstable at $k_w=0,\kappa_{zx}=1$, $45{,}290$ neutral at $k_w=0,\kappa_{zx}\le 0$, totaling $226{,}450/271{,}740=83.3\%$); 3D wedge $16{,}990/16{,}990$ unstable; 5D $12{,}132/17{,}021$ unstable ($69$ via $c_1<0$), $4{,}889$ stable (min abscissa $-0.05798$); supercritical slope $0.4857$; subcritical cycle half-range $0.3462$; Sobol $S_T$: $0.4087$ ($\gamma_{\mathrm{rem}}$), $0.4422$ ($h_w$), $0.4780$ ($F_{w0}$). KGW Delete~$35\%$ ($868$ unstable points): report $+0.12035$ vs.\ true-state $-0.000875$. Joint-ROC gains over $1\%$ FPR: $+4.5176$ ($[4.4693, 4.5658]$) on KGW, $+7.2518$ ($[7.1900, 7.3136]$) on CNN; over Youden: $+0.8020$, $+3.8848$ (min lower CI $0.1151$). Review floors: $\xi_{\mathrm{inc}}=0.3258$, $\xi_{\mathrm{stat}}=0.6190$. \\
 \addlinespace[3pt]
 Estimation \& budgets (Sec.~4) & Bernoulli empty-review $P(M=0,L>0)=0.026071$, H\'ajek bias $-0.007678$; matched-expectation WOR vs.\ CRLB variance $0.046581$ vs.\ $0.046434$; worst-case HT+RG-to-CRLB variance ratio $3.4493$; finite-sample minimax risk bounds $[0.033923, 0.130752]$. HT slope switch $h_w=0.171717$; \textsc{R-Signal} cost-ratio thresholds $7.1470$ and $52.5787$; continuous / naive ceiling / reoptimized budgets $9.9713$ / $11.6493$ / $9.9782$. At $V=0.190902$: asymptotic $(N=3,p=0.6968)$ gives H\'ajek $\mathrm{MSE}=0.197308$, bias $-0.027869$, $P(M=0,L>0)=0.094890$, WOR var.\ $0.135523$; exact feasible $N=4$ optima give $B=10.4359$ ($p=0.5415$, H\'ajek) and $B=11.1332$ ($p=0.3687$, WOR). \\
 \addlinespace[3pt]

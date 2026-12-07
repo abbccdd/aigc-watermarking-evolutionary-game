@@ -1,9 +1,9 @@
 {
   "status": "PASS",
   "tex_lines": 817,
-  "tex_bytes": 139173,
+  "tex_bytes": 139945,
   "supp_lines": 160,
-  "abstract_words": 235,
+  "abstract_words": 221,
   "banned_tokens_found": 0,
   "citations_used_main": 58,
   "citations_used_total": 58,
