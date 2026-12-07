@@ -1,6 +1,6 @@
 {
   "version": "v2.3.0",
-  "generated_at": "2026-12-07 19:03:10",
+  "generated_at": "2026-12-07 19:12:08",
   "file_count": 100,
   "files": [
     {
@@ -126,7 +126,7 @@
     {
       "path": "outputs/manuscript_v2_2_audit_report.json",
       "size": 385,
-      "sha256": "e437ff45edbee4580815a100ddec73118f2d10b53139a33518b0b4bba5d3ce31"
+      "sha256": "b1377a9b06ccc6b596991caec673828d620e8d096689887a9a99e47c4b40b798"
     },
     {
       "path": "outputs/module3_resource_theory.json",
@@ -200,13 +200,13 @@
     },
     {
       "path": "paper/main.pdf",
-      "size": 1654000,
-      "sha256": "70f5d3e1edf766fe9c96254fc6658f8a5846556c9e897c3860c8b8f1af7e68c6"
+      "size": 1654058,
+      "sha256": "85046f6435052784aeabf6c30c642853c2eaebf3d2a67891918045b9df15c2b0"
     },
     {
       "path": "paper/main.tex",
-      "size": 140340,
-      "sha256": "634c60fdc2301037aa0d6d0bdfe27eeafa94972b6064475af0d439937a2b0e07"
+      "size": 140545,
+      "sha256": "673f5e2f3c0e30e41ee81af3ea79bdce77a86bffd1268b681a213c5f52f88bd4"
     },
     {
       "path": "paper/references.bib",
@@ -215,13 +215,13 @@
     },
     {
       "path": "paper/supplementary.pdf",
-      "size": 746190,
-      "sha256": "7592d9ff8488f598678c46a1a43941fffcfdaeff291ebb253a94801cdf1a38cf"
+      "size": 746251,
+      "sha256": "ce8d09efa332e95690cd752c35fdc2c2d2e067b84638b218eeb8575237fa30ed"
     },
     {
       "path": "paper/supplementary.tex",
-      "size": 15530,
-      "sha256": "14919599a524730755a5277f6a93eaca4a21cafcfebf21cc393ff7083a4a6cef"
+      "size": 15557,
+      "sha256": "fa7200f8c59ad8fb73cc0ed7152fa00ef7fdbd3dba163b5c2cec1aa0fb3d3000"
     },
     {
       "path": "PROMPTS/01_codex_t2_deepening_theory_and_gpu.md",
