@@ -172,26 +172,45 @@ Table~\ref{tab:welfare-robustness} re-evaluates the closed-loop GPU trajectories
 \clearpage
 \section{Watermark Experiment Reproduction Protocol}
 \label{supp:repro}
-Table~\ref{tab:repro-protocol} documents the exact generation, architecture, training, post-processing attack, and threshold-selection parameters implemented in \texttt{v2/src/03\_watermark\_roc\_gpu.py} (global pseudo-random seed $42$) to produce the $40{,}992$ empirical detector scores archived in \texttt{v2/outputs/\allowbreak watermark\_\allowbreak scores\_\allowbreak empirical.npz}.
+Tables~\ref{tab:repro-text} and~\ref{tab:repro-image} document the exact generation, architecture, training, post-processing attack, and threshold-selection parameters implemented in \texttt{v2/src/03\_watermark\_roc\_gpu.py} (global pseudo-random seed $42$) to produce the $40{,}992$ empirical detector scores archived in \texttt{v2/outputs/\allowbreak watermark\_\allowbreak scores\_\allowbreak empirical.npz}.
 
 \begin{table}[!htbp]
 \centering
-\caption{Exact hyperparameters and attack specifications for the laboratory text and natural-image watermark stress tests.}
-\label{tab:repro-protocol}
+\caption{Text watermark (KGW) generation, scoring, and attack parameters (\texttt{v2/src/03\_watermark\_roc\_gpu.py}, seed $42$).}
+\label{tab:repro-text}
 \footnotesize
-\renewcommand{\arraystretch}{1.12}
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{@{}p{0.22\linewidth}p{0.73\linewidth}@{}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.71\linewidth}@{}}
 \toprule
-Component & Exact Specification (\texttt{v2/src/03\_watermark\_roc\_gpu.py}, global seed $42$) \\
+Component & Exact Specification \\
 \midrule
-LLM text (KGW) & Model: \texttt{Qwen/Qwen2.5-0.5B-Instruct} (FP16, GPU); $416$ prompts ($16$ topics $\times 13$ angles $\times 2$ formats); batch size $32$; \texttt{max\_new\_tokens}$=128$, \texttt{do\_sample}=\texttt{True}, \texttt{top\_p}$=0.9$, \texttt{top\_k}$=50$, \texttt{temperature}$=0.85$ (rewriting/paraphrasing uses \texttt{temperature}$=0.65$). KGW green list: fixed cardinality $|V|/4$, logit bias $+2.0$, previous-token hash seed $(15485863\cdot t_{i-1}) \bmod (2^{64}-1)$; unique-bigram $z$-score detector. \\
-Text attacks & Six conditions per prompt pair ($416\times 2\times 6=4{,}992$ scores): Clean; random token deletion ($20\%$, $35\%$); unigram-matched substitution ($20\%$, $35\%$); neural paraphrasing via \texttt{Qwen2.5-0.5B-Instruct} (\texttt{temperature}$=0.65$, mean lexical overlap F1~$=0.48$). \\
+Base LLM & \texttt{Qwen/Qwen2.5-0.5B-Instruct} (FP16, CUDA GPU), global seed $42$. \\
+Prompt set & $416$ prompts ($16$ topics $\times 13$ angles $\times 2$ formats); $416$ unmarked and $416$ watermarked continuations. \\
+Decoding parameters & Batch size $32$; \texttt{max\_new\_tokens}$=128$, \texttt{do\_sample}=\texttt{True}, \texttt{top\_p}$=0.9$, \texttt{top\_k}$=50$, \texttt{temperature}$=0.85$ (neural paraphrasing uses \texttt{temperature}$=0.65$). \\
+KGW embedding \& score & Fixed green-list cardinality $|V|/4$; logit bias $+2.0$; previous-token hash seed $(15485863\cdot t_{i-1}) \bmod (2^{64}-1)$; unique-bigram $z$-score detector (corpus perplexity $4.04 \to 6.05$). \\
+Text attack suite & Six conditions per prompt pair ($416\times 2\times 6=4{,}992$ scores): Clean; random token deletion ($20\%$, $35\%$); unigram-matched substitution ($20\%$, $35\%$); neural paraphrasing via \texttt{Qwen2.5-0.5B-Instruct} (mean lexical overlap F1~$=0.48$). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Natural-image watermark (FFT and CNN) architecture, training, attack, and threshold-selection parameters.}
+\label{tab:repro-image}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.71\linewidth}@{}}
+\toprule
+Component & Exact Specification \\
+\midrule
 Image dataset & \texttt{Flowers102} ($128\times 128$ RGB), disjoint $3{,}000$ training / $1{,}500$ held-out test split ($1{,}500\times 2\times 6\times 2=36{,}000$ scores across FFT and CNN). \\
-Image FFT watermark & Orthogonal 2D FFT annular ring $8\le r\le 18$; fixed complex key from seed $1742$; spatial residual scaled to $33.0\text{ dB}$ PSNR energy limit (empirical mean PSNR $33.2\text{ dB}$, SSIM $0.923$); detector outputs normalized real inner product on the ring. \\
-Image CNN watermark & $8$-bit spatial carrier ($8\times 8$ tile repeated $16\times 16$, seed $2742$, fixed payload key); residual encoder \texttt{Conv2d(6,16,3)} $\to$ \texttt{SiLU} $\to$ \texttt{Conv2d(16,16,3)} $\to$ \texttt{SiLU} $\to$ \texttt{Conv2d(16,3,1)} with $33.0\text{ dB}$ energy cap; decoder \texttt{Conv2d(3,16,5,s=2)} $\to$ \texttt{SiLU} $\to$ \texttt{Conv2d(16,16,3,s=2)} $\to$ \texttt{SiLU} $\to$ \texttt{Conv2d(16,8,1)} plus $8\times 8$ correlation head (init $100I_8$). Trained $12$ epochs on $3{,}000$ images with \texttt{AdamW(lr=0.002)}, batch size $24$, loss $\mathrm{BCEWithLogits} + 0.1\,\|\text{null}\|^2$, cycling $5$ differentiable noise layers (identity, Gaussian $\sigma=0.012$, $40$-level quantization, $3\times 3$ box blur, $112\times 112$ crop-resize); empirical PSNR $33.1\text{ dB}$, SSIM $0.893$, bit accuracy $83.5\%$. \\
-Image attacks & Seeded per image via \texttt{SeedSequence([42, image\_id])}: Clean; JPEG quality $70$ and $50$; \texttt{crop75} ($96\times 96$ random crop resized bicubically to $128\times 128$); \texttt{blur\_noise} (Gaussian blur radius $1.0$ + $\mathcal{N}(0,3^2)$ pixel noise); \texttt{composite} ($85\%$ random crop $109\times 109$ bicubic resize + JPEG quality $65$). \\
-Threshold rules & Positive watermark declared for score $\ge \tau_{\mathrm{det}}$; violation signal $S_{\mathrm{viol}}=1-S_{\mathrm{wm}}$. Fixed $1\%$ FPR chooses the largest TPR satisfying empirical $\mathrm{FPR}\le 0.01$; mixed Youden maximizes $\mathrm{TPR}_{\mathrm{mix}}-\mathrm{FPR}$; social optimum searches all undominated ROC thresholds jointly with $(\xi,F_{w0},k_w)$ under statutory fine, budget, due-process, and stability constraints. \\
+Image FFT watermark & Orthogonal 2D FFT annular ring $8\le r\le 18$; fixed complex key from seed $1742$; spatial residual scaled to $33.0\text{ dB}$ PSNR energy cap (mean PSNR $33.2\text{ dB}$, SSIM $0.923$); normalized real spectral inner-product score. \\
+Image CNN architecture & $8$-bit spatial carrier ($8\times 8$ tile repeated $16\times 16$, seed $2742$, fixed payload key); residual encoder \texttt{Conv2d(6,16,3)} $\to$ \texttt{SiLU} $\to$ \texttt{Conv2d(16,16,3)} $\to$ \texttt{SiLU} $\to$ \texttt{Conv2d(16,3,1)} ($33.0\text{ dB}$ energy cap); decoder \texttt{Conv2d(3,16,5,s=2)} $\to$ \texttt{SiLU} $\to$ \texttt{Conv2d(16,16,3,s=2)} $\to$ \texttt{SiLU} $\to$ \texttt{Conv2d(16,8,1)} plus $8\times 8$ correlation head (init $100I_8$). \\
+CNN training & $12$ epochs on $3{,}000$ training images; \texttt{AdamW(lr=0.002)}, batch size $24$, loss $\mathrm{BCEWithLogits} + 0.1\,\|\text{null}\|^2$, cycling $5$ differentiable noise layers (identity, Gaussian $\sigma=0.012$, $40$-level quantization, $3\times 3$ box blur, $112\times 112$ crop-resize); mean PSNR $33.1\text{ dB}$, SSIM $0.893$, bit accuracy $83.5\%$. \\
+Image attack suite & Seeded per image via \texttt{SeedSequence([42, image\_id])}: Clean; JPEG quality $70$ and $50$; \texttt{crop75} ($96\times 96$ random crop resized bicubically to $128\times 128$); \texttt{blur\_noise} (Gaussian blur radius $1.0$ + $\mathcal{N}(0,3^2)$ pixel noise); \texttt{composite} ($85\%$ random crop $109\times 109$ bicubic resize + JPEG quality $65$). \\
+Threshold rules & Watermark detected when score $\ge \tau_{\mathrm{det}}$ ($S_{\mathrm{viol}}=1-S_{\mathrm{wm}}$). Fixed $1\%$ FPR maximizes TPR subject to empirical $\mathrm{FPR}\le 0.01$; mixed Youden maximizes $\mathrm{TPR}_{\mathrm{mix}}-\mathrm{FPR}$; social optimum searches all undominated ROC thresholds jointly with $(\xi,F_{w0},k_w)$ under fine, budget, due-process, and stability constraints. \\
 \bottomrule
 \end{tabular}
 \end{table}

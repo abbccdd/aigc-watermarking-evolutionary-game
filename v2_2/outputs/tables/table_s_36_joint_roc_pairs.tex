@@ -1,58 +1,62 @@
 \begingroup
-\scriptsize
-\renewcommand{\arraystretch}{0.95}
-\setlength{\tabcolsep}{4pt}
-\begin{longtable}{@{}llllllrr@{}}
-\caption{Complete breakdown of the $36$ finest-step ($\Delta t=0.00625$) paired noisy joint-ROC welfare comparisons ($5{,}000$ CRN path pairs per row; $6\text{ scenarios}\times 3\text{ step sizes}\times 3\text{ policies}\times 3\text{ controllers}\times 5{,}000 = 810{,}000$ total paths).}\label{tab:s-36-joint-roc}\\
+\footnotesize
+\renewcommand{\arraystretch}{0.99}
+\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{@{}llllllr@{}}
+\caption{Complete breakdown of the $36$ finest-step ($\Delta t=0.00625$) paired noisy joint-ROC welfare comparisons grouped by detector ($5{,}000$ CRN path pairs per row; $6\text{ scenarios}\times 3\text{ step sizes}\times 3\text{ policies}\times 3\text{ controllers}\times 5{,}000 = 810{,}000$ total paths).}\label{tab:s-36-joint-roc}\\
 \toprule
-Det. & Attack & Honesty & Baseline & Controller & Pairs & Mean $\Delta J$ & Conditional 95\% CI \\
+Attack & Honesty & Baseline & Controller & Pairs & Mean $\Delta J$ & Conditional 95\% CI \\
 \midrule
 \endfirsthead
 \toprule
-Det. & Attack & Honesty & Baseline & Controller & Pairs & Mean $\Delta J$ & Conditional 95\% CI \\
+Attack & Honesty & Baseline & Controller & Pairs & Mean $\Delta J$ & Conditional 95\% CI \\
 \midrule
 \endhead
 \midrule
-\multicolumn{8}{r}{Continued on the next page} \\
+\multicolumn{7}{r}{Continued on the next page} \\
 \endfoot
 \bottomrule
 \endlastfoot
-KGW & Paraphrase (mod.) & Fixed & Fixed $1\%$ FPR & HT+RG & $5{,}000$ & $+1.4429$ & $[+1.4376,\,+1.4482]$ \\
-KGW & Paraphrase (mod.) & Fixed & Fixed $1\%$ FPR & EMA & $5{,}000$ & $+1.5560$ & $[+1.5492,\,+1.5628]$ \\
-KGW & Paraphrase (mod.) & Fixed & Fixed $1\%$ FPR & Raw report & $5{,}000$ & $+1.7513$ & $[+1.7393,\,+1.7634]$ \\
-KGW & Paraphrase (mod.) & Fixed & Mixed Youden & HT+RG & $5{,}000$ & $+0.4514$ & $[+0.4480,\,+0.4548]$ \\
-KGW & Paraphrase (mod.) & Fixed & Mixed Youden & EMA & $5{,}000$ & $+0.4238$ & $[+0.4191,\,+0.4284]$ \\
-KGW & Paraphrase (mod.) & Fixed & Mixed Youden & Raw report & $5{,}000$ & $+0.4658$ & $[+0.4645,\,+0.4670]$ \\
-KGW & Paraphrase (sev.) & Fixed & Fixed $1\%$ FPR & HT+RG & $5{,}000$ & $+4.5176$ & $[+4.4693,\,+4.5658]$ \\
-KGW & Paraphrase (sev.) & Fixed & Fixed $1\%$ FPR & EMA & $5{,}000$ & $+4.6564$ & $[+4.6073,\,+4.7056]$ \\
-KGW & Paraphrase (sev.) & Fixed & Fixed $1\%$ FPR & Raw report & $5{,}000$ & $+3.7188$ & $[+3.6733,\,+3.7642]$ \\
-KGW & Paraphrase (sev.) & Fixed & Mixed Youden & HT+RG & $5{,}000$ & $+0.8020$ & $[+0.7999,\,+0.8041]$ \\
-KGW & Paraphrase (sev.) & Fixed & Mixed Youden & EMA & $5{,}000$ & $+0.9221$ & $[+0.9186,\,+0.9256]$ \\
-KGW & Paraphrase (sev.) & Fixed & Mixed Youden & Raw report & $5{,}000$ & $+0.6695$ & $[+0.6619,\,+0.6770]$ \\
-CNN & Composite (mod.) & Fixed & Fixed $1\%$ FPR & HT+RG & $5{,}000$ & $+0.4605$ & $[+0.4561,\,+0.4650]$ \\
-CNN & Composite (mod.) & Fixed & Fixed $1\%$ FPR & EMA & $5{,}000$ & $+0.6790$ & $[+0.6728,\,+0.6852]$ \\
-CNN & Composite (mod.) & Fixed & Fixed $1\%$ FPR & Raw report & $5{,}000$ & $+0.1449$ & $[+0.1365,\,+0.1534]$ \\
-CNN & Composite (mod.) & Fixed & Mixed Youden & HT+RG & $5{,}000$ & $+0.4421$ & $[+0.4377,\,+0.4466]$ \\
-CNN & Composite (mod.) & Fixed & Mixed Youden & EMA & $5{,}000$ & $+0.6608$ & $[+0.6547,\,+0.6670]$ \\
-CNN & Composite (mod.) & Fixed & Mixed Youden & Raw report & $5{,}000$ & $+0.1235$ & $[+0.1151,\,+0.1319]$$^{\star}$ \\
-CNN & Composite (sev.) & Fixed & Fixed $1\%$ FPR & HT+RG & $5{,}000$ & $+7.2518$ & $[+7.1900,\,+7.3136]$ \\
-CNN & Composite (sev.) & Fixed & Fixed $1\%$ FPR & EMA & $5{,}000$ & $+7.5402$ & $[+7.4759,\,+7.6045]$ \\
-CNN & Composite (sev.) & Fixed & Fixed $1\%$ FPR & Raw report & $5{,}000$ & $+7.1049$ & $[+7.0395,\,+7.1702]$ \\
-CNN & Composite (sev.) & Fixed & Mixed Youden & HT+RG & $5{,}000$ & $+3.8848$ & $[+3.8369,\,+3.9327]$ \\
-CNN & Composite (sev.) & Fixed & Mixed Youden & EMA & $5{,}000$ & $+4.1732$ & $[+4.1228,\,+4.2236]$ \\
-CNN & Composite (sev.) & Fixed & Mixed Youden & Raw report & $5{,}000$ & $+3.7379$ & $[+3.6866,\,+3.7891]$ \\
-KGW & Paraphrase (sev.) & Evolving & Fixed $1\%$ FPR & HT+RG & $5{,}000$ & $+4.5166$ & $[+4.4693,\,+4.5639]$ \\
-KGW & Paraphrase (sev.) & Evolving & Fixed $1\%$ FPR & EMA & $5{,}000$ & $+4.6564$ & $[+4.6081,\,+4.7046]$ \\
-KGW & Paraphrase (sev.) & Evolving & Fixed $1\%$ FPR & Raw report & $5{,}000$ & $+3.7253$ & $[+3.6807,\,+3.7698]$ \\
-KGW & Paraphrase (sev.) & Evolving & Mixed Youden & HT+RG & $5{,}000$ & $+0.7776$ & $[+0.7754,\,+0.7797]$ \\
-KGW & Paraphrase (sev.) & Evolving & Mixed Youden & EMA & $5{,}000$ & $+0.8982$ & $[+0.8947,\,+0.9018]$ \\
-KGW & Paraphrase (sev.) & Evolving & Mixed Youden & Raw report & $5{,}000$ & $+0.6433$ & $[+0.6359,\,+0.6507]$ \\
-CNN & Composite (sev.) & Evolving & Fixed $1\%$ FPR & HT+RG & $5{,}000$ & $+7.2647$ & $[+7.2088,\,+7.3206]$ \\
-CNN & Composite (sev.) & Evolving & Fixed $1\%$ FPR & EMA & $5{,}000$ & $+7.5535$ & $[+7.4951,\,+7.6120]$ \\
-CNN & Composite (sev.) & Evolving & Fixed $1\%$ FPR & Raw report & $5{,}000$ & $+7.1237$ & $[+7.0642,\,+7.1831]$ \\
-CNN & Composite (sev.) & Evolving & Mixed Youden & HT+RG & $5{,}000$ & $+3.8809$ & $[+3.8366,\,+3.9252]$ \\
-CNN & Composite (sev.) & Evolving & Mixed Youden & EMA & $5{,}000$ & $+4.1697$ & $[+4.1229,\,+4.2166]$ \\
-CNN & Composite (sev.) & Evolving & Mixed Youden & Raw report & $5{,}000$ & $+3.7399$ & $[+3.6921,\,+3.7876]$ \\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\textbf{Panel A: LLM Text Watermark (KGW Paraphrase, 18 comparisons)}} \\*
+Paraphrase (mod.) & Fixed & Fixed $1\%$ FPR & HT+RG & $5{,}000$ & $+1.4429$ & $[+1.4376,\,+1.4482]$ \\
+Paraphrase (mod.) & Fixed & Fixed $1\%$ FPR & EMA & $5{,}000$ & $+1.5560$ & $[+1.5492,\,+1.5628]$ \\
+Paraphrase (mod.) & Fixed & Fixed $1\%$ FPR & Raw report & $5{,}000$ & $+1.7513$ & $[+1.7393,\,+1.7634]$ \\
+Paraphrase (mod.) & Fixed & Mixed Youden & HT+RG & $5{,}000$ & $+0.4514$ & $[+0.4480,\,+0.4548]$ \\
+Paraphrase (mod.) & Fixed & Mixed Youden & EMA & $5{,}000$ & $+0.4238$ & $[+0.4191,\,+0.4284]$ \\
+Paraphrase (mod.) & Fixed & Mixed Youden & Raw report & $5{,}000$ & $+0.4658$ & $[+0.4645,\,+0.4670]$ \\
+Paraphrase (sev.) & Fixed & Fixed $1\%$ FPR & HT+RG & $5{,}000$ & $+4.5176$ & $[+4.4693,\,+4.5658]$ \\
+Paraphrase (sev.) & Fixed & Fixed $1\%$ FPR & EMA & $5{,}000$ & $+4.6564$ & $[+4.6073,\,+4.7056]$ \\
+Paraphrase (sev.) & Fixed & Fixed $1\%$ FPR & Raw report & $5{,}000$ & $+3.7188$ & $[+3.6733,\,+3.7642]$ \\
+Paraphrase (sev.) & Fixed & Mixed Youden & HT+RG & $5{,}000$ & $+0.8020$ & $[+0.7999,\,+0.8041]$ \\
+Paraphrase (sev.) & Fixed & Mixed Youden & EMA & $5{,}000$ & $+0.9221$ & $[+0.9186,\,+0.9256]$ \\
+Paraphrase (sev.) & Fixed & Mixed Youden & Raw report & $5{,}000$ & $+0.6695$ & $[+0.6619,\,+0.6770]$ \\
+Paraphrase (sev.) & Evolving & Fixed $1\%$ FPR & HT+RG & $5{,}000$ & $+4.5166$ & $[+4.4693,\,+4.5639]$ \\
+Paraphrase (sev.) & Evolving & Fixed $1\%$ FPR & EMA & $5{,}000$ & $+4.6564$ & $[+4.6081,\,+4.7046]$ \\
+Paraphrase (sev.) & Evolving & Fixed $1\%$ FPR & Raw report & $5{,}000$ & $+3.7253$ & $[+3.6807,\,+3.7698]$ \\
+Paraphrase (sev.) & Evolving & Mixed Youden & HT+RG & $5{,}000$ & $+0.7776$ & $[+0.7754,\,+0.7797]$ \\
+Paraphrase (sev.) & Evolving & Mixed Youden & EMA & $5{,}000$ & $+0.8982$ & $[+0.8947,\,+0.9018]$ \\
+Paraphrase (sev.) & Evolving & Mixed Youden & Raw report & $5{,}000$ & $+0.6433$ & $[+0.6359,\,+0.6507]$ \\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\textbf{Panel B: Natural-Image Watermark (CNN Composite, 18 comparisons)}} \\*
+Composite (mod.) & Fixed & Fixed $1\%$ FPR & HT+RG & $5{,}000$ & $+0.4605$ & $[+0.4561,\,+0.4650]$ \\
+Composite (mod.) & Fixed & Fixed $1\%$ FPR & EMA & $5{,}000$ & $+0.6790$ & $[+0.6728,\,+0.6852]$ \\
+Composite (mod.) & Fixed & Fixed $1\%$ FPR & Raw report & $5{,}000$ & $+0.1449$ & $[+0.1365,\,+0.1534]$ \\
+Composite (mod.) & Fixed & Mixed Youden & HT+RG & $5{,}000$ & $+0.4421$ & $[+0.4377,\,+0.4466]$ \\
+Composite (mod.) & Fixed & Mixed Youden & EMA & $5{,}000$ & $+0.6608$ & $[+0.6547,\,+0.6670]$ \\
+Composite (mod.) & Fixed & Mixed Youden & Raw report & $5{,}000$ & $+0.1235$ & $[+0.1151,\,+0.1319]$$^{\star}$ \\
+Composite (sev.) & Fixed & Fixed $1\%$ FPR & HT+RG & $5{,}000$ & $+7.2518$ & $[+7.1900,\,+7.3136]$ \\
+Composite (sev.) & Fixed & Fixed $1\%$ FPR & EMA & $5{,}000$ & $+7.5402$ & $[+7.4759,\,+7.6045]$ \\
+Composite (sev.) & Fixed & Fixed $1\%$ FPR & Raw report & $5{,}000$ & $+7.1049$ & $[+7.0395,\,+7.1702]$ \\
+Composite (sev.) & Fixed & Mixed Youden & HT+RG & $5{,}000$ & $+3.8848$ & $[+3.8369,\,+3.9327]$ \\
+Composite (sev.) & Fixed & Mixed Youden & EMA & $5{,}000$ & $+4.1732$ & $[+4.1228,\,+4.2236]$ \\
+Composite (sev.) & Fixed & Mixed Youden & Raw report & $5{,}000$ & $+3.7379$ & $[+3.6866,\,+3.7891]$ \\
+Composite (sev.) & Evolving & Fixed $1\%$ FPR & HT+RG & $5{,}000$ & $+7.2647$ & $[+7.2088,\,+7.3206]$ \\
+Composite (sev.) & Evolving & Fixed $1\%$ FPR & EMA & $5{,}000$ & $+7.5535$ & $[+7.4951,\,+7.6120]$ \\
+Composite (sev.) & Evolving & Fixed $1\%$ FPR & Raw report & $5{,}000$ & $+7.1237$ & $[+7.0642,\,+7.1831]$ \\
+Composite (sev.) & Evolving & Mixed Youden & HT+RG & $5{,}000$ & $+3.8809$ & $[+3.8366,\,+3.9252]$ \\
+Composite (sev.) & Evolving & Mixed Youden & EMA & $5{,}000$ & $+4.1697$ & $[+4.1229,\,+4.2166]$ \\
+Composite (sev.) & Evolving & Mixed Youden & Raw report & $5{,}000$ & $+3.7399$ & $[+3.6921,\,+3.7876]$ \\
 \end{longtable}
-\noindent All $36$ finest-step paired comparisons are strictly positive under common random numbers conditional on the empirical ROC operating points. $^{\star}$Minimum lower 95\% CI bound across all $36$ comparisons: $+0.1151$ (CNN Composite (mod.), Fixed honesty, vs.\ Mixed Youden, Raw report controller). Image-FFT severe/moderate joint-ROC comparisons are reported deterministically in Table~7 of the main manuscript and evaluated in the equal-budget benchmark (Table~\ref{tab:t2-deepening-summary}).
+\noindent All $36$ finest-step paired comparisons are strictly positive under common random numbers conditional on the empirical ROC operating points. $^{\star}$Minimum lower 95\% CI bound across all $36$ comparisons: $+0.1151$ (CNN Composite (mod.), Fixed honesty, vs.\ Mixed Youden, Raw report controller). Image-FFT comparisons appear deterministically in main Table~7 and in Table~\ref{tab:t2-deepening-summary}.
 \endgroup

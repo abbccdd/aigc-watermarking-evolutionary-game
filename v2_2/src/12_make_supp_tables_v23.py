@@ -37,37 +37,45 @@ def build_36_table(p2):
 
     lines = [
         r"\begingroup",
-        r"\scriptsize",
-        r"\renewcommand{\arraystretch}{0.95}",
-        r"\setlength{\tabcolsep}{4pt}",
-        r"\begin{longtable}{@{}llllllrr@{}}",
-        r"\caption{Complete breakdown of the $36$ finest-step ($\Delta t=0.00625$) paired noisy joint-ROC welfare comparisons ($5{,}000$ CRN path pairs per row; $6\text{ scenarios}\times 3\text{ step sizes}\times 3\text{ policies}\times 3\text{ controllers}\times 5{,}000 = 810{,}000$ total paths).}\label{tab:s-36-joint-roc}\\",
+        r"\footnotesize",
+        r"\renewcommand{\arraystretch}{0.99}",
+        r"\setlength{\tabcolsep}{4.5pt}",
+        r"\begin{longtable}{@{}llllllr@{}}",
+        r"\caption{Complete breakdown of the $36$ finest-step ($\Delta t=0.00625$) paired noisy joint-ROC welfare comparisons grouped by detector ($5{,}000$ CRN path pairs per row; $6\text{ scenarios}\times 3\text{ step sizes}\times 3\text{ policies}\times 3\text{ controllers}\times 5{,}000 = 810{,}000$ total paths).}\label{tab:s-36-joint-roc}\\",
         r"\toprule",
-        r"Det. & Attack & Honesty & Baseline & Controller & Pairs & Mean $\Delta J$ & Conditional 95\% CI \\",
+        r"Attack & Honesty & Baseline & Controller & Pairs & Mean $\Delta J$ & Conditional 95\% CI \\",
         r"\midrule",
         r"\endfirsthead",
         r"\toprule",
-        r"Det. & Attack & Honesty & Baseline & Controller & Pairs & Mean $\Delta J$ & Conditional 95\% CI \\",
+        r"Attack & Honesty & Baseline & Controller & Pairs & Mean $\Delta J$ & Conditional 95\% CI \\",
         r"\midrule",
         r"\endhead",
         r"\midrule",
-        r"\multicolumn{8}{r}{Continued on the next page} \\",
+        r"\multicolumn{7}{r}{Continued on the next page} \\",
         r"\endfoot",
         r"\bottomrule",
         r"\endlastfoot",
     ]
-    for det, sc, reg, bench, ctrl, mean, lo, hi in rows:
-        mark = r"$^{\star}$" if (det, sc, reg, bench, ctrl) == min_row[:5] else ""
-        lines.append(
-            f"{det} & {sc} & {reg} & {bench} & {ctrl} & $5{{,}}000$ & "
-            f"$+{mean:.4f}$ & $[+{lo:.4f},\\,+{hi:.4f}]${mark} \\\\"
-        )
+    for det_key, panel_title in (
+        ("KGW", r"\textbf{Panel A: LLM Text Watermark (KGW Paraphrase, 18 comparisons)}"),
+        ("CNN", r"\textbf{Panel B: Natural-Image Watermark (CNN Composite, 18 comparisons)}"),
+    ):
+        lines.append(r"\addlinespace[3pt]")
+        lines.append(rf"\multicolumn{{7}}{{@{{}}l}}{{{panel_title}}} \\*")
+        for det, sc, reg, bench, ctrl, mean, lo, hi in rows:
+            if det != det_key:
+                continue
+            mark = r"$^{\star}$" if (det, sc, reg, bench, ctrl) == min_row[:5] else ""
+            lines.append(
+                f"{sc} & {reg} & {bench} & {ctrl} & $5{{,}}000$ & "
+                f"$+{mean:.4f}$ & $[+{lo:.4f},\\,+{hi:.4f}]${mark} \\\\"
+            )
     lines.extend([
         r"\end{longtable}",
         r"\noindent All $36$ finest-step paired comparisons are strictly positive under common random numbers conditional on the empirical ROC operating points. "
         f"$^{{\\star}}$Minimum lower 95\\% CI bound across all $36$ comparisons: $+{min_row[6]:.4f}$ "
         f"({min_row[0]} {min_row[1]}, {min_row[2]} honesty, vs.\\ {min_row[3]}, {min_row[4]} controller). "
-        r"Image-FFT severe/moderate joint-ROC comparisons are reported deterministically in Table~7 of the main manuscript and evaluated in the equal-budget benchmark (Table~\ref{tab:t2-deepening-summary}).",
+        r"Image-FFT comparisons appear deterministically in main Table~7 and in Table~\ref{tab:t2-deepening-summary}.",
         r"\endgroup",
         "",
     ])

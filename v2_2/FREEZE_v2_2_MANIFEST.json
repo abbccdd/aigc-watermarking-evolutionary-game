@@ -14,13 +14,13 @@
     },
     {
       "path": "outputs/figures/fig0_system_architecture.pdf",
-      "bytes": 114858,
-      "sha256": "a5a96db48cd2cc4362fc3340be44ed2ac11d385b9002939ce5ca8ee232c7ce11"
+      "bytes": 113995,
+      "sha256": "04d5d80d8bae05df993f9cd0a34820f9673fdd0a81b5776d3d2f64a1e0f8386b"
     },
     {
       "path": "outputs/figures/fig0_system_architecture.png",
-      "bytes": 149138,
-      "sha256": "b0094ec700d0cb2659f599b34f1a8e0f6a469627848c35aff84751c8d10006ce"
+      "bytes": 160261,
+      "sha256": "89c395edfd1d95e4d29540ccdf14ef9a4b43be014cd67fad57ae1c6ad6e6d062"
     },
     {
       "path": "outputs/figures/fig1_feasibility_and_wedge.pdf",
@@ -125,7 +125,7 @@
     {
       "path": "outputs/manuscript_v2_2_audit_report.json",
       "bytes": 385,
-      "sha256": "f6f8df62d536bd5aa59335a33df0b3e0b502a3a0822dfc20cf421bc873d97ef4"
+      "sha256": "475b745b35a972a6b14241d299b58babacdb6b1f89fa45566d14d522d446ad30"
     },
     {
       "path": "outputs/module3_resource_theory.json",
@@ -194,8 +194,8 @@
     },
     {
       "path": "outputs/tables/table_s_36_joint_roc_pairs.tex",
-      "bytes": 5313,
-      "sha256": "a3eb39368856acfbcc496cbbb8e67086ad0deb840b17cea19560c762f5ff2405"
+      "bytes": 5257,
+      "sha256": "43dd255e2788cba5d42176cb62054e8a5538ae2cc69ebaff31913cae35e97a74"
     },
     {
       "path": "outputs/tables/table_welfare_robustness.tex",
@@ -209,13 +209,13 @@
     },
     {
       "path": "paper/main.pdf",
-      "bytes": 1672407,
-      "sha256": "daf6a45b485219033a51fedee209063a32375df00ba38389ff28b7b1bf8ab746"
+      "bytes": 1672335,
+      "sha256": "0991958ca83e16dee0f13044ad62404f3bf502dbd0bfcb870fa2f9b75679a9be"
     },
     {
       "path": "paper/main.tex",
-      "bytes": 147576,
-      "sha256": "a117633f73eb488260b937e0e55ab1dac63d2ea350943b55bf6ffc9ca6ba2717"
+      "bytes": 148031,
+      "sha256": "653162d04ad6d26c3d4fc28f9cbdeeb620a54afca7b46fc3061bc9b3003f1a8e"
     },
     {
       "path": "paper/references.bib",
@@ -224,13 +224,13 @@
     },
     {
       "path": "paper/supplementary.pdf",
-      "bytes": 775176,
-      "sha256": "4cedc350d69a5c988d6c3f24686c5aa055297ef4a4973027f3e5f30424960fcb"
+      "bytes": 790363,
+      "sha256": "0b97307f8846caef5c423e33dfbe77b9b7d87855d8dbc3c0b9d6ac1b7eb3f0d5"
     },
     {
       "path": "paper/supplementary.tex",
-      "bytes": 22572,
-      "sha256": "f2e432059e6f1b834594ac4ce53e4b1376249660493997200d956466ae6fa83b"
+      "bytes": 23011,
+      "sha256": "332930ff91e086c036baf484e92d9b69b6ab75bd870033c42c97067b7059aefc"
     },
     {
       "path": "paper_amc/cover_letter_amc.md",
@@ -494,8 +494,8 @@
     },
     {
       "path": "src/07_plot_architecture_diagram.py",
-      "bytes": 4439,
-      "sha256": "919f4625150a596cfcd77c3175b9be9572b4d2e29e255b64741b5b4caaacb7c4"
+      "bytes": 4414,
+      "sha256": "4df8457860fefc156b1892ae62a950c1a3f9612542016ae56c41c5192a4bec68"
     },
     {
       "path": "src/08_plot_fig2_interior_grid.py",
@@ -519,8 +519,8 @@
     },
     {
       "path": "src/12_make_supp_tables_v23.py",
-      "bytes": 6933,
-      "sha256": "85c33e7243bf74a5cc342d80b716d30d46b94a1c29be1649c55884657955af91"
+      "bytes": 7271,
+      "sha256": "974bd2c29cad7602c2ddf7ab6bfff64e48cb81795e6f2e35832e588367f5196d"
     },
     {
       "path": "src/chatgpt_cdp_bridge.mjs",
