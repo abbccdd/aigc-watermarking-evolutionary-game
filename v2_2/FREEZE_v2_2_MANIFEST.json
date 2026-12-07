@@ -125,7 +125,7 @@
     {
       "path": "outputs/manuscript_v2_2_audit_report.json",
       "bytes": 385,
-      "sha256": "475b745b35a972a6b14241d299b58babacdb6b1f89fa45566d14d522d446ad30"
+      "sha256": "d087c25d4aa7b646c389bbef01e1b63ddab9265826bcf750a67cf68df2db5dbb"
     },
     {
       "path": "outputs/module3_resource_theory.json",
@@ -185,7 +185,7 @@
     {
       "path": "outputs/tables/table5_t2_deepening_summary.tex",
       "bytes": 14521,
-      "sha256": "898ce5fe3480828f7307a86323fd8dcaecc034159b6f3db0ff18cc86c2da0a1d"
+      "sha256": "7bf0721c46d02ddd82168b663d196a3c0c65f0833c865ad8ed1d892efae58d61"
     },
     {
       "path": "outputs/tables/table6_joint_mechanism_comparison_v22.tex",
@@ -209,13 +209,13 @@
     },
     {
       "path": "paper/main.pdf",
-      "bytes": 1672335,
-      "sha256": "0991958ca83e16dee0f13044ad62404f3bf502dbd0bfcb870fa2f9b75679a9be"
+      "bytes": 1672396,
+      "sha256": "c5148a76dfc605b8e80dc3cb9636bbd43a4d9debd6ea87ef968a82aa73c11ae4"
     },
     {
       "path": "paper/main.tex",
-      "bytes": 148031,
-      "sha256": "653162d04ad6d26c3d4fc28f9cbdeeb620a54afca7b46fc3061bc9b3003f1a8e"
+      "bytes": 148055,
+      "sha256": "1032afab2c195c54541da2639f006ed9bcc3a1ce4f86654088c9fd5cfd741d02"
     },
     {
       "path": "paper/references.bib",
@@ -224,8 +224,8 @@
     },
     {
       "path": "paper/supplementary.pdf",
-      "bytes": 790363,
-      "sha256": "0b97307f8846caef5c423e33dfbe77b9b7d87855d8dbc3c0b9d6ac1b7eb3f0d5"
+      "bytes": 789655,
+      "sha256": "f07410dd4751169a68a0fa033a15937eacccc6c0fd4261b8e9c175f16f6d3368"
     },
     {
       "path": "paper/supplementary.tex",
