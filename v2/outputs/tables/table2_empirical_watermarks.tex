@@ -1,0 +1,35 @@
+\begin{table}[tbp]
+\centering
+\caption{Empirical watermarks and attack-conditioned detection.}
+\label{tab:v2-watermarks}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Detector & Condition & $n_+$ & AUC & FPR (\%) & TPR (\%) \\
+\midrule
+KGW & Clean & 416 & 1.0000 & 0.96 & 100.00 \\
+KGW & Delete 20\% & 416 & 0.9997 & 0.72 & 99.52 \\
+KGW & Delete 35\% & 416 & 0.9963 & 0.96 & 89.18 \\
+KGW & Replace 20\% & 416 & 0.9994 & 0.96 & 98.80 \\
+KGW & Replace 35\% & 416 & 0.9885 & 0.48 & 75.72 \\
+KGW & Paraphrase & 416 & 0.8209 & 0.96 & 20.91 \\
+Image FFT & Clean & 1500 & 1.0000 & 1.00 & 100.00 \\
+Image FFT & JPEG 70 & 1500 & 0.9999 & 1.00 & 99.93 \\
+Image FFT & JPEG 50 & 1500 & 0.9999 & 1.00 & 99.93 \\
+Image FFT & Crop 75\% & 1500 & 0.5021 & 1.00 & 0.87 \\
+Image FFT & Blur + noise & 1500 & 1.0000 & 1.00 & 100.00 \\
+Image FFT & Composite & 1500 & 0.5192 & 1.00 & 1.33 \\
+Image CNN & Clean & 1500 & 1.0000 & 1.00 & 100.00 \\
+Image CNN & JPEG 70 & 1500 & 0.9999 & 1.00 & 99.73 \\
+Image CNN & JPEG 50 & 1500 & 0.9995 & 1.00 & 99.00 \\
+Image CNN & Crop 75\% & 1500 & 0.4140 & 1.00 & 0.33 \\
+Image CNN & Blur + noise & 1500 & 1.0000 & 1.00 & 100.00 \\
+Image CNN & Composite & 1500 & 0.4941 & 1.00 & 1.40 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.97\linewidth}
+\footnotesize Each row uses matched attacked positives and negatives. The reported TPR maximizes empirical recall subject to FPR $\leq1\%$. Mean embedding PSNR is 33.16 dB (FFT) and 33.11 dB (CNN). KGW corpus perplexities are 4.04 unmarked and 6.05 marked.
+\end{minipage}
+\end{table}

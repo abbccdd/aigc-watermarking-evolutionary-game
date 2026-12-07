@@ -1,8 +1,19 @@
 __pycache__/
 *.py[cod]
-*.npz
 .DS_Store
 Thumbs.db
 mpl-cache*/
 *.tmp
 *.log
+*.aux
+*.bbl
+*.blg
+*.out
+
+# Large regenerable model caches, raw datasets, and bulky simulation dumps
+v2/cache/
+v2/data/
+*.npz
+!v2/outputs/watermark_scores_empirical.npz
+!v2/outputs/empirical_mechanism_thresholds.npz
+!v2_2/outputs/t2_theory_arrays.npz

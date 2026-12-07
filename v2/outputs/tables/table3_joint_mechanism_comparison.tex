@@ -1,0 +1,26 @@
+\begin{table}[tbp]
+\centering
+\caption{Joint policy design under severe suppression and attack prevalence.}
+\label{tab:v2-joint}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrl@{}}
+\toprule
+Detector & Threshold rule & $\tau_{\rm det}$ & $\xi$ & $F_{w0}$ & $k_w$ & Mean-flow J & Noisy HT+RG J \\
+\midrule
+KGW & Social optimum & 0.4924 & 0.653 & 4.686 & 8.000 & -6.35 & -6.46 [-6.48, -6.43] \\
+KGW & Fixed 1\% FPR & 2.7713 & 0.906 & 2.160 & 0.000 & -10.96 & -10.97 [-11.04, -10.90] \\
+KGW & Mixed Youden & 1.1946 & 0.871 & 2.714 & 2.945 & -7.22 & -7.26 [-7.28, -7.24] \\
+Image FFT & Social optimum & -0.0057 & 0.906 & 4.613 & 0.528 & -13.58 & \textemdash \\
+Image FFT & Fixed 1\% FPR & 0.0467 & 0.906 & 1.711 & 0.000 & -17.08 & \textemdash \\
+Image FFT & Mixed Youden & 0.0419 & 0.906 & 1.727 & 0.000 & -16.93 & \textemdash \\
+Image CNN & Social optimum & -0.0338 & 0.906 & 6.000 & 8.000 & -9.67 & -10.04 [-10.10, -9.99] \\
+Image CNN & Fixed 1\% FPR & 0.0741 & 0.906 & 1.700 & 0.000 & -17.30 & -17.30 [-17.41, -17.18] \\
+Image CNN & Mixed Youden & 0.0155 & 0.906 & 2.411 & 0.000 & -13.91 & -13.93 [-14.03, -13.83] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.97\linewidth}
+\footnotesize Each threshold rule is paired with its own deterministic policy optimization. Noisy entries report the Monte Carlo mean and marginal 95\% CI under finite audits and fixed audit honesty. The noisy runs cover KGW paraphrase and CNN composite.
+\end{minipage}
+\end{table}

@@ -1,0 +1,4822 @@
+{
+  "sympy_version": "1.14.0",
+  "zero_residuals": {
+    "CRLB_A": "0",
+    "CRLB_A_positive_parameterization": "0",
+    "HT_A_negative": "0",
+    "HT_derivative_negative": "0",
+    "CRLB_gap_cancellation_squared": "0",
+    "signal_derivative_sign": "0",
+    "signal_strict_curvature": "0",
+    "square_all_p": "0",
+    "square_saturation": "0",
+    "square_E2": "0",
+    "free_stationary": "0",
+    "truth_perspective": "0",
+    "truth_perspective_hessian": "0",
+    "truth_neyman_j0_KKT": "0",
+    "truth_neyman_j1_KKT": "0",
+    "welfare_variance_identity": "0",
+    "th6_Vw_log_derivative": "0",
+    "th6_Vw_excess_over_bound": "0",
+    "th6_KT_p1_log_derivative": "0",
+    "th5_truth_due_process_threshold": "0",
+    "item1_shrinkage_lambda0_reduction": "0",
+    "item1_mle_report_asymp_cov": "0",
+    "item2_welfare_second_order_cov_expansion": "0",
+    "item9_Phi_second_derivative": "0",
+    "item9_budget_second_derivative": "0"
+  },
+  "inputs": {
+    "watermark_scores_empirical.npz": "4eb4cbf1ac131be914bfe88ba4c0dfd569bcf7a09fb0371bb65d82f2ab6f7942",
+    "watermark_roc_summary.json": "23e3fada25ea0dfeb1cd399e5937d59c1d6e0fb2a5ee557347cf0fd4c884fa8a",
+    "empirical_mechanism_bridge.json": "d348edca019885277bf6d8748825398ddd55716a12003824c3f485a88fe436e2",
+    "t2_theory_results.json": "946778a3e1d8302254d20d9b4d61cf013f46b8594e690a8db77321dc11216b03",
+    "t2_gpu_closedloop_results.json": "5f0e109c523916d8cab17d130314c532575a0dde23f6a1d2aca11fb9f9e464e8",
+    "t2_gpu_closedloop_arrays.npz": "cfcb55ad0f9768d0b93c956899dc9d742ad4d3065730499e23b73b20abf73f59"
+  },
+  "frozen": {
+    "manifest_paths": 52,
+    "snapshot_paths": 136
+  },
+  "calibration": {
+    "u": 0.75,
+    "h": 0.8,
+    "F": 3.0,
+    "mu": 0.48,
+    "V": 0.03,
+    "b": 0.11,
+    "c_sig": 0.32,
+    "Cw": 0.18,
+    "Ldp": 1.35,
+    "gain": 4,
+    "Vctrl": 0.001,
+    "H": 0.12469036621393993,
+    "Lw": 0.048600000000000004
+  },
+  "theorem6_regression": {
+    "Vtilde": 0.0001,
+    "p1_w_old": 0.9,
+    "p1_w_new": 0.899010098990101,
+    "p1_zero": 0.899,
+    "global_p1_star": 0.899010098990101,
+    "global_B_star": 2515.62052011128,
+    "B_at_old_bound": 2515.7084405138808,
+    "B_at_new_bound": 2515.62052011128,
+    "one_sided_lhs": 1.0725777618877368,
+    "one_sided_rhs": 10000.0,
+    "degenerate_kw0_threshold": 0.899
+  },
+  "allocations": {
+    "alpha": 0.99,
+    "phase_beta": 0.43,
+    "phase_fields": [
+      "signal_price_ratio",
+      "p_CRLB",
+      "p_HT",
+      "p_E2",
+      "B_free",
+      "B_E2",
+      "B_saturation",
+      "B_HT"
+    ],
+    "neyman_fields": [
+      "beta",
+      "free_p0",
+      "free_p1",
+      "governed_p0",
+      "governed_p1",
+      "mu_E2",
+      "mu_DP",
+      "mu_p0_cap",
+      "mu_p1_cap",
+      "B_free",
+      "B_governed"
+    ],
+    "signal_phase_thresholds": [
+      7.147019909274188,
+      52.578676772975264
+    ],
+    "HT_sign_switch_h": 0.17171717171717166,
+    "active_sets": {
+      "p0_cap": [
+        0.005,
+        0.14500000000000002
+      ],
+      "p0_cap+p1_cap": [
+        0.15,
+        0.395
+      ],
+      "p1_cap": [
+        0.4,
+        0.71
+      ],
+      "free": [
+        0.715,
+        0.9500000000000001
+      ],
+      "E2": [
+        0.9550000000000001,
+        0.985
+      ]
+    },
+    "max_KKT_stationarity": 7.754213937616328e-16,
+    "max_KKT_complementarity": 3.315552152416338e-19,
+    "independent_global_checks": [
+      {
+        "beta": 0.07500000000000001,
+        "max_slsqp_abs_gap": 1.122685278076574e-12,
+        "grid_abs_gap": 8.16382941248861e-08
+      },
+      {
+        "beta": 0.13,
+        "max_slsqp_abs_gap": 5.273559366969494e-16,
+        "grid_abs_gap": 9.72146307898214e-09
+      },
+      {
+        "beta": 0.275,
+        "max_slsqp_abs_gap": 3.1363800445660672e-15,
+        "grid_abs_gap": -2.7755575615628914e-17
+      },
+      {
+        "beta": 0.49,
+        "max_slsqp_abs_gap": 1.7680301667155618e-14,
+        "grid_abs_gap": 5.343971365423528e-08
+      },
+      {
+        "beta": 0.555,
+        "max_slsqp_abs_gap": 3.2335245592207684e-14,
+        "grid_abs_gap": 5.097830719780205e-07
+      },
+      {
+        "beta": 0.82,
+        "max_slsqp_abs_gap": 1.0963452368173421e-14,
+        "grid_abs_gap": 2.8538550751744385e-07
+      },
+      {
+        "beta": 0.8350000000000001,
+        "max_slsqp_abs_gap": 1.8082757513582237e-14,
+        "grid_abs_gap": 6.316975181830387e-08
+      },
+      {
+        "beta": 0.97,
+        "max_slsqp_abs_gap": 8.978928711655954e-15,
+        "grid_abs_gap": 1.248995697041011e-05
+      },
+      {
+        "beta": 0.98,
+        "max_slsqp_abs_gap": 9.811595980124821e-15,
+        "grid_abs_gap": 1.9221703660365907e-05
+      }
+    ],
+    "coactive_witness": {
+      "beta": 0.62,
+      "truth_price_ratio": 16,
+      "F": 0.27506112469437655,
+      "Ldp_over_F": 0.024800000000000023,
+      "need": 1.0764,
+      "dp": 0.96,
+      "rates": [
+        0.6,
+        0.96
+      ],
+      "certificate": {
+        "multipliers": [
+          0.027811383675227,
+          0.056131080017942356,
+          0.0,
+          0.0
+        ],
+        "effective_costs": [
+          3.4751719778733543,
+          1.2548669364170932
+        ],
+        "effective_costs_with_box_caps": [
+          3.4751719778733543,
+          1.2548669364170932
+        ],
+        "stationarity": 0.0,
+        "complementarity": 0.0,
+        "slacks": [
+          0.0,
+          0.0,
+          0.4,
+          0.040000000000000036
+        ],
+        "active": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "max_slsqp_abs_gap": 5.551115123125783e-16,
+      "grid_abs_gap": 1.5408995215238086e-05,
+      "zero_DP_loss_cap": {
+        "rates": [
+          0.6024911931543512,
+          1.0
+        ],
+        "certificate": {
+          "multipliers": [
+            0.0,
+            0.0863358444367282,
+            0.0,
+            0.0
+          ],
+          "effective_costs": [
+            3.56608,
+            1.1966133067346472
+          ],
+          "effective_costs_with_box_caps": [
+            3.56608,
+            1.1966133067346472
+          ],
+          "stationarity": 0.0,
+          "complementarity": 0.0,
+          "slacks": [
+            0.02679793690978971,
+            0.0,
+            0.3975088068456488,
+            0.0
+          ],
+          "active": [
+            false,
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    "integer": {
+      "alpha": 0.99,
+      "beta": 0.43,
+      "signal_price_ratio": 19.385067699127248,
+      "V_range": [
+        0.001,
+        0.25
+      ],
+      "ceiling_error_supremum": 0.3333333333333333,
+      "supremum_V": 0.2178712576670682,
+      "supremum_side": "from_above",
+      "counterexample_open_interval": [
+        0.1639327561763578,
+        0.2178712576670682
+      ],
+      "example": {
+        "N_cont": 3.4238182381667945,
+        "p_cont": 0.6071959063489054,
+        "B_cont": 9.971284034669338,
+        "N_ceil": 4,
+        "B_ceil": 11.649314701948935,
+        "N_opt": 3,
+        "p_opt": 0.6968403903322364,
+        "B_opt": 9.978166864996833,
+        "finite_sample_comparison": {
+          "V_target": 0.190902006921713,
+          "at_asymp_opt": {
+            "N": 3,
+            "p": 0.6968403903322364,
+            "bern_hajek_mse": 0.19730819453077694,
+            "bern_bias": -0.027868937597571683,
+            "empty_review_prob": 0.09489012879482622,
+            "wor_var": 0.13552295918367335,
+            "wor_expected_reviews": 2.2319999999999998
+          },
+          "at_asymp_ceil": {
+            "N": 4,
+            "p": 0.6071959063489054,
+            "bern_hajek_mse": 0.17629162849210706,
+            "bern_bias": -0.025660667642964465,
+            "empty_review_prob": 0.0860497296568642,
+            "wor_var": 0.13504108163265297,
+            "wor_expected_reviews": 2.2478831738880003
+          },
+          "best_finite_bern_hajek": {
+            "B": 10.435912941600568,
+            "N": 4,
+            "p": 0.5414673046251994,
+            "mse": 0.1903163834662676
+          },
+          "best_finite_wor": {
+            "B": 11.133249099002732,
+            "N": 4,
+            "p": 0.36868686868686873,
+            "var": 0.17521790816326518
+          }
+        }
+      }
+    }
+  },
+  "frontiers": {
+    "fields": [
+      "alpha",
+      "beta",
+      "mixed_negative_hit_sensitivity",
+      "p_E2",
+      "p1_dp",
+      "B_signal_stat",
+      "B_signal_gov",
+      "B_signal_stab_welfare",
+      "B_signal_stab",
+      "ratio_stat",
+      "ratio_gov",
+      "ratio_stab_welfare",
+      "B_truth_stat_at_2",
+      "B_truth_gov_at_2",
+      "B_truth_stab_welfare_at_2"
+    ],
+    "max_relative_switch_residual": 1.02044153200817e-13,
+    "detectors": {
+      "kgw__paraphrase": {
+        "threshold": 2.903464745245191,
+        "endpoints": [
+          [
+            0.9903846153846154,
+            0.0,
+            0.20192307692307693,
+            0.009615384615384616
+          ],
+          [
+            0.9903846153846154,
+            0.7980769230769231,
+            0.20192307692307693,
+            0.007211538461538462
+          ]
+        ],
+        "signal_cutoffs": {
+          "identification": 1.2409638554216866,
+          "E2": 1.1657831325301204,
+          "DP": 0.563855421686747,
+          "welfare": 0.45108433734939757
+        },
+        "at_cost_ratio_2": {
+          "stat": [
+            {
+              "gamma": 0.536421007808,
+              "kind": "equal_budget"
+            }
+          ],
+          "gov": [
+            {
+              "gamma": 0.536421007808,
+              "kind": "equal_budget"
+            }
+          ],
+          "stab_welfare": [
+            {
+              "gamma": 0.450379411784,
+              "kind": "equal_budget"
+            }
+          ]
+        },
+        "at_gamma_099": {
+          "p_E2": 0.8229368932038834,
+          "signal_DP_floor": 0.43044906900328583,
+          "truth_budget": 4.2376807822539355,
+          "truth_rates": [
+            0.4826964009849933,
+            0.8794258315087324
+          ],
+          "truth_constraints": {
+            "multipliers": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "effective_costs": [
+              0.4185076923076923,
+              0.22149230769230768
+            ],
+            "effective_costs_with_box_caps": [
+              0.4185076923076923,
+              0.22149230769230768
+            ],
+            "stationarity": 0.0,
+            "complementarity": 0.0,
+            "slacks": [
+              0.42989711939635566,
+              0.4489767625054466,
+              0.5173035990150068,
+              0.12057416849126756
+            ],
+            "active": [
+              false,
+              false,
+              false,
+              false
+            ]
+          }
+        },
+        "additional_cost_slices": {
+          "1": {
+            "stat": [
+              {
+                "gamma": 0.00434738667,
+                "kind": "equal_budget"
+              },
+              {
+                "gamma": 0.074938471878,
+                "kind": "equal_budget"
+              }
+            ],
+            "gov": [
+              {
+                "gamma": 0.00434738667,
+                "kind": "equal_budget"
+              },
+              {
+                "gamma": 0.074938471878,
+                "kind": "equal_budget"
+              }
+            ],
+            "stab_welfare": [
+              {
+                "gamma": 0.00434738667,
+                "kind": "equal_budget"
+              },
+              {
+                "gamma": 0.074938471878,
+                "kind": "equal_budget"
+              }
+            ]
+          },
+          "3": {
+            "stat": [
+              {
+                "gamma": 0.719802928541,
+                "kind": "equal_budget"
+              }
+            ],
+            "gov": [
+              {
+                "gamma": 0.563855421689,
+                "kind": "signal_feasibility_jump"
+              }
+            ],
+            "stab_welfare": [
+              {
+                "gamma": 0.450589809609,
+                "kind": "equal_budget"
+              }
+            ]
+          }
+        },
+        "ranking_reversal_at_2": {
+          "gamma": 0.4507318745666988,
+          "signal": [
+            4.128976187038639,
+            4.128976187038639,
+            35.11389549205198
+          ],
+          "truth": [
+            4.687500000000002,
+            4.687500000000002,
+            17.53458274883531
+          ]
+        },
+        "noise_budget_witness_at_2": {
+          "gamma": 0.5501382147473735,
+          "B_available": 17.716290571243682,
+          "B_signal_gov": 4.788114248984826,
+          "B_signal_stab": 17.910951575403057,
+          "B_truth_stab": 17.521629567084307,
+          "B_truth_stab_welfare": 17.521629567084307,
+          "V_min_signal": 0.008107985522810321
+        }
+      },
+      "fft__composite": {
+        "threshold": 0.04672392085194588,
+        "endpoints": [
+          [
+            0.99,
+            0.0,
+            0.014,
+            0.01
+          ],
+          [
+            0.99,
+            0.986,
+            0.014,
+            0.010666666666666666
+          ]
+        ],
+        "signal_cutoffs": {
+          "identification": 1.0040567951318458,
+          "E2": 0.9432048681541582,
+          "DP": 0.4563894523326572,
+          "welfare": 0.36511156186612576
+        },
+        "at_cost_ratio_2": {
+          "stat": [
+            {
+              "gamma": 0.432650472957,
+              "kind": "equal_budget"
+            }
+          ],
+          "gov": [
+            {
+              "gamma": 0.432650472957,
+              "kind": "equal_budget"
+            }
+          ],
+          "stab_welfare": [
+            {
+              "gamma": 0.364539480328,
+              "kind": "equal_budget"
+            }
+          ]
+        },
+        "at_gamma_099": {
+          "p_E2": 1.0582575757575758,
+          "signal_DP_floor": 0.5390005531993362,
+          "truth_budget": 2.991361344778838,
+          "truth_rates": [
+            0.14759566153658943,
+            0.7373617303334106
+          ],
+          "truth_constraints": {
+            "multipliers": [
+              0.004158295396842506,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "effective_costs": [
+              0.37567338422292756,
+              0.23527283742065885
+            ],
+            "effective_costs_with_box_caps": [
+              0.37567338422292756,
+              0.23527283742065885
+            ],
+            "stationarity": 3.252606517456513e-17,
+            "complementarity": 0.0,
+            "slacks": [
+              0.0,
+              0.19836117713407442,
+              0.8524043384634106,
+              0.26263826966658943
+            ],
+            "active": [
+              true,
+              false,
+              false,
+              false
+            ]
+          }
+        },
+        "additional_cost_slices": {
+          "1": {
+            "stat": [
+              {
+                "gamma": 0.003915202773,
+                "kind": "equal_budget"
+              },
+              {
+                "gamma": 0.058806506937,
+                "kind": "equal_budget"
+              }
+            ],
+            "gov": [
+              {
+                "gamma": 0.003915202773,
+                "kind": "equal_budget"
+              },
+              {
+                "gamma": 0.058806506937,
+                "kind": "equal_budget"
+              }
+            ],
+            "stab_welfare": [
+              {
+                "gamma": 0.003915202773,
+                "kind": "equal_budget"
+              },
+              {
+                "gamma": 0.058806506937,
+                "kind": "equal_budget"
+              }
+            ]
+          },
+          "3": {
+            "stat": [
+              {
+                "gamma": 0.581162356571,
+                "kind": "equal_budget"
+              }
+            ],
+            "gov": [
+              {
+                "gamma": 0.456389452334,
+                "kind": "signal_feasibility_jump"
+              }
+            ],
+            "stab_welfare": [
+              {
+                "gamma": 0.364710227015,
+                "kind": "equal_budget"
+              }
+            ]
+          }
+        },
+        "ranking_reversal_at_2": {
+          "gamma": 0.3648255210970629,
+          "signal": [
+            4.139921821686952,
+            4.139921821686952,
+            35.11405966974264
+          ],
+          "truth": [
+            4.6875,
+            4.6875,
+            17.5345827488353
+          ]
+        },
+        "noise_budget_witness_at_2": {
+          "gamma": 0.4445199626448286,
+          "B_available": 17.730434911422947,
+          "B_signal_gov": 4.795557645282095,
+          "B_signal_stab": 17.938795169708516,
+          "B_truth_stab": 17.52207465313738,
+          "B_truth_stab_welfare": 17.52207465313738,
+          "V_min_signal": 0.008114111699864495
+        }
+      },
+      "cnn__composite": {
+        "threshold": 0.07412075251340866,
+        "endpoints": [
+          [
+            0.99,
+            0.0,
+            0.007333333333333333,
+            0.01
+          ],
+          [
+            0.99,
+            0.9926666666666667,
+            0.007333333333333333,
+            0.007333333333333333
+          ]
+        ],
+        "signal_cutoffs": {
+          "identification": 0.9973136333109469,
+          "E2": 0.9368703828072531,
+          "DP": 0.45332437877770315,
+          "welfare": 0.3626595030221625
+        },
+        "at_cost_ratio_2": {
+          "stat": [
+            {
+              "gamma": 0.42974482841,
+              "kind": "equal_budget"
+            }
+          ],
+          "gov": [
+            {
+              "gamma": 0.42974482841,
+              "kind": "equal_budget"
+            }
+          ],
+          "stab_welfare": [
+            {
+              "gamma": 0.362091263536,
+              "kind": "equal_budget"
+            }
+          ]
+        },
+        "at_gamma_099": {
+          "p_E2": 1.0665909090909091,
+          "signal_DP_floor": 0.542096587093229,
+          "truth_budget": 2.879245932151892,
+          "truth_rates": [
+            0.12821199792467153,
+            0.7549443165683837
+          ],
+          "truth_constraints": {
+            "multipliers": [
+              0.005459356590957642,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "effective_costs": [
+              0.3699719144442389,
+              0.23052861697871738
+            ],
+            "effective_costs_with_box_caps": [
+              0.3699719144442389,
+              0.23052861697871738
+            ],
+            "stationarity": 7.806255641895632e-18,
+            "complementarity": 0.0,
+            "slacks": [
+              0.0,
+              0.21284772947515462,
+              0.8717880020753285,
+              0.24505568343161632
+            ],
+            "active": [
+              true,
+              false,
+              false,
+              false
+            ]
+          }
+        },
+        "additional_cost_slices": {
+          "1": {
+            "stat": [
+              {
+                "gamma": 0.003888908597,
+                "kind": "equal_budget"
+              },
+              {
+                "gamma": 0.058411567334,
+                "kind": "equal_budget"
+              }
+            ],
+            "gov": [
+              {
+                "gamma": 0.003888908597,
+                "kind": "equal_budget"
+              },
+              {
+                "gamma": 0.058411567334,
+                "kind": "equal_budget"
+              }
+            ],
+            "stab_welfare": [
+              {
+                "gamma": 0.003888908597,
+                "kind": "equal_budget"
+              },
+              {
+                "gamma": 0.058411567334,
+                "kind": "equal_budget"
+              }
+            ]
+          },
+          "3": {
+            "stat": [
+              {
+                "gamma": 0.577259318582,
+                "kind": "equal_budget"
+              }
+            ],
+            "gov": [
+              {
+                "gamma": 0.453324378779,
+                "kind": "signal_feasibility_jump"
+              }
+            ],
+            "stab_welfare": [
+              {
+                "gamma": 0.362260863503,
+                "kind": "equal_budget"
+              }
+            ]
+          }
+        },
+        "ranking_reversal_at_2": {
+          "gamma": 0.36237538327908125,
+          "signal": [
+            4.139921821686933,
+            4.139921821686933,
+            35.11405966941541
+          ],
+          "truth": [
+            4.687500000000001,
+            4.687500000000001,
+            17.534582748835305
+          ]
+        },
+        "noise_budget_witness_at_2": {
+          "gamma": 0.44153460359385155,
+          "B_available": 17.730434911417582,
+          "B_signal_gov": 4.795557645279175,
+          "B_signal_stab": 17.938795169697592,
+          "B_truth_stab": 17.522074653137576,
+          "B_truth_stab_welfare": 17.522074653137576,
+          "V_min_signal": 0.00811411169986201
+        }
+      }
+    }
+  },
+  "stability": {
+    "settings": {
+      "gain": 4,
+      "tau": 0.4,
+      "cadence": 0.1,
+      "shrink": 0.0,
+      "control_variance": 0.001
+    },
+    "thresholds": {
+      "endogenous_w": {
+        "lambda_scan": 0.7524990094506091,
+        "lambda_sign": 0.8852929522948342,
+        "lambda_zero_filter": {
+          "2": 0.8022982544426114,
+          "4": 0.8187377414651346,
+          "8": 0.8415133099800538
+        },
+        "biased": {
+          "2": {
+            "continuous": [
+              0.7872340310526454,
+              100.59120371044234,
+              256.1213809321233
+            ],
+            "sampled": [
+              0.7861792791665431,
+              100.59122013457464,
+              256.1213840225288
+            ],
+            "first_sampled_crossing": 0.7861792791665431
+          },
+          "4": {
+            "continuous": [
+              1.0457174468262247,
+              201.38149275731573,
+              355.9880066756012
+            ],
+            "sampled": [
+              1.0449408114335854,
+              201.38152294120357,
+              355.98802126309886
+            ],
+            "first_sampled_crossing": 1.0449408114335854
+          },
+          "8": {
+            "continuous": [
+              1.4222209279861826,
+              402.4642737620456,
+              556.3595186019611
+            ],
+            "sampled": [
+              1.4216664892673925,
+              402.4643378065196,
+              556.3595632824326
+            ],
+            "first_sampled_crossing": 1.4216664892673925
+          }
+        },
+        "unbiased": {
+          "2": {
+            "continuous": [
+              168.39504476039036
+            ],
+            "sampled": [
+              168.3951402867296
+            ],
+            "first_sampled_crossing": 168.3951402867296
+          },
+          "4": {
+            "continuous": [
+              180.1731959736848
+            ],
+            "sampled": [
+              180.1733920099471
+            ],
+            "first_sampled_crossing": 180.1733920099471
+          },
+          "8": {
+            "continuous": [
+              204.53299049081951
+            ],
+            "sampled": [
+              204.53339805982176
+            ],
+            "first_sampled_crossing": 204.53339805982176
+          }
+        }
+      },
+      "w_equals_1": {
+        "lambda_scan": 0.7524990094506091,
+        "lambda_sign": 0.8852929522948342,
+        "lambda_zero_filter": {
+          "2": 0.8852929522948342,
+          "4": 0.8852929522948342,
+          "8": 0.8852929522948342
+        },
+        "biased": {
+          "2": {
+            "continuous": [
+              2.0131756328869934
+            ],
+            "sampled": [
+              2.012746923545441
+            ],
+            "first_sampled_crossing": 2.012746923545441
+          },
+          "4": {
+            "continuous": [
+              2.0131756328869934
+            ],
+            "sampled": [
+              2.0127469235462336
+            ],
+            "first_sampled_crossing": 2.0127469235462336
+          },
+          "8": {
+            "continuous": [
+              2.0131756328869934
+            ],
+            "sampled": [
+              2.0127469235248494
+            ],
+            "first_sampled_crossing": 2.0127469235248494
+          }
+        },
+        "unbiased": {
+          "2": {
+            "continuous": [],
+            "sampled": [],
+            "first_sampled_crossing": null
+          },
+          "4": {
+            "continuous": [],
+            "sampled": [],
+            "first_sampled_crossing": null
+          },
+          "8": {
+            "continuous": [],
+            "sampled": [],
+            "first_sampled_crossing": null
+          }
+        }
+      }
+    },
+    "comparison": {
+      "tau": 0.4,
+      "shrink": 0.0,
+      "spectral_radius": 0.9970117517580356,
+      "spectral_abscissa": -0.02992982446369572,
+      "lyapunov_residual": 5.204170427930421e-18,
+      "impulse_sum_error": 7.216449660063518e-16,
+      "noise_transfer": 0.12469036621393993,
+      "cross_cov_x_delta": -0.0019135134958937127,
+      "welfare_noise_transfer_origin": 0.11940473152280082,
+      "welfare_noise_transfer_u75": 0.11320928523857765,
+      "frozen_state_transfer": 0.12435300177159621
+    },
+    "biased_same_memory": {
+      "tau": 0.4,
+      "shrink": 0.7524990094506091,
+      "spectral_radius": 0.9993733732774405,
+      "spectral_abscissa": -0.00628759626000952,
+      "lyapunov_residual": 2.7755575615628914e-17,
+      "impulse_sum_error": 5.295763827461997e-14,
+      "noise_transfer": 0.1681472145395854,
+      "cross_cov_x_delta": -0.00589188956043921,
+      "welfare_noise_transfer_origin": 0.15187224395597176,
+      "welfare_noise_transfer_u75": 0.13279587717695013,
+      "frozen_state_transfer": 0.12435300177159621
+    },
+    "cadence_convergence_4d_biased_k4": [
+      {
+        "delta_audit": 0.1,
+        "tau_sampled": 1.0449408114335854,
+        "diff_vs_continuous": -0.0007766353926392799
+      },
+      {
+        "delta_audit": 0.05,
+        "tau_sampled": 1.045523376186071,
+        "diff_vs_continuous": -0.00019407064015375397
+      },
+      {
+        "delta_audit": 0.02,
+        "tau_sampled": 1.0456863994721617,
+        "diff_vs_continuous": -3.1047354063007404e-05
+      },
+      {
+        "delta_audit": 0.01,
+        "tau_sampled": 1.0457096851281373,
+        "diff_vs_continuous": -7.761698087360713e-06
+      },
+      {
+        "delta_audit": 0.002,
+        "tau_sampled": 1.0457171363223214,
+        "diff_vs_continuous": -3.10503903255821e-07
+      }
+    ],
+    "near_first_sampled_crossing": [
+      {
+        "branch": "biased",
+        "tau": 0.9926937708619061,
+        "radius": 0.9999495894836453,
+        "noise_transfer": 0.5889130049223201
+      },
+      {
+        "branch": "biased",
+        "tau": 1.0971878520052647,
+        "radius": 1.00005014864198,
+        "noise_transfer": null
+      },
+      {
+        "branch": "unbiased",
+        "tau": 171.16472240944972,
+        "radius": 0.9999845403423571,
+        "noise_transfer": 0.005256568856838154
+      },
+      {
+        "branch": "unbiased",
+        "tau": 189.18206161044446,
+        "radius": 1.00001409618411,
+        "noise_transfer": null
+      }
+    ]
+  },
+  "welfare": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "device_peak_allocated_bytes": 217081856,
+    "matched_method_cells": 51,
+    "matched_paths": 255000,
+    "max_archived_residual": 0.0,
+    "max_welfare_accounting_residual": 1.2789769243681803e-13,
+    "terms": [
+      "infringement",
+      "compliance",
+      "false_penalty_mean",
+      "false_penalty_variance",
+      "audit_base",
+      "review"
+    ],
+    "window_fields": [
+      "infringement",
+      "compliance",
+      "audit_base",
+      "fp_weight",
+      "fp_fine",
+      "fp_fine2",
+      "fp_below_oracle",
+      "fp_above_oracle",
+      "deterrence_shortfall",
+      "deterrence_excess",
+      "fp_uncapped_difference"
+    ],
+    "windows": "[0,2), [2,6), [6,T]",
+    "cells": {
+      "fixed_honesty__kgw__paraphrase__moderate": {
+        "HT": {
+          "losses": {
+            "infringement": 1.325180165333237,
+            "compliance": 1.4480000079485233,
+            "false_penalty_mean": 0.3357078745175554,
+            "false_penalty_variance": 0.02166363910228808,
+            "audit_base": 1.0906514688659572,
+            "review": 0.6444637544486655
+          },
+          "fp_weight": 0.03620966900218512,
+          "weighted_fine": 3.044868117390067,
+          "weighted_fine_variance": 0.5982832679575381,
+          "window_means": [
+            [
+              1.2218816754056465,
+              0.25464688552666437,
+              0.2402940747919999,
+              0.006367872504656504,
+              0.025548392687152362,
+              0.1118722906725849,
+              -0.015083077301710915,
+              0.019759313498412468,
+              0.2710215632271152,
+              0.2681816000436952,
+              -0.021557941959789374
+            ],
+            [
+              0.10230680329798081,
+              0.5606495599016191,
+              0.4021437398355924,
+              0.014019982651118923,
+              0.0403517027602289,
+              0.11911438296180615,
+              -0.0035564814059215705,
+              0.021857925123711087,
+              0.06809264360411511,
+              0.3529667939768961,
+              -3.5579813933597895e-05
+            ],
+            [
+              0.000991686629606067,
+              0.6327035625202448,
+              0.44821365423848464,
+              0.01582181384640964,
+              0.044353571238619355,
+              0.12638483998545227,
+              -3.1180136793869224e-05,
+              0.02096095014076714,
+              0.0006085341649447707,
+              0.3539572845425967,
+              -5.2393036285801936e-08
+            ]
+          ],
+          "J": -4.8656669102163725,
+          "MSE_ctrl": 0.0064399820158003935
+        },
+        "Adaptive_Xi": {
+          "losses": {
+            "infringement": 1.144444184946752,
+            "compliance": 1.4605124988983598,
+            "false_penalty_mean": 0.3336695406950042,
+            "false_penalty_variance": 0.020028899736196815,
+            "audit_base": 1.0906514688659572,
+            "review": 0.6444146303909886
+          },
+          "fp_weight": 0.03652256482621766,
+          "weighted_fine": 3.022578908044702,
+          "weighted_fine_variance": 0.548397951554024,
+          "window_means": [
+            [
+              1.0639536781261836,
+              0.26558036226139675,
+              0.2402940747919999,
+              0.006641282429680362,
+              0.025818024319084122,
+              0.109538839213187,
+              -0.012305762529514217,
+              0.019693410771773622,
+              0.23732475085299548,
+              0.2887497205178188,
+              -0.01569307147787851
+            ],
+            [
+              0.07961990938945677,
+              0.5622201910183618,
+              0.4021437398355924,
+              0.014059258916691818,
+              0.04022180537427854,
+              0.11778328187216872,
+              -0.0028420591043069572,
+              0.021220749008139486,
+              0.05397251438735193,
+              0.3389429743344535,
+              -3.150936037324276e-05
+            ],
+            [
+              0.0008705974311148132,
+              0.6327119456185997,
+              0.44821365423848464,
+              0.015822023479845477,
+              0.04435250441805797,
+              0.12637631934584587,
+              -2.7403508107824338e-05,
+              0.020955917585310124,
+              0.0005223944924131809,
+              0.34562350491731236,
+              -5.239312940597836e-08
+            ]
+          ],
+          "J": -4.6937212235334025,
+          "MSE_ctrl": 0.005081815979275339
+        },
+        "RTruth_Neyman": {
+          "losses": {
+            "infringement": 1.4338508572463955,
+            "compliance": 1.440476652354541,
+            "false_penalty_mean": 0.3363948527435347,
+            "false_penalty_variance": 0.023520588262466835,
+            "audit_base": 1.0906514688659572,
+            "review": 0.64439977828095
+          },
+          "fp_weight": 0.0337473937783456,
+          "weighted_fine": 3.1572178639977975,
+          "weighted_fine_variance": 0.6969601391132932,
+          "window_means": [
+            [
+              1.308842871039331,
+              0.24862649505971726,
+              0.2402940747919999,
+              0.005824805434225867,
+              0.023557625859130543,
+              0.10438613783876312,
+              -0.0189832095059722,
+              0.019910359449981034,
+              0.35393255673848845,
+              0.26296086698713167,
+              -0.025724343220716702
+            ],
+            [
+              0.12377135949783735,
+              0.5591635521647067,
+              0.4021437398355924,
+              0.01310004750896604,
+              0.039542741272005286,
+              0.12439128344353415,
+              -0.0022048495482644283,
+              0.030894567849854632,
+              0.042066136765197805,
+              0.47639346482548517,
+              -0.003031958843034037
+            ],
+            [
+              0.0012366267092341738,
+              0.6326866051301143,
+              0.44821365423848464,
+              0.014822540835153709,
+              0.04344750736922506,
+              0.13113801972370503,
+              -1.75953181420689e-05,
+              0.03234445344402337,
+              0.000348551323781333,
+              0.5299143099666728,
+              -0.002010284947104177
+            ]
+          ],
+          "J": -4.969294197753987,
+          "MSE_ctrl": 0.013030331928222642,
+          "paired_J_vs_HT": {
+            "mean": -0.10362728753761462,
+            "ci95": [
+              -0.10570031908744645,
+              -0.10155425598778278
+            ]
+          },
+          "paired_review_cost_vs_HT": {
+            "mean": -6.397616771553306e-05,
+            "ci95": [
+              -0.00018264133783457508,
+              5.4689002403508956e-05
+            ]
+          }
+        }
+      },
+      "evolving_honesty__kgw__paraphrase__moderate": {
+        "HT": {
+          "losses": {
+            "infringement": 1.303971472091793,
+            "compliance": 1.449468302096014,
+            "false_penalty_mean": 0.33437709254713777,
+            "false_penalty_variance": 0.021314115012406265,
+            "audit_base": 1.1747812015012051,
+            "review": 0.6443176495532611
+          },
+          "fp_weight": 0.03624638616018679,
+          "weighted_fine": 3.0372874951006743,
+          "weighted_fine_variance": 0.5880342089335734,
+          "window_means": [
+            [
+              1.216972140150364,
+              0.2549867764289529,
+              0.24254340496936952,
+              0.006376372046784366,
+              0.025494576066403412,
+              0.11130147800930544,
+              -0.014796205904089567,
+              0.01937909822169908,
+              0.27214853514348253,
+              0.2737677608597239,
+              -0.021531812167625515
+            ],
+            [
+              0.0867305392782713,
+              0.5617279166414442,
+              0.4269079185610829,
+              0.014046948770180421,
+              0.04024681888184633,
+              0.11804798267645498,
+              -0.0029850133881896695,
+              0.021170731276171258,
+              0.06365712822527556,
+              0.4136339279027591,
+              -2.5856973030813195e-05
+            ],
+            [
+              0.00026879266315603997,
+              0.6327536090256125,
+              0.5053298779707556,
+              0.015823065343221924,
+              0.04434930047867532,
+              0.1263417468737839,
+              -8.479616062376932e-06,
+              0.020938512854935077,
+              0.00021885816641722315,
+              0.5051620952594267,
+              -5.239403894136519e-08
+            ]
+          ],
+          "J": -4.928229832801822,
+          "MSE_ctrl": 0.006299766064825946
+        },
+        "Adaptive_Xi": {
+          "losses": {
+            "infringement": 1.1286618711842453,
+            "compliance": 1.4616051206203757,
+            "false_penalty_mean": 0.33282178566900344,
+            "false_penalty_variance": 0.019810271711881877,
+            "audit_base": 1.1757247452175095,
+            "review": 0.6442299201606279
+          },
+          "fp_weight": 0.03654988766508623,
+          "weighted_fine": 3.0176081911413464,
+          "weighted_fine_variance": 0.5420063638336531,
+          "window_means": [
+            [
+              1.0602242720893251,
+              0.26583855191010275,
+              0.24183736165682057,
+              0.006647738894920745,
+              0.025802667576986925,
+              0.1093172513509018,
+              -0.012158900293885461,
+              0.019551535741522814,
+              0.2380200716192245,
+              0.29310412428775323,
+              -0.015628490162779337
+            ],
+            [
+              0.06821847513390339,
+              0.5630095210822068,
+              0.42654897005349457,
+              0.014078997438921438,
+              0.04014146372036604,
+              0.11697465627489831,
+              -0.0024190648567817175,
+              0.020682550909024995,
+              0.05110414139688629,
+              0.4019501228614506,
+              -2.2724228275774112e-05
+            ],
+            [
+              0.00021912396101220595,
+              0.6327570476280676,
+              0.507338413507193,
+              0.0158231513312441,
+              0.04434910910610728,
+              0.12634014975508426,
+              -6.929461180162615e-06,
+              0.02093834442557685,
+              0.00017997455478412232,
+              0.508437422574011,
+              -5.239405145815558e-08
+            ]
+          ],
+          "J": -4.762853714563643,
+          "MSE_ctrl": 0.004984154768352234
+        },
+        "RTruth_Neyman": {
+          "losses": {
+            "infringement": 1.394855156506971,
+            "compliance": 1.4431763547134198,
+            "false_penalty_mean": 0.3339507767405933,
+            "false_penalty_variance": 0.022703307112719562,
+            "audit_base": 1.199214082224101,
+            "review": 0.6442468010920729
+          },
+          "fp_weight": 0.03381091756105082,
+          "weighted_fine": 3.1427710979222616,
+          "weighted_fine_variance": 0.6714785859249529,
+          "window_means": [
+            [
+              1.300505599959053,
+              0.2492036907498905,
+              0.24361753806374478,
+              0.0058383754808173285,
+              0.023447014110495778,
+              0.10320494413724549,
+              -0.01848808798646202,
+              0.019086024440137708,
+              0.3560723012614212,
+              0.2728232028900051,
+              -0.025496304997151074
+            ],
+            [
+              0.0942163622220037,
+              0.5612096673607252,
+              0.43758843905531813,
+              0.013148090831467542,
+              0.03937027624333675,
+              0.12237120367597257,
+              -0.0016791299983801356,
+              0.030041585489545372,
+              0.037627725823556765,
+              0.6469467717984607,
+              -0.0025699610376308905
+            ],
+            [
+              0.00013319432591532565,
+              0.6327629966028081,
+              0.5180081051050365,
+              0.014824451248766015,
+              0.04344268415127005,
+              0.13107793604009418,
+              -1.8944004878239132e-06,
+              0.0323298695275034,
+              5.791194001627391e-05,
+              0.8772159306922167,
+              -0.0020070163640156227
+            ]
+          ],
+          "J": -5.038146478389877,
+          "MSE_ctrl": 0.01258573603096751,
+          "paired_J_vs_HT": {
+            "mean": -0.10991664558805414,
+            "ci95": [
+              -0.11209778066027012,
+              -0.10773551051583816
+            ]
+          },
+          "paired_review_cost_vs_HT": {
+            "mean": -7.084846118815285e-05,
+            "ci95": [
+              -0.00018928180791503752,
+              4.758488553873182e-05
+            ]
+          }
+        }
+      },
+      "fixed_honesty__kgw__paraphrase__severe": {
+        "HT": {
+          "losses": {
+            "infringement": 1.71008218389504,
+            "compliance": 1.4213529451250169,
+            "false_penalty_mean": 0.5416960640832116,
+            "false_penalty_variance": 0.05427544996203937,
+            "audit_base": 0.940954208433513,
+            "review": 1.552927280444484
+          },
+          "fp_weight": 0.0628675341112987,
+          "weighted_fine": 2.9353820013357206,
+          "weighted_fine_variance": 0.8633303457703912,
+          "window_means": [
+            [
+              1.464956152411953,
+              0.23781865250315096,
+              0.20731253511464565,
+              0.010518901937639363,
+              0.04297821201870266,
+              0.19348686787696373,
+              -0.02767880369516212,
+              0.03756625140257243,
+              0.24690326473786323,
+              0.24387839207615006,
+              -0.036433166715071505
+            ],
+            [
+              0.23751200562644045,
+              0.5512891997404176,
+              0.34694754025032554,
+              0.024383945373133896,
+              0.06792328471833109,
+              0.20042182254080515,
+              -0.012034030417228421,
+              0.05746853503925625,
+              0.11694231823627416,
+              0.43514656426669723,
+              -0.00018449898877425047
+            ],
+            [
+              0.007614025856645297,
+              0.632245092881447,
+              0.38669413306847666,
+              0.027964686800525506,
+              0.07363873136163222,
+              0.20206282362747946,
+              -0.0004874969479245812,
+              0.05556206976896605,
+              0.004932401615161795,
+              0.4467023285984703,
+              -1.3518620146175164e-05
+            ]
+          ],
+          "J": -6.221288131943285,
+          "MSE_ctrl": 0.009938913683585375
+        },
+        "Adaptive_Xi": {
+          "losses": {
+            "infringement": 1.1969486818074002,
+            "compliance": 1.456877572192621,
+            "false_penalty_mean": 0.5246071122982641,
+            "false_penalty_variance": 0.0451021633282539,
+            "audit_base": 0.940954208433513,
+            "review": 1.5520003987179483
+          },
+          "fp_weight": 0.06443881569313531,
+          "weighted_fine": 2.8532729035650304,
+          "weighted_fine_variance": 0.6999222881909458,
+          "window_means": [
+            [
+              1.0682055296170445,
+              0.26528600331202895,
+              0.20731253511464565,
+              0.011733803992647484,
+              0.043275312527474845,
+              0.17746365692833568,
+              -0.020840356017642576,
+              0.03892825367120532,
+              0.24944020449454346,
+              0.3373275236611273,
+              -0.02162026118867693
+            ],
+            [
+              0.12285306209831874,
+              0.5592271266000582,
+              0.34694754025032554,
+              0.024735045984233255,
+              0.06695695250467212,
+              0.19028333780218984,
+              -0.006889835920763415,
+              0.0538980367102821,
+              0.06723307147459741,
+              0.39515457875646937,
+              -4.352470310685545e-05
+            ],
+            [
+              0.005890090092039515,
+              0.6323644422805346,
+              0.38669413306847666,
+              0.027969965716254343,
+              0.07362926172289701,
+              0.20196228089599022,
+              -0.00037994470641774375,
+              0.05552021332807641,
+              0.0033963447035884014,
+              0.39300383777105147,
+              -1.2452190169284151e-05
+            ]
+          ],
+          "J": -5.716490136777988,
+          "MSE_ctrl": 0.008135526603380669
+        },
+        "RTruth_Neyman": {
+          "losses": {
+            "infringement": 2.233632907804984,
+            "compliance": 1.3851071257774064,
+            "false_penalty_mean": 0.37166387758932307,
+            "false_penalty_variance": 0.04186060951455772,
+            "audit_base": 0.940954208433513,
+            "review": 1.5529713303156396
+          },
+          "fp_weight": 0.044139564287903756,
+          "weighted_fine": 2.9017577691273977,
+          "weighted_fine_variance": 0.9483693414261778,
+          "window_means": [
+            [
+              1.7239546774252026,
+              0.21988798538684942,
+              0.20731253511464565,
+              0.007007226868227261,
+              0.030708462850435183,
+              0.14590663256593203,
+              -0.018770055522951138,
+              0.02316467099467683,
+              0.1774363710241084,
+              0.16167689535305624,
+              -0.03021116308174136
+            ],
+            [
+              0.4686207688951522,
+              0.535289362283353,
+              0.34694754025032554,
+              0.017058203498791426,
+              0.048406568536062795,
+              0.14653838712247724,
+              -0.01585068045811537,
+              0.03355362786012208,
+              0.16343671109511865,
+              0.2670128932032397,
+              -0.000659658591948398
+            ],
+            [
+              0.04105746148462827,
+              0.6299297781072037,
+              0.38669413306847666,
+              0.02007413392088506,
+              0.04896729221182456,
+              0.12107946741547207,
+              -0.002200809988952413,
+              0.01504586296809013,
+              0.023963704226589787,
+              0.14268929405414177,
+              -6.067630957624729e-06
+            ]
+          ],
+          "J": -6.526190059435407,
+          "MSE_ctrl": 0.006646525420479973,
+          "paired_J_vs_HT": {
+            "mean": -0.3049019274921218,
+            "ci95": [
+              -0.3108178648782692,
+              -0.29898599010597443
+            ]
+          },
+          "paired_review_cost_vs_HT": {
+            "mean": 4.4049871155708285e-05,
+            "ci95": [
+              -0.00023044378410952795,
+              0.0003185435264209445
+            ]
+          }
+        }
+      },
+      "evolving_honesty__kgw__paraphrase__severe": {
+        "HT": {
+          "losses": {
+            "infringement": 1.7191281858749232,
+            "compliance": 1.420726683449486,
+            "false_penalty_mean": 0.5424665936148755,
+            "false_penalty_variance": 0.054418996343804094,
+            "audit_base": 0.9127746429806722,
+            "review": 1.55360532874003
+          },
+          "fp_weight": 0.06283983407565022,
+          "weighted_fine": 2.938116312532105,
+          "weighted_fine_variance": 0.8659952265038028,
+          "window_means": [
+            [
+              1.4658594541925463,
+              0.23775611622603302,
+              0.20664969163721986,
+              0.010516135909997594,
+              0.04299609496603044,
+              0.19367218487009205,
+              -0.027735471521754575,
+              0.03766206774337116,
+              0.246313807318395,
+              0.2428278102493589,
+              -0.0364533318123876
+            ],
+            [
+              0.24397921699054453,
+              0.5508414697229032,
+              0.33906792265042507,
+              0.024364141930051455,
+              0.06798303859123414,
+              0.20102153356136165,
+              -0.012355240757179914,
+              0.05774216777948469,
+              0.1172690228211282,
+              0.4225625443142142,
+              -0.0001897902529316665
+            ],
+            [
+              0.009289514691831287,
+              0.6321290975005511,
+              0.36705702869302786,
+              0.02795955623560122,
+              0.0736516080172138,
+              0.20219187152722518,
+              -0.0005931381233720271,
+              0.05563537789025897,
+              0.005627219603280921,
+              0.41441833942927386,
+              -1.4401157464897702e-05
+            ]
+          ],
+          "J": -6.203120431003792,
+          "MSE_ctrl": 0.00997381247424932
+        },
+        "Adaptive_Xi": {
+          "losses": {
+            "infringement": 1.2080890054375202,
+            "compliance": 1.4561063190182277,
+            "false_penalty_mean": 0.5254838819317688,
+            "false_penalty_variance": 0.04528968274134049,
+            "audit_base": 0.9090378315685977,
+            "review": 1.5526340957016098
+          },
+          "fp_weight": 0.06440470257196014,
+          "weighted_fine": 2.85641240371803,
+          "weighted_fine_variance": 0.703204594272255,
+          "window_means": [
+            [
+              1.0699316179312603,
+              0.26516650489027505,
+              0.20523811529184027,
+              0.011728518485531482,
+              0.043291537127609366,
+              0.1776523421988908,
+              -0.020924471655288907,
+              0.039020256040636664,
+              0.2487167557035561,
+              0.3350483839310624,
+              -0.02163500559446693
+            ],
+            [
+              0.1300647405791399,
+              0.5587278565513873,
+              0.3355304483869667,
+              0.024712962885926684,
+              0.06702950345831914,
+              0.1909942737888871,
+              -0.007283084718279166,
+              0.05429121984888126,
+              0.0679219183904406,
+              0.37559000821616506,
+              -4.6056163575973365e-05
+            ],
+            [
+              0.008092646927116896,
+              0.6322119575765688,
+              0.36826926788978787,
+              0.027963221200502073,
+              0.07364535069838932,
+              0.20212694868532965,
+              -0.0005208238536028342,
+              0.05561382469571565,
+              0.004227023258639869,
+              0.35453481347981053,
+              -1.429555848015899e-05
+            ]
+          ],
+          "J": -5.696640816399059,
+          "MSE_ctrl": 0.008178084512239612
+        },
+        "RTruth_Neyman": {
+          "losses": {
+            "infringement": 2.17898696940382,
+            "compliance": 1.388890306128254,
+            "false_penalty_mean": 0.3665447751355095,
+            "false_penalty_variance": 0.04144507909691775,
+            "audit_base": 1.0041630670923993,
+            "review": 1.5536745672124157
+          },
+          "fp_weight": 0.044252156588442594,
+          "weighted_fine": 2.8780364929022175,
+          "weighted_fine_variance": 0.9365663120640323,
+          "window_means": [
+            [
+              1.7218386872745894,
+              0.22003447701266027,
+              0.2081236905100092,
+              0.007010632941030279,
+              0.030644020807808744,
+              0.14538748579922298,
+              -0.018628947895335934,
+              0.02297259447505895,
+              0.17914750057713105,
+              0.16462096124861408,
+              -0.030301664006022935
+            ],
+            [
+              0.4355235753950183,
+              0.5375807064487506,
+              0.36028151621408033,
+              0.017128138554736803,
+              0.04800237108139412,
+              0.14333382626777932,
+              -0.014690554752992356,
+              0.031625387597728205,
+              0.16629407587615033,
+              0.28385308695430606,
+              -0.0006438225936547722
+            ],
+            [
+              0.021624706734207882,
+              0.6312751226668459,
+              0.43575786036831016,
+              0.020113385092675556,
+              0.04871292966195793,
+              0.11926854216542572,
+              -0.0011767842013865272,
+              0.013585949778744126,
+              0.016793702754149136,
+              0.19254108668084757,
+              -4.613526125812592e-06
+            ]
+          ],
+          "J": -6.533704764069318,
+          "MSE_ctrl": 0.006333772572710739,
+          "paired_J_vs_HT": {
+            "mean": -0.3305843330655263,
+            "ci95": [
+              -0.3366443627853284,
+              -0.32452430334572424
+            ]
+          },
+          "paired_review_cost_vs_HT": {
+            "mean": 6.923847238584995e-05,
+            "ci95": [
+              -0.00020842450016945319,
+              0.0003469014449411531
+            ]
+          }
+        }
+      },
+      "fixed_honesty__fft__composite__moderate": {
+        "HT": {
+          "losses": {
+            "infringement": 2.307370053672003,
+            "compliance": 1.3800022464481465,
+            "false_penalty_mean": 0.858961051162351,
+            "false_penalty_variance": 0.11200593696541317,
+            "audit_base": 1.0906514688659572,
+            "review": 0.9198209819523027
+          },
+          "fp_weight": 0.08622458480585295,
+          "weighted_fine": 3.156248433290536,
+          "weighted_fine_variance": 1.2990023346312498,
+          "window_means": [
+            [
+              1.7787156912466044,
+              0.2160968382761372,
+              0.2402940747919999,
+              0.013502050598957135,
+              0.058758941202568464,
+              0.2822439482692891,
+              -0.05206999080565922,
+              0.05579136063955734,
+              0.26317546854221086,
+              0.19017617465469489,
+              -0.08566773833237873
+            ],
+            [
+              0.49562707020319724,
+              0.5334196952697201,
+              0.4021437398355924,
+              0.03332885281185251,
+              0.10300840982673735,
+              0.3538384864200247,
+              -0.03437186090458043,
+              0.13576983549534952,
+              0.1779391959254817,
+              0.5001732156187711,
+              -0.008186483006298777
+            ],
+            [
+              0.033027292222200584,
+              0.6304857129022946,
+              0.44821365423848464,
+              0.039393681395043345,
+              0.11037885967529451,
+              0.3348845534384498,
+              -0.0028569994946646754,
+              0.13085026801119773,
+              0.015710535071546575,
+              0.5209393308042001,
+              -0.00111140759027373
+            ]
+          ],
+          "J": -6.668811739066317,
+          "MSE_ctrl": 0.021295480089985448
+        },
+        "Adaptive_Xi": {
+          "losses": {
+            "infringement": 1.8376491614093415,
+            "compliance": 1.412521385143259,
+            "false_penalty_mean": 0.8481983247861731,
+            "false_penalty_variance": 0.10518035989286267,
+            "audit_base": 1.0906514688659572,
+            "review": 0.9200180995651226
+          },
+          "fp_weight": 0.08825642876802514,
+          "weighted_fine": 3.1000987654718335,
+          "weighted_fine_variance": 1.191758621565356,
+          "window_means": [
+            [
+              1.4743491386504046,
+              0.23716836884048922,
+              0.2402940747919999,
+              0.014818631045700189,
+              0.061420589813658034,
+              0.2828492367340514,
+              -0.04600482915005573,
+              0.0664750561933222,
+              0.27024207098132935,
+              0.2598405451035906,
+              -0.059541823148585866
+            ],
+            [
+              0.3353333218224094,
+              0.5445169547730048,
+              0.4021437398355924,
+              0.03402222602600219,
+              0.1018471925124164,
+              0.3361385462150638,
+              -0.024896624143024387,
+              0.13220341824037268,
+              0.13031251533592086,
+              0.47910409754038585,
+              -0.003984949048403986
+            ],
+            [
+              0.027966700936522808,
+              0.6308360615297668,
+              0.44821365423848464,
+              0.0394155716963227,
+              0.11033586354263361,
+              0.3343909017299198,
+              -0.0024434451276497456,
+              0.1306356024321705,
+              0.012459259367502673,
+              0.48053465164067666,
+              -0.001114073595667226
+            ]
+          ],
+          "J": -6.2142187996628495,
+          "MSE_ctrl": 0.018724115128801587
+        },
+        "RTruth_Neyman": {
+          "losses": {
+            "infringement": 2.243318397031523,
+            "compliance": 1.3844365919078752,
+            "false_penalty_mean": 0.6685054519105769,
+            "false_penalty_variance": 0.08105227521274505,
+            "audit_base": 1.0906514688659572,
+            "review": 0.919822614794489
+          },
+          "fp_weight": 0.07405852387048148,
+          "weighted_fine": 3.004449793139557,
+          "weighted_fine_variance": 1.0944354677456807,
+          "window_means": [
+            [
+              1.7418906491101545,
+              0.21864626427019904,
+              0.2402940747919999,
+              0.011696180002965156,
+              0.05061057964277232,
+              0.2408892855344152,
+              -0.04130043553128044,
+              0.045269825289866866,
+              0.24640394771812776,
+              0.18647963799520403,
+              -0.06633151552172749
+            ],
+            [
+              0.4671172208417176,
+              0.5353934540716682,
+              0.4021437398355924,
+              0.02864013356063089,
+              0.08442104760097832,
+              0.2720487784460011,
+              -0.027856282589173186,
+              0.08737763617061003,
+              0.17422256058685337,
+              0.40068820477994976,
+              -0.006260587391870836
+            ],
+            [
+              0.03431052707965347,
+              0.6303968735660088,
+              0.44821365423848464,
+              0.03372221030688548,
+              0.08747348947913888,
+              0.23661966314290508,
+              -0.0028707982563634152,
+              0.06221240700455912,
+              0.01895952867716791,
+              0.325553468446624,
+              -0.0005635137025410438
+            ]
+          ],
+          "J": -6.387786799723306,
+          "MSE_ctrl": 0.014029553240172925,
+          "paired_J_vs_HT": {
+            "mean": 0.2810249393430111,
+            "ci95": [
+              0.27850809924534153,
+              0.28354177944068065
+            ]
+          },
+          "paired_review_cost_vs_HT": {
+            "mean": 1.6328421860818177e-06,
+            "ci95": [
+              -0.00028161832351194756,
+              0.00028488400788411123
+            ]
+          }
+        }
+      },
+      "evolving_honesty__fft__composite__moderate": {
+        "HT": {
+          "losses": {
+            "infringement": 2.295808039206111,
+            "compliance": 1.380802693603486,
+            "false_penalty_mean": 0.8573115795823134,
+            "false_penalty_variance": 0.11167296912920888,
+            "audit_base": 1.1096543871168967,
+            "review": 0.9196512058766341
+          },
+          "fp_weight": 0.08627459792996563,
+          "weighted_fine": 3.1523024016191723,
+          "weighted_fine_variance": 1.2943899109197896,
+          "window_means": [
+            [
+              1.7789336918864362,
+              0.21608174592414853,
+              0.2405864764423475,
+              0.013501107606445902,
+              0.058704456075785616,
+              0.2817894185295827,
+              -0.05200457543649828,
+              0.055560317590132635,
+              0.26387401839298485,
+              0.19110990835992905,
+              -0.08548123842012613
+            ],
+            [
+              0.4882540955774823,
+              0.5339301319745746,
+              0.40661135240494706,
+              0.03336074565337451,
+              0.10293100097383442,
+              0.3528850866676526,
+              -0.03372802665552014,
+              0.1352104652362928,
+              0.17790254807931782,
+              0.5174089943518138,
+              -0.008020440265320663
+            ],
+            [
+              0.028620251742195336,
+              0.6307908157047536,
+              0.46245655826960447,
+              0.039412744670145154,
+              0.11032816520373909,
+              0.3343100435142864,
+              -0.0024769935503560245,
+              0.13049194777383055,
+              0.014421590761001482,
+              0.5761750104392002,
+              -0.0010802082753861375
+            ]
+          ],
+          "J": -6.674900874514645,
+          "MSE_ctrl": 0.02120620818895403
+        },
+        "Adaptive_Xi": {
+          "losses": {
+            "infringement": 1.8405512787662697,
+            "compliance": 1.4123204693262406,
+            "false_penalty_mean": 0.8483700835677559,
+            "false_penalty_variance": 0.10528655978437584,
+            "audit_base": 1.1132371321719767,
+            "review": 0.9199372439488037
+          },
+          "fp_weight": 0.08824387525012468,
+          "weighted_fine": 3.1006331555906517,
+          "weighted_fine_variance": 1.1931316421218376,
+          "window_means": [
+            [
+              1.4765578728771491,
+              0.23701545647094577,
+              0.23968373982699845,
+              0.01480907685431427,
+              0.061437190804644,
+              0.2831482645576667,
+              -0.04614059991602348,
+              0.06655621916133714,
+              0.269323905928388,
+              0.2578352535374566,
+              -0.0597278637437382
+            ],
+            [
+              0.33973653242509283,
+              0.5442121171158969,
+              0.40423719074582437,
+              0.034003179317574635,
+              0.10187962835924269,
+              0.33658874754254536,
+              -0.025173091696490773,
+              0.13228278187145137,
+              0.13188988242567878,
+              0.48914719163611353,
+              -0.004081842462782815
+            ],
+            [
+              0.02425687346402354,
+              0.6310928957393996,
+              0.46931620159914944,
+              0.03943161907823544,
+              0.11029506621445505,
+              0.3339196312519182,
+              -0.0021192970616817574,
+              0.13034091344623122,
+              0.011961195997127506,
+              0.5735268928902354,
+              -0.0010777580513162245
+            ]
+          ],
+          "J": -6.23970276756541,
+          "MSE_ctrl": 0.018737417048749892
+        },
+        "RTruth_Neyman": {
+          "losses": {
+            "infringement": 2.1547367916824185,
+            "compliance": 1.3905691645858902,
+            "false_penalty_mean": 0.6555087961389754,
+            "false_penalty_variance": 0.07862556516844921,
+            "audit_base": 1.1743135474809048,
+            "review": 0.9196034513856964
+          },
+          "fp_weight": 0.07438790308078243,
+          "weighted_fine": 2.9685071793462896,
+          "weighted_fine_variance": 1.0569670862084235,
+          "window_means": [
+            [
+              1.738910837687908,
+              0.2188525589071231,
+              0.2419787389273049,
+              0.01170742409336571,
+              0.050382930477373584,
+              0.23895888064075188,
+              -0.04065233271414895,
+              0.044406646287951296,
+              0.25044256370522994,
+              0.19492919289574748,
+              -0.06636353799434097
+            ],
+            [
+              0.4050607525312732,
+              0.5396896711085458,
+              0.42554912944474355,
+              0.02887046827338309,
+              0.08334275224141863,
+              0.2619364268055234,
+              -0.023998449977852217,
+              0.08093807579063314,
+              0.17630422179329225,
+              0.4768391940575517,
+              -0.005661337220053533
+            ],
+            [
+              0.010765201463229769,
+              0.6320269345702231,
+              0.5067856791088561,
+              0.033810010714033584,
+              0.08709534163302621,
+              0.23323905386114666,
+              -0.0009156625028661846,
+              0.05960546951959096,
+              0.008994507510850139,
+              0.5173045246829711,
+              -0.00038456666779942235
+            ]
+          ],
+          "J": -6.373357316442327,
+          "MSE_ctrl": 0.013275780136807606,
+          "paired_J_vs_HT": {
+            "mean": 0.30154355807231714,
+            "ci95": [
+              0.29906226603385183,
+              0.30402485011078245
+            ]
+          },
+          "paired_review_cost_vs_HT": {
+            "mean": -4.775449093774571e-05,
+            "ci95": [
+              -0.00033107477370818535,
+              0.00023556579183269395
+            ]
+          }
+        }
+      },
+      "fixed_honesty__fft__composite__severe": {
+        "HT": {
+          "losses": {
+            "infringement": 7.150183116608049,
+            "compliance": 1.0447305728602716,
+            "false_penalty_mean": 2.0319766794187317,
+            "false_penalty_variance": 0.003710458179256193,
+            "audit_base": 0.940954208433513,
+            "review": 1.9678911001561155
+          },
+          "fp_weight": 0.09435077884675874,
+          "weighted_fine": 4.640733346944508,
+          "weighted_fine_variance": 0.0393262061491044,
+          "window_means": [
+            [
+              2.6564126383989572,
+              0.15533320347328208,
+              0.20731253511464565,
+              0.014028314198120373,
+              0.06591297383685293,
+              0.31030739981997896,
+              -0.010862303307224461,
+              0.012737866432154018,
+              0.018192232602408816,
+              0.015468861625435988,
+              0.0
+            ],
+            [
+              3.0561750364433706,
+              0.3561509899146322,
+              0.34694754025032554,
+              0.032164391622512604,
+              0.14984123841591127,
+              0.6993730580854125,
+              -0.018073790790187543,
+              0.03234390996977611,
+              0.0228644065920181,
+              0.031441198523445624,
+              0.0
+            ],
+            [
+              1.4375954417657297,
+              0.5332463794723568,
+              0.38669413306847666,
+              0.04815807302612592,
+              0.22210259345157682,
+              1.0260066796925995,
+              -0.01330524109259174,
+              0.052171352634965425,
+              0.012219046790824273,
+              0.04037782601804235,
+              0.0
+            ]
+          ],
+          "J": -13.139446135655907,
+          "MSE_ctrl": 0.15220728700788136
+        },
+        "EMA_fixed": {
+          "losses": {
+            "infringement": 7.1520859884424555,
+            "compliance": 1.0445988355794245,
+            "false_penalty_mean": 1.9968055143463932,
+            "false_penalty_variance": 0.0016467364446317578,
+            "audit_base": 0.940954208433513,
+            "review": 1.9679197921022888
+          },
+          "fp_weight": 0.09433888150655075,
+          "weighted_fine": 4.6006852462658925,
+          "weighted_fine_variance": 0.01745554344437941,
+          "window_means": [
+            [
+              2.6583316308880867,
+              0.15520035014711137,
+              0.20731253511464565,
+              0.014016316066619143,
+              0.06562672867664099,
+              0.3075290403483839,
+              -0.00648365786175451,
+              0.005803279173075443,
+              0.011261266308344018,
+              0.007316372963654185,
+              0.0
+            ],
+            [
+              3.0544507022521166,
+              0.35627036689710206,
+              0.34694754025032554,
+              0.03217517269044049,
+              0.14906811588803187,
+              0.6912612084910822,
+              -0.01013594702032906,
+              0.015876614757234796,
+              0.011633612176024613,
+              0.01658442586936359,
+              0.0
+            ],
+            [
+              1.4393036553022556,
+              0.533128118535213,
+              0.38669413306847666,
+              0.04814739274949118,
+              0.21932865573174148,
+              0.9996620019515589,
+              -0.009419710783666817,
+              0.02193180651719427,
+              0.008217643649912794,
+              0.017618340168627213,
+              0.0
+            ]
+          ],
+          "J": -13.104011075348696,
+          "MSE_ctrl": 0.04021510982906887
+        },
+        "Adaptive_Kalman": {
+          "losses": {
+            "infringement": 7.151141719189778,
+            "compliance": 1.0446642080661506,
+            "false_penalty_mean": 2.0199965536865645,
+            "false_penalty_variance": 0.0008879278431237481,
+            "audit_base": 0.940954208433513,
+            "review": 1.967939512647227
+          },
+          "fp_weight": 0.09434478536846301,
+          "weighted_fine": 4.627179677245858,
+          "weighted_fine_variance": 0.009411520092562096,
+          "window_means": [
+            [
+              2.6619061604536705,
+              0.15495288271564783,
+              0.20731253511464565,
+              0.013993967007919801,
+              0.06522833750014312,
+              0.30412600735797835,
+              -0.0061075395312148485,
+              0.002500644075595737,
+              0.013211904342435372,
+              0.0025357129164510417,
+              0.0
+            ],
+            [
+              3.063917344681715,
+              0.35561498395967006,
+              0.34694754025032554,
+              0.032115984329157715,
+              0.1496400225228219,
+              0.6975311714129503,
+              -0.0018998440118049868,
+              0.01518503175592309,
+              0.002869372127899526,
+              0.01478699712787301,
+              0.0
+            ],
+            [
+              1.4253182140543883,
+              0.5340963413908351,
+              0.38669413306847666,
+              0.04823483403138547,
+              0.22168191348810898,
+              1.0192273027587633,
+              -0.00039163431940625966,
+              0.0310335714991099,
+              0.0002968132450671992,
+              0.02562848569656652,
+              0.0
+            ]
+          ],
+          "J": -13.12558412986634,
+          "MSE_ctrl": 0.025421792659878564
+        },
+        "Adaptive_Xi": {
+          "losses": {
+            "infringement": 6.4351959986054865,
+            "compliance": 1.0942296810296783,
+            "false_penalty_mean": 2.12340305495416,
+            "false_penalty_variance": 0.0038240247873591038,
+            "audit_base": 0.940954208433513,
+            "review": 1.9679896902268468
+          },
+          "fp_weight": 0.098821098304547,
+          "weighted_fine": 4.6354444475937076,
+          "weighted_fine_variance": 0.03869644087110041,
+          "window_means": [
+            [
+              2.5866822125244284,
+              0.16016069449536507,
+              0.20731253511464565,
+              0.014464290276203676,
+              0.0679385169710186,
+              0.31973381204713985,
+              -0.010905707704393855,
+              0.013230332817982433,
+              0.020221697408928645,
+              0.0174930800651505,
+              0.0
+            ],
+            [
+              2.7107453264372126,
+              0.3800653544535193,
+              0.34694754025032554,
+              0.03432412445553558,
+              0.1597008588460267,
+              0.7444319778650563,
+              -0.01831915153400555,
+              0.03533514053533666,
+              0.022697824873194314,
+              0.03417784875616699,
+              0.0
+            ],
+            [
+              1.1377684596438449,
+              0.5540036320807974,
+              0.38669413306847666,
+              0.05003268357280791,
+              0.23044033562387872,
+              1.063061289829322,
+              -0.012185931362656326,
+              0.054841104683896844,
+              0.009848134963957162,
+              0.03770296502407968,
+              0.0
+            ]
+          ],
+          "J": -12.565596658037022,
+          "MSE_ctrl": 0.15163802779112626
+        },
+        "Empirical_Bayes_Shrink": {
+          "losses": {
+            "infringement": 7.501009378165025,
+            "compliance": 1.0204426009063252,
+            "false_penalty_mean": 1.926933341027069,
+            "false_penalty_variance": 0.0001737286796741344,
+            "audit_base": 0.940954208433513,
+            "review": 1.9678360620687796
+          },
+          "fp_weight": 0.09215730511296252,
+          "weighted_fine": 4.5726552802280755,
+          "weighted_fine_variance": 0.0018851319432700983,
+          "window_means": [
+            [
+              2.6793186045724804,
+              0.15374740581511376,
+              0.20731253511464565,
+              0.013885099049613922,
+              0.06322228072976142,
+              0.28788970189847096,
+              -0.01792483358291861,
+              0.0003183101425689452,
+              0.037716168812873783,
+              0.00028482686893379505,
+              0.0
+            ],
+            [
+              3.1930165540777677,
+              0.3466773463860952,
+              0.34694754025032554,
+              0.031308816349179876,
+              0.14297017969467385,
+              0.6529226353815055,
+              -0.022234165123646617,
+              0.006776232316438359,
+              0.037115012979148536,
+              0.005288629731420051,
+              0.0
+            ],
+            [
+              1.6286742195147594,
+              0.5200178487051157,
+              0.38669413306847666,
+              0.04696338971416872,
+              0.21521112741194337,
+              0.9862947324267644,
+              -0.009068577188596204,
+              0.02941734208248855,
+              0.010528600239289313,
+              0.021265621866949705,
+              0.0
+            ]
+          ],
+          "J": -13.357349319280367,
+          "MSE_ctrl": 0.09195824704135268
+        },
+        "RTruth_Neyman": {
+          "losses": {
+            "infringement": 2.7991784516041194,
+            "compliance": 1.3459539727451568,
+            "false_penalty_mean": 1.4354144807799918,
+            "false_penalty_variance": 0.0005330495682356329,
+            "audit_base": 0.940954208433513,
+            "review": 1.9678332344811242
+          },
+          "fp_weight": 0.07091844775295121,
+          "weighted_fine": 4.49892808379115,
+          "weighted_fine_variance": 0.007516373879086355,
+          "window_means": [
+            [
+              2.057243901845174,
+              0.19681411600392762,
+              0.20731253511464565,
+              0.010370155209988503,
+              0.048074956129399424,
+              0.2230310493282308,
+              -0.0023970821186250174,
+              0.0029940140656929425,
+              0.01130071704517311,
+              0.01380734685716614,
+              0.0
+            ],
+            [
+              0.7192000280796778,
+              0.517941567416731,
+              0.34694754025032554,
+              0.02729039234009523,
+              0.12273968606549629,
+              0.5521428314723636,
+              -0.0032696568531065118,
+              0.003931915424686851,
+              0.010425709535958371,
+              0.01237543010198182,
+              0.0
+            ],
+            [
+              0.02273452167927109,
+              0.6311982893244975,
+              0.38669413306847666,
+              0.033257900202867514,
+              0.14824235405973146,
+              0.6607736495476323,
+              -0.0003369049478500598,
+              0.0006689040935830329,
+              0.0009426191511590426,
+              0.0018534694687175174,
+              0.0
+            ]
+          ],
+          "J": -8.48986739761213,
+          "MSE_ctrl": 0.005573876268281562,
+          "paired_J_vs_HT": {
+            "mean": 4.649578738043781,
+            "ci95": [
+              4.600951327220025,
+              4.698206148867537
+            ]
+          },
+          "paired_review_cost_vs_HT": {
+            "mean": -5.786567499150288e-05,
+            "ci95": [
+              -0.0024576843277335854,
+              0.0023419529777505793
+            ]
+          }
+        }
+      },
+      "evolving_honesty__fft__composite__severe": {
+        "HT": {
+          "losses": {
+            "infringement": 7.165273078393826,
+            "compliance": 1.0436858831981826,
+            "false_penalty_mean": 2.030442530358899,
+            "false_penalty_variance": 0.0037104311402571533,
+            "audit_base": 0.9235686292339568,
+            "review": 1.9701247157974153
+          },
+          "fp_weight": 0.09425643176260867,
+          "weighted_fine": 4.641302272367473,
+          "weighted_fine_variance": 0.039365283311404466,
+          "window_means": [
+            [
+              2.656613082866496,
+              0.15531932654860606,
+              0.20714985149060375,
+              0.014027060957634122,
+              0.06590724878245033,
+              0.31028132926080454,
+              -0.010869302838426437,
+              0.012730181689832209,
+              0.018202452887969556,
+              0.015437228234080305,
+              0.0
+            ],
+            [
+              3.05848131923295,
+              0.35599132418304374,
+              0.3437019728761188,
+              0.0321499720328865,
+              0.14979294109344038,
+              0.6992365452345989,
+              -0.01817127599196369,
+              0.032341454511821556,
+              0.022863882148477944,
+              0.031156004382080535,
+              0.0
+            ],
+            [
+              1.4501786762943898,
+              0.532375232466525,
+              0.37271680486723474,
+              0.048079398772088056,
+              0.22177240104915363,
+              1.024635087003751,
+              -0.01358295360469634,
+              0.05208666090524863,
+              0.012192071135872099,
+              0.039145855863533335,
+              0.0
+            ]
+          ],
+          "J": -13.136805268122542,
+          "MSE_ctrl": 0.1521064997943971
+        },
+        "Adaptive_Xi": {
+          "losses": {
+            "infringement": 6.533755605211477,
+            "compliance": 1.0874063236492637,
+            "false_penalty_mean": 2.111585992703485,
+            "false_penalty_variance": 0.003820187826367949,
+            "audit_base": 0.9212550088030733,
+            "review": 1.9702317174784671
+          },
+          "fp_weight": 0.09820487331801353,
+          "weighted_fine": 4.637008226101825,
+          "weighted_fine_variance": 0.0389001858797492,
+          "window_means": [
+            [
+              2.5905029742862418,
+              0.1598961802195462,
+              0.2071349705583191,
+              0.01444040169804972,
+              0.06782935284174833,
+              0.31923488673472694,
+              -0.010920552865029331,
+              0.013198657617087375,
+              0.02012067620533631,
+              0.017307198414649453,
+              0.0
+            ],
+            [
+              2.7403417960272836,
+              0.37801636809728345,
+              0.3430504454813045,
+              0.03413907822105227,
+              0.15888292444379756,
+              0.7408247341396555,
+              -0.01851048769694711,
+              0.03513869244124531,
+              0.022628741257028916,
+              0.03339801934873396,
+              0.0
+            ],
+            [
+              1.202910834897945,
+              0.5494937753324354,
+              0.37106959276344953,
+              0.04962539339891155,
+              0.22866452813337196,
+              1.0553465596554725,
+              -0.012885605880995823,
+              0.05439425222555942,
+              0.010000485649988561,
+              0.035780273027133186,
+              0.0
+            ]
+          ],
+          "J": -12.628054835672142,
+          "MSE_ctrl": 0.15179578538260763
+        },
+        "Empirical_Bayes_Shrink": {
+          "losses": {
+            "infringement": 7.498222251605929,
+            "compliance": 1.020635555821956,
+            "false_penalty_mean": 1.9263879632655094,
+            "false_penalty_variance": 0.000167930827655427,
+            "audit_base": 0.9248925780067367,
+            "review": 1.9701697415474053
+          },
+          "fp_weight": 0.0921747310857872,
+          "weighted_fine": 4.5715759397843225,
+          "weighted_fine_variance": 0.0018218748856357763,
+          "window_means": [
+            [
+              2.6787715078537815,
+              0.1537852817417932,
+              0.2071652740801897,
+              0.013888519666636658,
+              0.06323431557646068,
+              0.2879279727159798,
+              -0.017952834520002132,
+              0.00030252356905631413,
+              0.037788445246135394,
+              0.00026920540603494336,
+              0.0
+            ],
+            [
+              3.1903611382472437,
+              0.3468611828666704,
+              0.34400385600197214,
+              0.03132541882600318,
+              0.14301961719532724,
+              0.653025518028085,
+              -0.022266233302793852,
+              0.006331334260876365,
+              0.036967068043926035,
+              0.004828370916686813,
+              0.0
+            ],
+            [
+              1.6290896055048827,
+              0.5199890912134927,
+              0.3737234479245789,
+              0.046960792593147324,
+              0.2151298501160862,
+              0.9856024033490967,
+              -0.008685632578070862,
+              0.027932291724155307,
+              0.009982017622625029,
+              0.01937276506105034,
+              0.0
+            ]
+          ],
+          "J": -13.34047602107519,
+          "MSE_ctrl": 0.08856510019640675
+        },
+        "RTruth_Neyman": {
+          "losses": {
+            "infringement": 2.786030111538837,
+            "compliance": 1.3468642424419888,
+            "false_penalty_mean": 1.4351607952443057,
+            "false_penalty_variance": 0.0005324227634422307,
+            "audit_base": 0.9627660882845533,
+            "review": 1.969831975944886
+          },
+          "fp_weight": 0.0709174262016989,
+          "weighted_fine": 4.498562911121308,
+          "weighted_fine_variance": 0.0075076436351193465,
+          "window_means": [
+            [
+              2.0552538558552462,
+              0.19695188841861505,
+              0.20754819683447767,
+              0.010370251560683198,
+              0.04807094028157938,
+              0.2229921144433654,
+              -0.002391401112558261,
+              0.002986259116252744,
+              0.011324608145104222,
+              0.013830201484802473,
+              0.0
+            ],
+            [
+              0.7108539960317026,
+              0.5185193696354377,
+              0.35138217612277783,
+              0.02730197890145305,
+              0.12277485567276296,
+              0.552224871859313,
+              -0.0031960259372574486,
+              0.0038623433000278505,
+              0.010417048971414659,
+              0.012431346206770295,
+              0.0
+            ],
+            [
+              0.019922259651880957,
+              0.6313929843879309,
+              0.4038357153272983,
+              0.03324519573956268,
+              0.14818070730880226,
+              0.6604762317050697,
+              -0.00029355981604848436,
+              0.000628378332594582,
+              0.0008665029071694198,
+              0.0018869695407949325,
+              0.0
+            ]
+          ],
+          "J": -8.501185636218002,
+          "MSE_ctrl": 0.005511386059853369,
+          "paired_J_vs_HT": {
+            "mean": 4.635619631904537,
+            "ci95": [
+              4.588133102898059,
+              4.683106160911015
+            ]
+          },
+          "paired_review_cost_vs_HT": {
+            "mean": -0.00029273985252946107,
+            "ci95": [
+              -0.0024945491560955354,
+              0.0019090694510366134
+            ]
+          }
+        }
+      },
+      "fixed_honesty__cnn__composite__moderate": {
+        "HT": {
+          "losses": {
+            "infringement": 2.2582039369567957,
+            "compliance": 1.3834060545284406,
+            "false_penalty_mean": 0.8087928516776455,
+            "false_penalty_variance": 0.10204696682242698,
+            "audit_base": 1.0906514688659572,
+            "review": 0.7438457858220906
+          },
+          "fp_weight": 0.08374730356024922,
+          "weighted_fine": 3.107658124168965,
+          "weighted_fine_variance": 1.2185104771643505,
+          "window_means": [
+            [
+              1.755208695856345,
+              0.21772424564930856,
+              0.2402940747919999,
+              0.013180380722733117,
+              0.05693469643931342,
+              0.2715575402888277,
+              -0.05066715300018455,
+              0.05325131407210472,
+              0.26976987522814727,
+              0.19219985820481375,
+              -0.08112163212304528
+            ],
+            [
+              0.4722566423502335,
+              0.5350376479672319,
+              0.4021437398355924,
+              0.03238959391120166,
+              0.09836295826017122,
+              0.3299420577806382,
+              -0.032466969624224774,
+              0.12049453314840987,
+              0.17777619478115722,
+              0.47517042193220393,
+              -0.006295111544121612
+            ],
+            [
+              0.030738598750210552,
+              0.6306441609118957,
+              0.44821365423848464,
+              0.03817732892631438,
+              0.10496033358676768,
+              0.3093402204306086,
+              -0.0024751723100646366,
+              0.1110242743491639,
+              0.014352346064666593,
+              0.4765138491984996,
+              -0.000507993700839017
+            ]
+          ],
+          "J": -6.386947064673493,
+          "MSE_ctrl": 0.019084388454589
+        },
+        "Adaptive_Xi": {
+          "losses": {
+            "infringement": 1.847064347157726,
+            "compliance": 1.4118695645914474,
+            "false_penalty_mean": 0.800251556883106,
+            "false_penalty_variance": 0.0961158195198305,
+            "audit_base": 1.0906514688659572,
+            "review": 0.7439927891300993
+          },
+          "fp_weight": 0.08547040012313775,
+          "weighted_fine": 3.05988704800339,
+          "weighted_fine_variance": 1.124550948414373,
+          "window_means": [
+            [
+              1.4858716813175334,
+              0.23637065434814905,
+              0.2402940747919999,
+              0.014309179056742624,
+              0.05932026161286459,
+              0.27282334249789203,
+              -0.04401442029326865,
+              0.06187328127183304,
+              0.26547261006495665,
+              0.25146999442021245,
+              -0.05672175644498137
+            ],
+            [
+              0.3347361661030762,
+              0.5445582963228071,
+              0.4021437398355924,
+              0.03296594575331946,
+              0.09728512060727264,
+              0.3145887034330236,
+              -0.02459623922658238,
+              0.11691589682165586,
+              0.13590887449127617,
+              0.4554168696446952,
+              -0.0029980087149600026
+            ],
+            [
+              0.026456499737118007,
+              0.6309406139204929,
+              0.44821365423848464,
+              0.03819527531307559,
+              0.10492438810431934,
+              0.3089553304720194,
+              -0.00210235025109415,
+              0.11083438437854604,
+              0.011457045251774647,
+              0.44567584170977315,
+              -0.0005275693284722409
+            ]
+          ],
+          "J": -5.98994554614831,
+          "MSE_ctrl": 0.016466799296095517
+        },
+        "RTruth_Neyman": {
+          "losses": {
+            "infringement": 2.274296141292995,
+            "compliance": 1.3822919788436219,
+            "false_penalty_mean": 0.7126612169106974,
+            "false_penalty_variance": 0.0864525299285901,
+            "audit_base": 1.0906514688659572,
+            "review": 0.743788499839263
+          },
+          "fp_weight": 0.07423734044786508,
+          "weighted_fine": 3.0983491763263826,
+          "weighted_fine_variance": 1.1645423907568917,
+          "window_means": [
+            [
+              1.7641246530900032,
+              0.21710698707159387,
+              0.2402940747919999,
+              0.011659942732451871,
+              0.0506355928769753,
+              0.24220575787996662,
+              -0.04429174428853293,
+              0.047337471524611124,
+              0.26210124099314996,
+              0.1898804857368238,
+              -0.07418510832127698
+            ],
+            [
+              0.47779366930712824,
+              0.5346543153317547,
+              0.4021437398355924,
+              0.028714132062321738,
+              0.08748573962260138,
+              0.2933287719355918,
+              -0.026342070432197606,
+              0.10436152212204013,
+              0.16074059278576525,
+              0.46105216032820134,
+              -0.011380050619022492
+            ],
+            [
+              0.03237781889585978,
+              0.6305306764402723,
+              0.44821365423848464,
+              0.03386326565309143,
+              0.0918918701297279,
+              0.2635792170237312,
+              -0.002289469027135033,
+              0.08754351638778285,
+              0.014834167822450188,
+              0.4354330744434006,
+              -0.0015511074036367784
+            ]
+          ],
+          "J": -6.290141835681261,
+          "MSE_ctrl": 0.01850457136633234,
+          "paired_J_vs_HT": {
+            "mean": 0.09680522899223203,
+            "ci95": [
+              0.09431375390864546,
+              0.09929670407581859
+            ]
+          },
+          "paired_review_cost_vs_HT": {
+            "mean": -5.7285982827733096e-05,
+            "ci95": [
+              -0.0002952848535078091,
+              0.00018071288785234292
+            ]
+          }
+        }
+      },
+      "evolving_honesty__cnn__composite__moderate": {
+        "HT": {
+          "losses": {
+            "infringement": 2.219240787453078,
+            "compliance": 1.3861035033402267,
+            "false_penalty_mean": 0.8037420165218565,
+            "false_penalty_variance": 0.10093259046497793,
+            "audit_base": 1.137551486332219,
+            "review": 0.7434501528989446
+          },
+          "fp_weight": 0.08391059911887444,
+          "weighted_fine": 3.094923546037649,
+          "weighted_fine_variance": 1.2028586558175898,
+          "window_means": [
+            [
+              1.7545315871812095,
+              0.21777112240374102,
+              0.2410817269128309,
+              0.013183218502552444,
+              0.05682024342283761,
+              0.27055087697354313,
+              -0.050361650179599454,
+              0.052750814006319195,
+              0.27151513534815447,
+              0.1954673903173016,
+              -0.08109204184150313
+            ],
+            [
+              0.44612332527204335,
+              0.5368468776111077,
+              0.413754606846255,
+              0.03249911931316141,
+              0.09804810095599532,
+              0.32624860115104737,
+              -0.03038045216160225,
+              0.11830509639743625,
+              0.1774705023162166,
+              0.5229116024469741,
+              -0.0061369724043323255
+            ],
+            [
+              0.01858587499983413,
+              0.631485503325381,
+              0.48271515257313125,
+              0.03822826130316058,
+              0.1048285445962967,
+              0.30787512886224344,
+              -0.001473962731325542,
+              0.11015532639698204,
+              0.010266119416144751,
+              0.6223375884005699,
+              -0.0004507298713729738
+            ]
+          ],
+          "J": -6.391020537011308,
+          "MSE_ctrl": 0.018847179445145308
+        },
+        "Adaptive_Xi": {
+          "losses": {
+            "infringement": 1.8166513237275321,
+            "compliance": 1.4139750815981518,
+            "false_penalty_mean": 0.7968804669988679,
+            "false_penalty_variance": 0.09528274723791152,
+            "audit_base": 1.141167723123843,
+            "review": 0.7435304323227285
+          },
+          "fp_weight": 0.08559786188415494,
+          "weighted_fine": 3.0511610551832056,
+          "weighted_fine_variance": 1.1131440101490357,
+          "window_means": [
+            [
+              1.483427381597164,
+              0.23653987509802163,
+              0.24044295867112242,
+              0.014319423179545057,
+              0.05931892319322962,
+              0.27265194957632916,
+              -0.04398297841187754,
+              0.06180854413062912,
+              0.26605426289847905,
+              0.2524166131234656,
+              -0.05665242403194519
+            ],
+            [
+              0.31848009808387545,
+              0.5456837164164415,
+              0.41266884212599164,
+              0.03303407535121026,
+              0.09705828553262703,
+              0.31201507559582875,
+              -0.023352212094254407,
+              0.11530534373915084,
+              0.13725023751043525,
+              0.5016855315251374,
+              -0.002758755861124097
+            ],
+            [
+              0.014743844046484102,
+              0.6317514900836889,
+              0.4880559223267328,
+              0.03824436335339961,
+              0.10479565386202837,
+              0.3074961890646197,
+              -0.0011474448064135194,
+              0.10995754790452593,
+              0.007991103369338302,
+              0.6298056614495605,
+              -0.00046153476158998155
+            ]
+          ],
+          "J": -6.00748777500903,
+          "MSE_ctrl": 0.016266617348702328
+        },
+        "RTruth_Neyman": {
+          "losses": {
+            "infringement": 2.1707895709545917,
+            "compliance": 1.3894578183285862,
+            "false_penalty_mean": 0.6987245285646096,
+            "false_penalty_variance": 0.08347067349482906,
+            "audit_base": 1.181811108091067,
+            "review": 0.7433938249821932
+          },
+          "fp_weight": 0.07462603911966786,
+          "weighted_fine": 3.059903983066318,
+          "weighted_fine_variance": 1.1185194133240575,
+          "window_means": [
+            [
+              1.7601297837915761,
+              0.21738355494609987,
+              0.2422015666914027,
+              0.011675398462181826,
+              0.05039269550756172,
+              0.24006399442527485,
+              -0.04315354472774567,
+              0.04635780638872305,
+              0.26511485877712687,
+              0.20188894948556052,
+              -0.07408823132524288
+            ],
+            [
+              0.4028264352280323,
+              0.5398443546141549,
+              0.42848681283954654,
+              0.028994364128613302,
+              0.08639355780639697,
+              0.28190677397405134,
+              -0.022060419663295694,
+              0.09780103586963344,
+              0.16122355722355264,
+              0.5929962887188747,
+              -0.009498269483039879
+            ],
+            [
+              0.007833351934984864,
+              0.632229908768333,
+              0.5111227285601139,
+              0.033956276528872543,
+              0.09156226102877497,
+              0.2602244336601127,
+              -0.0005624649834408753,
+              0.08531475451423919,
+              0.0057698461169033086,
+              0.7566733301160568,
+              -0.001140083174780957
+            ]
+          ],
+          "J": -6.267647524415878,
+          "MSE_ctrl": 0.017473955514912,
+          "paired_J_vs_HT": {
+            "mean": 0.12337301259542989,
+            "ci95": [
+              0.12071153733962452,
+              0.12603448785123525
+            ]
+          },
+          "paired_review_cost_vs_HT": {
+            "mean": -5.632791675124256e-05,
+            "ci95": [
+              -0.00029214576988513476,
+              0.00017948993638264963
+            ]
+          }
+        }
+      },
+      "fixed_honesty__cnn__composite__severe": {
+        "HT": {
+          "losses": {
+            "infringement": 4.336905965723939,
+            "compliance": 1.2394959140753232,
+            "false_penalty_mean": 0.9993308061216635,
+            "false_penalty_variance": 0.052390828771635256,
+            "audit_base": 0.940954208433513,
+            "review": 2.243494580270264
+          },
+          "fp_weight": 0.04517273997963412,
+          "weighted_fine": 4.703448800630545,
+          "weighted_fine_variance": 1.1597885980628,
+          "window_means": [
+            [
+              2.374365873604987,
+              0.17485951795901816,
+              0.20731253511464565,
+              0.006372657987839773,
+              0.03341703518223716,
+              0.18166642334236113,
+              -0.038255853461835666,
+              0.008014576759688075,
+              0.14258224779980125,
+              0.019202843471866776,
+              -0.17074983658747314
+            ],
+            [
+              1.673713006107611,
+              0.45185989970710627,
+              0.34694754025032554,
+              0.01646778301154792,
+              0.07920548459445752,
+              0.4001452856937072,
+              -0.06903349850082745,
+              0.07549633793742501,
+              0.2191985750197077,
+              0.17528009939356431,
+              -0.2139065864771674
+            ],
+            [
+              0.288827086011332,
+              0.6127764964092014,
+              0.38669413306847666,
+              0.02233229898024639,
+              0.09984514990171113,
+              0.4699099258572358,
+              -0.01987370411830101,
+              0.15838695424584878,
+              0.058969382398790376,
+              0.3654828907309572,
+              -0.12994849952010257
+            ]
+          ],
+          "J": -9.812572303396317,
+          "MSE_ctrl": 0.08049104002862252
+        },
+        "Adaptive_Xi": {
+          "losses": {
+            "infringement": 3.9529112216018687,
+            "compliance": 1.2660801655914655,
+            "false_penalty_mean": 1.0120259577460007,
+            "false_penalty_variance": 0.05334420306561993,
+            "audit_base": 0.940954208433513,
+            "review": 2.2435142440366946
+          },
+          "fp_weight": 0.04614158825711112,
+          "weighted_fine": 4.683273880022163,
+          "weighted_fine_variance": 1.1560981119326508,
+          "window_means": [
+            [
+              2.290908432768105,
+              0.18063734078618654,
+              0.20731253511464565,
+              0.006583227530874357,
+              0.0345067185558827,
+              0.1875792337495108,
+              -0.03835448574090793,
+              0.00913619306302112,
+              0.15110922239071148,
+              0.023051097814238173,
+              -0.1687401247403036
+            ],
+            [
+              1.4246071823168711,
+              0.469105687508005,
+              0.34694754025032554,
+              0.017096296166958423,
+              0.08147711984782843,
+              0.4081728852746031,
+              -0.06572595890926272,
+              0.08551270477373678,
+              0.21319787972229393,
+              0.19891438175503473,
+              -0.19886757337837613
+            ],
+            [
+              0.23739560651688377,
+              0.6163371372972763,
+              0.38669413306847666,
+              0.022462064559278565,
+              0.10010985666355537,
+              0.46961804178750527,
+              -0.016804152564123615,
+              0.1607618025867937,
+              0.04744086948137568,
+              0.3427777955187679,
+              -0.12647338760264193
+            ]
+          ],
+          "J": -9.468830000475142,
+          "MSE_ctrl": 0.07829457553119903
+        },
+        "Empirical_Bayes_Shrink": {
+          "losses": {
+            "infringement": 5.545942128037928,
+            "compliance": 1.155793410530507,
+            "false_penalty_mean": 0.8155929213295587,
+            "false_penalty_variance": 0.007906101698171186,
+            "audit_base": 0.940954208433513,
+            "review": 2.243481538064554
+          },
+          "fp_weight": 0.04212224873933443,
+          "weighted_fine": 4.4002864559348,
+          "weighted_fine_variance": 0.18769419807324633,
+          "window_means": [
+            [
+              2.5360522151704505,
+              0.16366584815833302,
+              0.20731253511464565,
+              0.005964710910659241,
+              0.025684605295404294,
+              0.11167237041040198,
+              -0.0904616912443625,
+              0.00010558098967775276,
+              0.4254491836718882,
+              0.0002609771884941248,
+              -4.7782103474211354e-05
+            ],
+            [
+              2.379569225334963,
+              0.4029929306836754,
+              0.34694754025032554,
+              0.01468685347380501,
+              0.06418425968005327,
+              0.2831427158952835,
+              -0.11771099385565197,
+              0.016530556729204605,
+              0.4415444210599431,
+              0.041839965523964295,
+              -2.364538626291297e-05
+            ],
+            [
+              0.6303206875325192,
+              0.589134631688502,
+              0.38669413306847666,
+              0.02147068435486986,
+              0.09548109564575204,
+              0.4286839367220466,
+              -0.033300762534304335,
+              0.09584630685120547,
+              0.09758616171131705,
+              0.24500789627785488,
+              -6.493576179567277e-05
+            ]
+          ],
+          "J": -10.709670308094212,
+          "MSE_ctrl": 0.07581635359788493
+        },
+        "RTruth_Neyman": {
+          "losses": {
+            "infringement": 1.4232937377662598,
+            "compliance": 1.4412075298570095,
+            "false_penalty_mean": 0.43019349442662375,
+            "false_penalty_variance": 0.01127986789219787,
+            "audit_base": 0.940954208433513,
+            "review": 2.243372452555675
+          },
+          "fp_weight": 0.0282251504489477,
+          "weighted_fine": 3.9040357550368707,
+          "weighted_fine_variance": 0.39963889342593073,
+          "window_means": [
+            [
+              1.3203398081000275,
+              0.2478305532632069,
+              0.20731253511464565,
+              0.0048536067892970295,
+              0.023829199360175433,
+              0.12099675446605412,
+              -0.009168858899308855,
+              0.010413572694573719,
+              0.13279611501997482,
+              0.12718818479542426,
+              -0.03111698104026827
+            ],
+            [
+              0.10230021979333558,
+              0.5606500156827088,
+              0.34694754025032554,
+              0.010979980824426744,
+              0.041164457542416974,
+              0.15542466454249435,
+              -0.004369727271486864,
+              0.009491507984844503,
+              0.06444529972427011,
+              0.12619725687835304,
+              -5.720806602852229e-05
+            ],
+            [
+              0.0006537098728982674,
+              0.6327269609110918,
+              0.38669413306847666,
+              0.012391562835223918,
+              0.04519833964139482,
+              0.1650519433102766,
+              -4.247496960430599e-05,
+              0.00444870974233495,
+              0.0006286980390915943,
+              0.06261999758878821,
+              -9.874048648780926e-08
+            ]
+          ],
+          "J": -6.490301290931267,
+          "MSE_ctrl": 0.002569958247902405,
+          "paired_J_vs_HT": {
+            "mean": 3.3222710124650505,
+            "ci95": [
+              3.2863515222247,
+              3.358190502705401
+            ]
+          },
+          "paired_review_cost_vs_HT": {
+            "mean": -0.0001221277145888256,
+            "ci95": [
+              -0.0006679281876060841,
+              0.00042367275842843295
+            ]
+          }
+        }
+      },
+      "evolving_honesty__cnn__composite__severe": {
+        "HT": {
+          "losses": {
+            "infringement": 4.344202080692305,
+            "compliance": 1.2389907984236705,
+            "false_penalty_mean": 0.9993962721737523,
+            "false_penalty_variance": 0.05237258264453837,
+            "audit_base": 0.9202616429898076,
+            "review": 2.244633458357591
+          },
+          "fp_weight": 0.0451543313203293,
+          "weighted_fine": 4.70456155139302,
+          "weighted_fine_variance": 1.159857340661344,
+          "window_means": [
+            [
+              2.374420144120402,
+              0.1748557607694899,
+              0.20707122874318099,
+              0.006372521059154739,
+              0.033418004173827454,
+              0.18167882248902426,
+              -0.03826097206859577,
+              0.007999867886500563,
+              0.14245282929067957,
+              0.019116735029481576,
+              -0.1707897666860786
+            ],
+            [
+              1.6757486361537999,
+              0.45171897147313794,
+              0.34244462897780015,
+              0.016462646960354405,
+              0.07919347427225781,
+              0.400138662776644,
+              -0.06928390428250764,
+              0.07529361199676524,
+              0.21914908324038543,
+              0.17342375750674055,
+              -0.21419910597632155
+            ],
+            [
+              0.2940333004181028,
+              0.6124160661810362,
+              0.3707457852688268,
+              0.02231916330082007,
+              0.09981985256239695,
+              0.46995136955261896,
+              -0.02024336174868905,
+              0.15821028451686528,
+              0.059355419871941,
+              0.35894290778283755,
+              -0.13039065482127893
+            ]
+          ],
+          "J": -9.799856835281654,
+          "MSE_ctrl": 0.08055315096949757
+        },
+        "Adaptive_Xi": {
+          "losses": {
+            "infringement": 3.9665075157777174,
+            "compliance": 1.2651388836869848,
+            "false_penalty_mean": 1.0119401027321737,
+            "false_penalty_variance": 0.053320840516031476,
+            "audit_base": 0.9190921562408988,
+            "review": 2.244553754809847
+          },
+          "fp_weight": 0.04610728376103685,
+          "weighted_fine": 4.684817037959404,
+          "weighted_fine_variance": 1.1564515661425814,
+          "window_means": [
+            [
+              2.2916363282173937,
+              0.18058694802431263,
+              0.20701799172866708,
+              0.006581390994663847,
+              0.03449671898090839,
+              0.18752474225912943,
+              -0.038386447278910954,
+              0.009099882718933985,
+              0.15098241872940638,
+              0.02288788461026271,
+              -0.16881055876540182
+            ],
+            [
+              1.4298040133963033,
+              0.4687459068948132,
+              0.3417329138348895,
+              0.017083184162388743,
+              0.08143574301503949,
+              0.40806464930992176,
+              -0.06604944845250675,
+              0.0852110150453104,
+              0.21313531718416456,
+              0.19639916659288936,
+              -0.1995268289622069
+            ],
+            [
+              0.24506717416402024,
+              0.6158060287678566,
+              0.37034125067734247,
+              0.02244270860398416,
+              0.10007172654178662,
+              0.4696715516791567,
+              -0.017355340886810355,
+              0.16050067629103856,
+              0.04800174354839157,
+              0.33261493953363336,
+              -0.12715372218031143
+            ]
+          ],
+          "J": -9.460553253763653,
+          "MSE_ctrl": 0.07842411743407039
+        },
+        "Empirical_Bayes_Shrink": {
+          "losses": {
+            "infringement": 5.544460205453666,
+            "compliance": 1.1558960051709561,
+            "false_penalty_mean": 0.8137861231200724,
+            "false_penalty_variance": 0.007850035769203734,
+            "audit_base": 0.9239599413835533,
+            "review": 2.244651629238053
+          },
+          "fp_weight": 0.04212598774400826,
+          "weighted_fine": 4.395214667738973,
+          "weighted_fine_variance": 0.18634662804601593,
+          "window_means": [
+            [
+              2.535919985645303,
+              0.16367500251007366,
+              0.20714326078451317,
+              0.005965044535922699,
+              0.025676273947113658,
+              0.1115891881105997,
+              -0.09060150713275254,
+              9.813321476744064e-05,
+              0.42524891506576096,
+              0.00024188239030809028,
+              -4.771431841784493e-05
+            ],
+            [
+              2.3767654515743053,
+              0.4031870380978749,
+              0.3436396885788012,
+              0.014693927610678136,
+              0.06413938554211134,
+              0.28258902825734933,
+              -0.11880387442238255,
+              0.015778106947445275,
+              0.44245282951594084,
+              0.039538567888829,
+              -2.185942340896339e-05
+            ],
+            [
+              0.6317747682340736,
+              0.5890339645630109,
+              0.3731769920202433,
+              0.021467015597407435,
+              0.09533709973623307,
+              0.4274579425213253,
+              -0.03319398034459413,
+              0.09409762259924728,
+              0.09680042024124683,
+              0.23624648518738864,
+              -6.218448737602867e-05
+            ]
+          ],
+          "J": -10.690603940135512,
+          "MSE_ctrl": 0.07512275928532378
+        },
+        "RTruth_Neyman": {
+          "losses": {
+            "infringement": 1.4220022394314311,
+            "compliance": 1.44129694128019,
+            "false_penalty_mean": 0.4299330636692339,
+            "false_penalty_variance": 0.011264975962774038,
+            "audit_base": 0.9509476803641457,
+            "review": 2.2444408021523987
+          },
+          "fp_weight": 0.028215377241692777,
+          "weighted_fine": 3.903529736866226,
+          "weighted_fine_variance": 0.399249525047222,
+          "window_means": [
+            [
+              1.319696541659407,
+              0.2478750870937128,
+              0.20749808551697707,
+              0.004852497005200336,
+              0.02381923673049465,
+              0.1209265913048729,
+              -0.009158266030386617,
+              0.010406756526772705,
+              0.13290683085443836,
+              0.1274040875321246,
+              -0.03109200104270327
+            ],
+            [
+              0.10168166496588944,
+              0.5606928387092256,
+              0.3493694606817605,
+              0.010976336317514587,
+              0.041141353573470554,
+              0.15529450866135444,
+              -0.004339795069043162,
+              0.009430294382598344,
+              0.06428770673791284,
+              0.12613787306554253,
+              -5.6391781654727146e-05
+            ],
+            [
+              0.0006240328061343838,
+              0.6327290154772512,
+              0.39408013416540694,
+              0.012386543918977881,
+              0.04517897379588122,
+              0.1649769396657824,
+              -4.055744709894415e-05,
+              0.004439171410528274,
+              0.0006071431211203102,
+              0.06369098599547984,
+              -9.870017199771152e-08
+            ]
+          ],
+          "J": -6.499885702860175,
+          "MSE_ctrl": 0.0025642305852682187,
+          "paired_J_vs_HT": {
+            "mean": 3.2999711324214784,
+            "ci95": [
+              3.263957612670198,
+              3.3359846521727587
+            ]
+          },
+          "paired_review_cost_vs_HT": {
+            "mean": -0.00019265620519238541,
+            "ci95": [
+              -0.0007298442524115109,
+              0.00034453184202673997
+            ]
+          }
+        }
+      },
+      "t2_moderate_xi_0.40": {
+        "HT": {
+          "losses": {
+            "infringement": 6.370413889612788,
+            "compliance": 1.410292709873495,
+            "false_penalty_mean": 0.7744491413276664,
+            "false_penalty_variance": 0.5235552995437545,
+            "audit_base": 1.1871577973203293,
+            "review": 0.7252145820335594
+          },
+          "fp_weight": 0.18741223122318915,
+          "weighted_fine": 2.032813263575359,
+          "weighted_fine_variance": 2.793602616684354,
+          "window_means": [
+            [
+              2.4813546529277373,
+              0.1674526024674431,
+              0.2420181117223053,
+              0.022252590283451324,
+              0.0847482354538478,
+              0.39125113396739036,
+              -0.09657669310033218,
+              0.11824123731654679,
+              0.4014038925769592,
+              0.2764789973542805,
+              -0.06784517362998868
+            ],
+            [
+              1.6547792020392735,
+              0.45317070152722216,
+              0.38270398378039566,
+              0.060221351002950826,
+              0.11694666743236472,
+              0.36620477410758795,
+              -0.07646889612663849,
+              0.23997647581382908,
+              0.3704159472372275,
+              0.4665214104237418,
+              -0.008926002754930565
+            ],
+            [
+              2.2342800346457623,
+              0.7896694058788308,
+              0.562435701817628,
+              0.10493828993678678,
+              0.17927916650053727,
+              0.5405485327964463,
+              -0.099671529179656,
+              0.3943071179288562,
+              0.19541731029199907,
+              0.2898911043220424,
+              -0.016170989910321645
+            ]
+          ],
+          "J": -10.991083419711583,
+          "MSE_ctrl": 0.03916328843589813
+        },
+        "Adaptive_Xi": {
+          "losses": {
+            "infringement": 6.376433894314366,
+            "compliance": 1.4098759403172332,
+            "false_penalty_mean": 0.8079865782547828,
+            "false_penalty_variance": 0.5436387605099127,
+            "audit_base": 1.184643665012202,
+            "review": 0.7257829588365834
+          },
+          "fp_weight": 0.18735684717993462,
+          "weighted_fine": 2.0766690412812756,
+          "weighted_fine_variance": 2.9016220580815517,
+          "window_means": [
+            [
+              2.3317249944901,
+              0.177811578820818,
+              0.24174440548265783,
+              0.0236291831410776,
+              0.08571036745869089,
+              0.3838678785341283,
+              -0.086443066694913,
+              0.1234920021738135,
+              0.39381297798118164,
+              0.31248352978056987,
+              -0.053496568570839155
+            ],
+            [
+              1.5758311290682232,
+              0.45863633734829584,
+              0.3811554435281345,
+              0.06094767327428489,
+              0.11498541530878001,
+              0.36191047470931664,
+              -0.07354841064137663,
+              0.2478841807249656,
+              0.3379533617295086,
+              0.43164197933704557,
+              -0.0130976169591481
+            ],
+            [
+              2.46887777075604,
+              0.7734280241481204,
+              0.561743816001412,
+              0.10277999076457202,
+              0.18838238144316657,
+              0.6058469855212475,
+              -0.11570055295853292,
+              0.4367171516770374,
+              0.26786589006395084,
+              0.3300966026358077,
+              -0.03168100897953392
+            ]
+          ],
+          "J": -11.048361797245088,
+          "MSE_ctrl": 0.042912653518207014
+        },
+        "RTruth_Neyman": {
+          "losses": {
+            "infringement": 9.660825448364609,
+            "compliance": 1.1824949865752983,
+            "false_penalty_mean": 1.0840836813098336,
+            "false_penalty_variance": 0.5028484629563268,
+            "audit_base": 1.197787769518992,
+            "review": 0.7251318740855861
+          },
+          "fp_weight": 0.14043667892791972,
+          "weighted_fine": 2.7783766997498947,
+          "weighted_fine_variance": 3.5806063401315398,
+          "window_means": [
+            [
+              2.5973501132863746,
+              0.1594221475195374,
+              0.24220542581063342,
+              0.018933456124023237,
+              0.07512047098309615,
+              0.35772154647215915,
+              -0.09141334475677812,
+              0.10334864978330395,
+              0.3876267200139314,
+              0.24319924905071208,
+              -0.06532874963431953
+            ],
+            [
+              1.9429629941966504,
+              0.4332195159163266,
+              0.3846300319996673,
+              0.05145045920089071,
+              0.11857444091981119,
+              0.41918514130253354,
+              -0.07866164943570131,
+              0.2688437247811643,
+              0.3009162875824589,
+              0.414747522577784,
+              -0.02674961540783808
+            ],
+            [
+              5.1205123408815485,
+              0.5898533231394313,
+              0.5709523117086889,
+              0.07005276360300597,
+              0.19649108462068154,
+              0.8100254564914682,
+              -0.15332731160252924,
+              0.374498861571582,
+              0.12265887785379127,
+              0.170090159172801,
+              -0.11304146771361127
+            ]
+          ],
+          "J": -14.35317222281062,
+          "MSE_ctrl": 0.052916015205061284,
+          "paired_J_vs_HT": {
+            "mean": -3.3620888030990392,
+            "ci95": [
+              -3.385967232054214,
+              -3.3382103741438645
+            ]
+          },
+          "paired_review_cost_vs_HT": {
+            "mean": -8.270794797332281e-05,
+            "ci95": [
+              -0.00033833617418928415,
+              0.00017292027824263856
+            ]
+          }
+        }
+      },
+      "t2_high_xi_0.55": {
+        "HT": {
+          "losses": {
+            "infringement": 7.6909609195579485,
+            "compliance": 1.3188702231849865,
+            "false_penalty_mean": 0.8944279698973748,
+            "false_penalty_variance": 0.5278847865380479,
+            "audit_base": 1.0734762574076684,
+            "review": 1.095156351640372
+          },
+          "fp_weight": 0.1752631985476935,
+          "weighted_fine": 2.2590576768747437,
+          "weighted_fine_variance": 3.011954539871057,
+          "window_means": [
+            [
+              2.9382759378638856,
+              0.13581959043340214,
+              0.20340039347367536,
+              0.018048914462038733,
+              0.0799738037165477,
+              0.4014048976074682,
+              -0.1073526372314456,
+              0.08108806945383787,
+              0.2906444790705171,
+              0.13247201151107904,
+              -0.09654457437907038
+            ],
+            [
+              2.521276772901506,
+              0.39318240815983774,
+              0.334362183583475,
+              0.052249573351018236,
+              0.13867235627533134,
+              0.5192395082656152,
+              -0.12189181502079664,
+              0.27170191620032147,
+              0.3577427812918085,
+              0.3801269130373219,
+              -0.029470327390650225
+            ],
+            [
+              2.2314082087925553,
+              0.7898682245917445,
+              0.5357136803505179,
+              0.10496471073463652,
+              0.1772835141609109,
+              0.5016683505623446,
+              -0.09513410812884333,
+              0.3537039756855684,
+              0.3503944716272634,
+              0.48851150548752537,
+              -0.005501657748235217
+            ]
+          ],
+          "J": -12.600776508226406,
+          "MSE_ctrl": 0.03808818456262475
+        },
+        "Adaptive_Xi": {
+          "losses": {
+            "infringement": 6.961267458062773,
+            "compliance": 1.369387462826962,
+            "false_penalty_mean": 0.8669759882114502,
+            "false_penalty_variance": 0.5212952015477609,
+            "audit_base": 1.0694325860857323,
+            "review": 1.0956417341736457
+          },
+          "fp_weight": 0.18197637839344902,
+          "weighted_fine": 2.1827099382998,
+          "weighted_fine_variance": 2.8646311469100376,
+          "window_means": [
+            [
+              2.57900742340131,
+              0.160692026050042,
+              0.2030832109758998,
+              0.02135418479509459,
+              0.08520776169519115,
+              0.4005223470298563,
+              -0.09258785452751768,
+              0.10958871930528612,
+              0.33438851814404413,
+              0.2322506307702833,
+              -0.06436028409836939
+            ],
+            [
+              1.9776533376607852,
+              0.43081787675342614,
+              0.3321913338218325,
+              0.057250908955232896,
+              0.12669166987375716,
+              0.4261999795494129,
+              -0.09396174491155526,
+              0.2578530994516442,
+              0.3175391139817255,
+              0.368498988512115,
+              -0.016071205223603623
+            ],
+            [
+              2.404606697000677,
+              0.7778775600234923,
+              0.5341580412880002,
+              0.10337128464312174,
+              0.18530221808623834,
+              0.5615488631799403,
+              -0.10743034854130683,
+              0.39813830606388007,
+              0.3605049014724587,
+              0.4447867834402523,
+              -0.01678610838881043
+            ]
+          ],
+          "J": -11.884000430908317,
+          "MSE_ctrl": 0.03934325575984233
+        },
+        "RTruth_Neyman": {
+          "losses": {
+            "infringement": 16.96090138204484,
+            "compliance": 0.6771051142435898,
+            "false_penalty_mean": 1.5856492919962855,
+            "false_penalty_variance": 0.1477260849341131,
+            "audit_base": 1.1112923367939158,
+            "review": 1.094548872273801
+          },
+          "fp_weight": 0.07057203175179586,
+          "weighted_fine": 4.740097322146973,
+          "weighted_fine_variance": 2.0932667129900775,
+          "window_means": [
+            [
+              3.592228982256349,
+              0.09054591812930872,
+              0.20395607984724634,
+              0.009437248773930058,
+              0.05090032859696817,
+              0.2842921098333735,
+              -0.05183104901362376,
+              0.00374330993068634,
+              0.05521511553464863,
+              0.0030033695927749655,
+              -0.08134972639475878
+            ],
+            [
+              5.465651721163407,
+              0.18934106558786032,
+              0.34280609777274446,
+              0.019734282626874787,
+              0.09916794648165442,
+              0.5301676907711234,
+              -0.10899682961523072,
+              0.052640064386697896,
+              0.1175107438899096,
+              0.04209386805607576,
+              -0.11572889180755871
+            ],
+            [
+              7.903020678625088,
+              0.39721813052641775,
+              0.5645301591739222,
+              0.04140050035099085,
+              0.18445002364653693,
+              0.918915576325905,
+              -0.19380659619548157,
+              0.19171204444404163,
+              0.1521640096117368,
+              0.09984912399265596,
+              -0.1439086973818459
+            ]
+          ],
+          "J": -21.57722308228651,
+          "MSE_ctrl": 0.043565308012899935,
+          "paired_J_vs_HT": {
+            "mean": -8.9764465740601,
+            "ci95": [
+              -9.005354372243064,
+              -8.947538775877137
+            ]
+          },
+          "paired_review_cost_vs_HT": {
+            "mean": -0.0006074793665710881,
+            "ci95": [
+              -0.0010260500222927676,
+              -0.00018890871084940874
+            ]
+          }
+        }
+      },
+      "t2_high_xi_0.70": {
+        "HT": {
+          "losses": {
+            "infringement": 5.04715067928124,
+            "compliance": 1.5019032398195244,
+            "false_penalty_mean": 0.5298745321118525,
+            "false_penalty_variance": 0.44695038438788093,
+            "audit_base": 1.0688604503018262,
+            "review": 1.3510006191746202
+          },
+          "fp_weight": 0.19958625275823913,
+          "weighted_fine": 1.6293756091389786,
+          "weighted_fine_variance": 2.2393846179840677,
+          "window_means": [
+            [
+              2.4846366103002224,
+              0.1672253900339638,
+              0.20334713883950414,
+              0.022222396275624508,
+              0.0858842924900223,
+              0.3944697289269747,
+              -0.0877546242912872,
+              0.11241958354688895,
+              0.3548889962085978,
+              0.26636896984325575,
+              -0.055729948916802496
+            ],
+            [
+              1.5267925969042204,
+              0.46203131265195746,
+              0.33233081450493823,
+              0.06139882777019342,
+              0.11107558572573448,
+              0.3167961128043623,
+              -0.06513656095117329,
+              0.20069654107292634,
+              0.401940914216451,
+              0.5238819455065498,
+              -0.002581633996970021
+            ],
+            [
+              1.0357214720767942,
+              0.8726465371336036,
+              0.533182496957387,
+              0.11596502871242112,
+              0.12824109394796548,
+              0.26555907476840207,
+              -0.03260103143113332,
+              0.2192201325989272,
+              0.33392731480110394,
+              0.7267314214110577,
+              -0.00014121093517223402
+            ]
+          ],
+          "J": -9.945739905076952,
+          "MSE_ctrl": 0.02358932742880744
+        },
+        "Adaptive_Xi": {
+          "losses": {
+            "infringement": 4.0529940935515985,
+            "compliance": 1.5707294649854242,
+            "false_penalty_mean": 0.4628123738982709,
+            "false_penalty_variance": 0.3935500870517905,
+            "audit_base": 1.0641567997884895,
+            "review": 1.3516543062268471
+          },
+          "fp_weight": 0.2087324933469522,
+          "weighted_fine": 1.4890437240713343,
+          "weighted_fine_variance": 1.8854279980148423,
+          "window_means": [
+            [
+              1.8851900835866748,
+              0.20872553419105488,
+              0.20266986788514652,
+              0.027737304321389142,
+              0.08316317680288988,
+              0.33014276519494146,
+              -0.06017318782836821,
+              0.11887587793064479,
+              0.40232924160282035,
+              0.4376915135682043,
+              -0.022267193670318618
+            ],
+            [
+              1.0674181544341985,
+              0.49383415866911057,
+              0.3296805710346132,
+              0.06562507264091753,
+              0.09498797385397843,
+              0.23650869500762045,
+              -0.04125383388950788,
+              0.17334894788492006,
+              0.32069336247383856,
+              0.4828482748817961,
+              -0.0010871463393444475
+            ],
+            [
+              1.1003858555307258,
+              0.8681697721252573,
+              0.5318063608687347,
+              0.11537011638464505,
+              0.132660658571172,
+              0.289711000747499,
+              -0.03544366034374052,
+              0.24080025441250213,
+              0.2691920587936466,
+              0.5485613307669402,
+              -0.0007107337716206124
+            ]
+          ],
+          "J": -8.895897125502417,
+          "MSE_ctrl": 0.022111715673533133
+        },
+        "RTruth_Neyman": {
+          "losses": {
+            "infringement": 12.352588304892038,
+            "compliance": 0.996142173431089,
+            "false_penalty_mean": 1.2775595664105406,
+            "false_penalty_variance": 0.25361775611618187,
+            "audit_base": 1.0933501059971535,
+            "review": 1.3506457079984713
+          },
+          "fp_weight": 0.09729734113622443,
+          "weighted_fine": 3.623598681599499,
+          "weighted_fine_variance": 2.6066257634018566,
+          "window_means": [
+            [
+              3.3203494048424225,
+              0.10936835041181105,
+              0.204171819789631,
+              0.010682460780544682,
+              0.05536553931822411,
+              0.2995763531550062,
+              -0.05338306815611514,
+              0.024618737137500166,
+              0.1064291182293713,
+              0.035686967313126754,
+              -0.05949413032491727
+            ],
+            [
+              3.9493674749869037,
+              0.2943145903231551,
+              0.340706494186983,
+              0.02874692775771856,
+              0.1130679527901069,
+              0.5103543896096023,
+              -0.10383582904442956,
+              0.15164042991203439,
+              0.18768788736612022,
+              0.17163963550322633,
+              -0.037859183005285464
+            ],
+            [
+              5.082871425062703,
+              0.59245923269612,
+              0.54847179202054,
+              0.057867952597961195,
+              0.1841330249560291,
+              0.721246579762112,
+              -0.15007064615519672,
+              0.2893259635534786,
+              0.16921489050373603,
+              0.18080525251843294,
+              -0.026862038239025453
+            ]
+          ],
+          "J": -17.32390361484547,
+          "MSE_ctrl": 0.03709827609010797,
+          "paired_J_vs_HT": {
+            "mean": -7.378163709768519,
+            "ci95": [
+              -7.4003893180085525,
+              -7.355938101528486
+            ]
+          },
+          "paired_review_cost_vs_HT": {
+            "mean": -0.00035491117614900496,
+            "ci95": [
+              -0.0008241545338299822,
+              0.00011433218153197226
+            ]
+          }
+        }
+      }
+    },
+    "contrasts": [
+      {
+        "label": "FFT EB vs HT",
+        "cell": "fixed_honesty__fft__composite__severe",
+        "method": "Empirical_Bayes_Shrink",
+        "reference": "HT",
+        "terms": [
+          -0.3508262615569766,
+          0.024287971953946386,
+          0.10504333839166269,
+          0.0035367294995820586,
+          0.0,
+          5.503808733586801e-05
+        ],
+        "welfare": {
+          "mean": -0.21790318362445696,
+          "ci95": [
+            -0.22290957438222112,
+            -0.2128967928666928
+          ]
+        },
+        "MSE_ctrl": {
+          "mean": -0.060249039966528674,
+          "ci95": [
+            -0.0622934734579461,
+            -0.05820460647511125
+          ]
+        },
+        "windows_signed_loss_change": [
+          [
+            0.02290596617352314,
+            -0.0015857976581683253,
+            0.0,
+            -0.00014321514850645055,
+            -0.00269069310709151,
+            -0.022417697921507995,
+            -0.007062530275694149,
+            -0.012419556289585073,
+            0.019523936210464967,
+            -0.015184034756502193,
+            0.0
+          ],
+          [
+            0.13684151763439711,
+            -0.009473643528536968,
+            0.0,
+            -0.0008555752733327288,
+            -0.006871058721237416,
+            -0.04645042270390698,
+            -0.004160374333459074,
+            -0.025567677653337752,
+            0.014250606387130434,
+            -0.02615256879202557,
+            0.0
+          ],
+          [
+            0.1910787777490297,
+            -0.013228530767241065,
+            0.0,
+            -0.0011946833119571981,
+            -0.006891466039633448,
+            -0.03971194726583516,
+            0.004236663903995536,
+            -0.022754010552476875,
+            -0.00169044655153496,
+            -0.019112204151092646,
+            0.0
+          ]
+        ]
+      },
+      {
+        "label": "CNN EB vs HT",
+        "cell": "fixed_honesty__cnn__composite__severe",
+        "method": "Empirical_Bayes_Shrink",
+        "reference": "HT",
+        "terms": [
+          -1.2090361623139891,
+          0.08370250354481623,
+          0.18373788479210473,
+          0.04448472707346407,
+          0.0,
+          1.3042205710078747e-05
+        ],
+        "welfare": {
+          "mean": -0.8970980046978948,
+          "ci95": [
+            -0.9188878004405732,
+            -0.8753082089552164
+          ]
+        },
+        "MSE_ctrl": {
+          "mean": -0.004674686430737589,
+          "ci95": [
+            -0.0064096716364876434,
+            -0.002939701224987534
+          ]
+        },
+        "windows_signed_loss_change": [
+          [
+            0.16168634156546347,
+            -0.011193669800685146,
+            0.0,
+            -0.0004079470771805316,
+            -0.0077324298868328666,
+            -0.06999405293195915,
+            -0.05220583778252683,
+            -0.007908995770010323,
+            0.282866935872087,
+            -0.01894186628337265,
+            0.17070205448399894
+          ],
+          [
+            0.7058562192273521,
+            -0.04886696902343085,
+            0.0,
+            -0.001780929537742908,
+            -0.015021224914404246,
+            -0.11700256979842372,
+            -0.04867749535482452,
+            -0.05896578120822041,
+            0.22234584604023544,
+            -0.13344013386960002,
+            0.2138829410909045
+          ],
+          [
+            0.34149360152118724,
+            -0.0236418647206994,
+            0.0,
+            -0.0008616146253765319,
+            -0.004364054255959093,
+            -0.04122598913518921,
+            -0.013427058416003324,
+            -0.06254064739464331,
+            0.038616779312526675,
+            -0.12047499445310231,
+            0.1298835637583069
+          ]
+        ]
+      },
+      {
+        "label": "FFT Kalman vs EMA",
+        "cell": "fixed_honesty__fft__composite__severe",
+        "method": "Adaptive_Kalman",
+        "reference": "EMA_fixed",
+        "terms": [
+          0.0009442692526775431,
+          -6.537248672611184e-05,
+          -0.023191039340171304,
+          0.0007588086015080098,
+          0.0,
+          -1.9720544938151008e-05
+        ],
+        "welfare": {
+          "mean": -0.021573054517642277,
+          "ci95": [
+            -0.02222115161303011,
+            -0.020924957422254444
+          ]
+        },
+        "MSE_ctrl": {
+          "mean": -0.014793317169190303,
+          "ci95": [
+            -0.015140764744921651,
+            -0.014445869593458954
+          ]
+        },
+        "windows_signed_loss_change": [
+          [
+            0.003574529565583795,
+            -0.0002474674314635328,
+            0.0,
+            -2.2349058699341895e-05,
+            -0.0003983911764978698,
+            -0.0034030329904055634,
+            0.00037611833053966155,
+            -0.0033026350974797057,
+            0.001950638034091354,
+            -0.004780660047203143,
+            0.0
+          ],
+          [
+            0.009466642429598604,
+            -0.000655382937432003,
+            0.0,
+            -5.9188361282776214e-05,
+            0.000571906634790037,
+            0.0062699629218681,
+            0.008236103008524074,
+            -0.0006915830013117068,
+            -0.008764240048125087,
+            -0.001797428741490581,
+            0.0
+          ],
+          [
+            -0.01398544124786727,
+            0.0009682228556220362,
+            0.0,
+            8.74412818942863e-05,
+            0.002353257756367494,
+            0.019565300807204422,
+            0.009028076464260557,
+            0.009101764981915627,
+            -0.007920830404845595,
+            0.008010145527939307,
+            0.0
+          ]
+        ]
+      },
+      {
+        "label": "Prop2 Xi vs HT",
+        "cell": "t2_moderate_xi_0.40",
+        "method": "Adaptive_Xi",
+        "reference": "HT",
+        "terms": [
+          -0.006020004701578152,
+          0.0004167695562617979,
+          -0.033537436927116415,
+          -0.020083460966158206,
+          0.002514132308127248,
+          -0.0005683768030240177
+        ],
+        "welfare": {
+          "mean": -0.05727837753350652,
+          "ci95": [
+            -0.06414396717931789,
+            -0.050412787887695154
+          ]
+        },
+        "MSE_ctrl": {
+          "mean": 0.0037493650823088786,
+          "ci95": [
+            0.0036173872945764003,
+            0.003881342870041357
+          ]
+        },
+        "windows_signed_loss_change": [
+          [
+            -0.14962965843763731,
+            0.010358976353374905,
+            -0.000273706239647481,
+            0.001376592857626275,
+            0.0009621320048430887,
+            -0.00738325543326207,
+            0.010133626405419177,
+            0.005250764857266707,
+            -0.007590914595777543,
+            0.03600453242628937,
+            0.014348605059149526
+          ],
+          [
+            -0.07894807297105033,
+            0.005465635821073678,
+            -0.0015485402522611436,
+            0.0007263222713340609,
+            -0.0019612521235847086,
+            -0.004294299398271306,
+            0.002920485485261859,
+            0.007907704911136515,
+            -0.03246258550771891,
+            -0.03487943108669622,
+            -0.004171614204217536
+          ],
+          [
+            0.23459773611027757,
+            -0.016241381730710436,
+            -0.0006918858162160424,
+            -0.0021582991722147588,
+            0.009103214942629306,
+            0.06529845272480117,
+            -0.016029023778876925,
+            0.0424100337481812,
+            0.07244857977195177,
+            0.0402054983137653,
+            -0.015510019069212278
+          ]
+        ]
+      },
+      {
+        "label": "FFT EB vs HT, evolving",
+        "cell": "evolving_honesty__fft__composite__severe",
+        "method": "Empirical_Bayes_Shrink",
+        "reference": "HT",
+        "terms": [
+          -0.3329491732121035,
+          0.023050327376226587,
+          0.10405456709338945,
+          0.0035425003126017263,
+          -0.0013239487727799704,
+          -4.502574998999087e-05
+        ],
+        "welfare": {
+          "mean": -0.20367075295264903,
+          "ci95": [
+            -0.20829416684691054,
+            -0.1990473390583875
+          ]
+        },
+        "MSE_ctrl": {
+          "mean": -0.0635413995979904,
+          "ci95": [
+            -0.06551711238636923,
+            -0.06156568680961158
+          ]
+        },
+        "windows_signed_loss_change": [
+          [
+            0.022158424987285485,
+            -0.001534044806812851,
+            1.5422589585950552e-05,
+            -0.00013854129099746468,
+            -0.0026729332059896443,
+            -0.022353356544824732,
+            -0.007083531681575696,
+            -0.012427658120775894,
+            0.019585992358165837,
+            -0.015168022828045361,
+            0.0
+          ],
+          [
+            0.1318798190142938,
+            -0.009130141316373352,
+            0.00030188312585333055,
+            -0.0008245532068833147,
+            -0.006773323898113137,
+            -0.04621102720651393,
+            -0.0040949573108301635,
+            -0.026010120250945193,
+            0.014103185895448091,
+            -0.026327633465393723,
+            0.0
+          ],
+          [
+            0.1789109292104929,
+            -0.012386141253032279,
+            0.0010066430573441587,
+            -0.0011186061789407314,
+            -0.006642550933067426,
+            -0.0390326836546544,
+            0.0048973210266254775,
+            -0.024154369181093326,
+            -0.00221005351324707,
+            -0.019773090802482997,
+            0.0
+          ]
+        ]
+      },
+      {
+        "label": "CNN EB vs HT, evolving",
+        "cell": "evolving_honesty__cnn__composite__severe",
+        "method": "Empirical_Bayes_Shrink",
+        "reference": "HT",
+        "terms": [
+          -1.2002581247613602,
+          0.0830947932527144,
+          0.1856101490536799,
+          0.044522546875334634,
+          -0.0036982983937456915,
+          -1.8170880462076155e-05
+        ],
+        "welfare": {
+          "mean": -0.8907471048538577,
+          "ci95": [
+            -0.9121132211328103,
+            -0.869380988574905
+          ]
+        },
+        "MSE_ctrl": {
+          "mean": -0.00543039168417378,
+          "ci95": [
+            -0.007141470715082665,
+            -0.0037193126532648942
+          ]
+        },
+        "windows_signed_loss_change": [
+          [
+            0.16149984152490093,
+            -0.011180758259416224,
+            7.203204133218732e-05,
+            -0.0004074765232320405,
+            -0.007741730226713796,
+            -0.07008963437842455,
+            -0.05234053506415677,
+            -0.007901734671733123,
+            0.2827960857750814,
+            -0.018874852639173486,
+            0.17074205236766074
+          ],
+          [
+            0.7010168154205054,
+            -0.04853193337526307,
+            0.001195059601001025,
+            -0.001768719349676269,
+            -0.015054088730146478,
+            -0.11754963451929468,
+            -0.049519970139874914,
+            -0.05951550504931996,
+            0.2233037462755554,
+            -0.13388518961791154,
+            0.2141772465529126
+          ],
+          [
+            0.3377414678159708,
+            -0.02338210161802523,
+            0.0024312067514165037,
+            -0.0008521477034126347,
+            -0.00448275282616388,
+            -0.04249342703129366,
+            -0.01295061859590508,
+            -0.064112661917618,
+            0.03744500036930583,
+            -0.12269642259544891,
+            0.1303284703339029
+          ]
+        ]
+      },
+      {
+        "label": "FFT EMA vs HT",
+        "cell": "fixed_honesty__fft__composite__severe",
+        "method": "EMA_fixed",
+        "reference": "HT",
+        "terms": [
+          -0.0019028718344067386,
+          0.00013173728084714398,
+          0.03517116507233853,
+          0.002063721734624435,
+          0.0,
+          -2.8691946173386995e-05
+        ],
+        "welfare": {
+          "mean": 0.035435060307212524,
+          "ci95": [
+            0.0347581158474181,
+            0.03611200476700695
+          ]
+        },
+        "MSE_ctrl": {
+          "mean": -0.11199217717881249,
+          "ci95": [
+            -0.11242710887690165,
+            -0.11155724548072334
+          ]
+        },
+        "windows_signed_loss_change": [
+          [
+            0.001918992489129412,
+            -0.00013285332617071766,
+            0.0,
+            -1.199813150122922e-05,
+            -0.00028624516021194535,
+            -0.002778359471595049,
+            0.004378645445469951,
+            -0.006934587259078575,
+            -0.006930966294064799,
+            -0.008152488661781802,
+            0.0
+          ],
+          [
+            -0.0017243341912540622,
+            0.0001193769824698876,
+            0.0,
+            1.0781067927886911e-05,
+            -0.0007731225278793941,
+            -0.008111849594330311,
+            0.007937843769858483,
+            -0.016467295212541314,
+            -0.011230794415993488,
+            -0.014856772654082032,
+            0.0
+          ],
+          [
+            0.0017082135365258377,
+            -0.00011826093714373265,
+            0.0,
+            -1.0680276634734975e-05,
+            -0.0027739377198353343,
+            -0.026344677741040656,
+            0.0038855303089249237,
+            -0.030239546117771153,
+            -0.004001403140911479,
+            -0.02275948584941514,
+            0.0
+          ]
+        ]
+      },
+      {
+        "label": "FFT Kalman vs HT",
+        "cell": "fixed_honesty__fft__composite__severe",
+        "method": "Adaptive_Kalman",
+        "reference": "HT",
+        "terms": [
+          -0.0009586025817291954,
+          6.636479412103213e-05,
+          0.011980125732167224,
+          0.002822530336132445,
+          0.0,
+          -4.8412491111538e-05
+        ],
+        "welfare": {
+          "mean": 0.013862005789570248,
+          "ci95": [
+            0.013096888468604646,
+            0.01462712311053585
+          ]
+        },
+        "MSE_ctrl": {
+          "mean": -0.1267854943480028,
+          "ci95": [
+            -0.12736729815476358,
+            -0.126203690541242
+          ]
+        },
+        "windows_signed_loss_change": [
+          [
+            0.005493522054713207,
+            -0.00038032075763425044,
+            0.0,
+            -3.4347190200571115e-05,
+            -0.0006846363367098152,
+            -0.006181392462000612,
+            0.004754763776009613,
+            -0.01023722235655828,
+            -0.004980328259973445,
+            -0.012933148708984946,
+            0.0
+          ],
+          [
+            0.007742308238344542,
+            -0.0005360059549621154,
+            0.0,
+            -4.84072933548893e-05,
+            -0.00020121589308935706,
+            -0.0018418866724622118,
+            0.016173946778382558,
+            -0.01715887821385302,
+            -0.019995034464118575,
+            -0.016654201395572613,
+            0.0
+          ],
+          [
+            -0.012277227711341432,
+            0.0008499619184783036,
+            0.0,
+            7.676100525955132e-05,
+            -0.0004206799634678404,
+            -0.006779376933836234,
+            0.01291360677318548,
+            -0.021137781135855526,
+            -0.011922233545757074,
+            -0.014749340321475832,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "adaptive_Xi": {
+      "fixed_honesty__kgw__paraphrase__moderate": {
+        "mean": 0.17194568668297003,
+        "ci95": [
+          0.16926451979989943,
+          0.17462685356604063
+        ]
+      },
+      "evolving_honesty__kgw__paraphrase__moderate": {
+        "mean": 0.16537611823817952,
+        "ci95": [
+          0.1625429525385356,
+          0.16820928393782345
+        ]
+      },
+      "fixed_honesty__kgw__paraphrase__severe": {
+        "mean": 0.5047979951652977,
+        "ci95": [
+          0.4983444951215683,
+          0.511251495209027
+        ]
+      },
+      "evolving_honesty__kgw__paraphrase__severe": {
+        "mean": 0.5064796146047337,
+        "ci95": [
+          0.500015364847282,
+          0.5129438643621853
+        ]
+      },
+      "fixed_honesty__fft__composite__moderate": {
+        "mean": 0.4545929394034678,
+        "ci95": [
+          0.44713970413711357,
+          0.462046174669822
+        ]
+      },
+      "evolving_honesty__fft__composite__moderate": {
+        "mean": 0.435198106949234,
+        "ci95": [
+          0.42740235711523394,
+          0.44299385678323405
+        ]
+      },
+      "fixed_honesty__fft__composite__severe": {
+        "mean": 0.5738494776188903,
+        "ci95": [
+          0.5585783790063862,
+          0.5891205762313944
+        ]
+      },
+      "evolving_honesty__fft__composite__severe": {
+        "mean": 0.5087504324503999,
+        "ci95": [
+          0.4940488779860706,
+          0.523451986914729
+        ]
+      },
+      "fixed_honesty__cnn__composite__moderate": {
+        "mean": 0.3970015185251833,
+        "ci95": [
+          0.39037426321529983,
+          0.40362877383506673
+        ]
+      },
+      "evolving_honesty__cnn__composite__moderate": {
+        "mean": 0.38353276200227837,
+        "ci95": [
+          0.3763350626015236,
+          0.39073046140303314
+        ]
+      },
+      "fixed_honesty__cnn__composite__severe": {
+        "mean": 0.3437423029211765,
+        "ci95": [
+          0.33763223140877685,
+          0.3498523744335762
+        ]
+      },
+      "evolving_honesty__cnn__composite__severe": {
+        "mean": 0.3393035815180019,
+        "ci95": [
+          0.33323579086442734,
+          0.34537137217157643
+        ]
+      },
+      "t2_moderate_xi_0.40": {
+        "mean": -0.05727837753350652,
+        "ci95": [
+          -0.06414396717931789,
+          -0.050412787887695154
+        ]
+      },
+      "t2_high_xi_0.55": {
+        "mean": 0.7167760773180879,
+        "ci95": [
+          0.7086346698791257,
+          0.7249174847570501
+        ]
+      },
+      "t2_high_xi_0.70": {
+        "mean": 1.0498427795745353,
+        "ci95": [
+          1.0439786868342225,
+          1.0557068723148482
+        ]
+      }
+    }
+  },
+  "wall_seconds": 11.946567399999367
+}

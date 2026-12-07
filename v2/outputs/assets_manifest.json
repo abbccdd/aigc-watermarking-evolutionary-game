@@ -1,0 +1,8 @@
+{
+  "llm_repo": "Qwen/Qwen2.5-0.5B-Instruct",
+  "hf_endpoint": "default",
+  "hf_cache": "d:\\aigc-evolutionary-game-workspace-v2\\v2\\cache\\hf",
+  "image_dataset": "Flowers102_test",
+  "image_count": 6149,
+  "data_dir": "d:\\aigc-evolutionary-game-workspace-v2\\v2\\data"
+}

@@ -1,74 +1,51 @@
-# Dynamic Mechanism Design, Dual-Boundary Bifurcations, and Stochastic Evolutionary Game Analysis of AIGC Watermarking and Copyright Governance
+# Why Statically Feasible AIGC Governance Fails Dynamically: Statistical Efficiency Limits, Minimal Information Resources, and Joint Mechanism Design
 
-Replication package (symbolic verification scripts, GPU-accelerated ODE/logit-SDE/DDE solvers, archived numerical metrics, LaTeX tables, and publication-grade figures) accompanying the manuscript by **Ziheng Gong** (Southeast University, Nanjing, China).
+Replication package (SymPy symbolic proofs, convex KKT solvers, GPU-accelerated `float64` Itô logit-SDE and DDE routines, `40,992` empirical text/image watermark scores, publication figures, and compiled manuscript) accompanying the paper by **Ziheng Gong** (Southeast University, Nanjing, China).
 
 ## Overview
 
-This repository implements and verifies a four-party coupled evolutionary game model of AI-generated content (AIGC) watermarking and copyright governance among:
-- **Regulators ($w$):** strict vs. lax supervision
-- **AI Platforms ($x$):** composite provenance compliance vs. non-compliance
-- **Creators ($y$):** active enforcement vs. passive tolerance
-- **Third-Party Forensic Auditors ($z$):** objective auditing vs. collusion
+This repository implements and verifies the four-population evolutionary game, two-stage signal–report enforcement chain, and minimal governance information resource framework:
 
-Core analytical and computational components:
-1. **Deterministic Dynamics & Global Face Stabilization (`src/01_verify_sympy.py`, `experiments/exp_revision_rigor/verify_theory_v12.py`):** Exact rational/multiprecision SymPy verification of 16 pure-strategy vertex instabilities, static nonlinear center first integral ($\dot{H}\equiv 0$), Hurwitz--Lyapunov stabilization, and separable nonlinear global Lyapunov stability on $\mathrm{relint}\,\mathcal{M}$ for $0 < k_p \le 80$.
-2. **Vectorized Baseline ODE/SDE & Global Sobol Sensitivity (`src/02_sim_gpu_torch.py`, `src/03_plot_figures.py`):** Deterministic RK4 simulations, legacy clamped Euler--Maruyama sweeps, and $45{,}056$-run Saltelli--Sobol global sensitivity analysis (fixed seed `42`).
-3. **Compliance-Cost Paradox & Anti-Collusion Surcharges (`experiments/exp_cost_paradox/run.py`):** General-gain center-manifold transcritical bifurcation at $C_p^{\text{crit}} = 172/15 \approx 11.4667$, infeasibility of linear slack feedback, and exact infimum $\gamma_a^{\inf} = (936 + 24\sqrt{21})/5 \approx 209.20$ for smooth symmetric and $C^1$ one-sided quadratic collusion surcharges.
-4. **Enforcement-Delay Supercritical Hopf Bifurcation (`experiments/exp_delay_hopf/run.py`):** Closed-form critical delay curve $\tau_c(k_p)$, third-order harmonic-balance supercriticality proof ($\tau_2 = 0.8790, l = -4.3985 < 0$ at $k_p=20$), batched `float64` RK4 ring-buffer DDE simulations, and initial connected $(C_p, \tau)$ stability window up to the linear zero--Hopf intersection.
-5. **Unclamped Itô Logit-SDE & Statistical Rigor Suite (`experiments/exp_revision_rigor/run_sde_rigor_gpu.py`, `plot_sde_rigor.py`):** Boundary-preserving `float64` Itô logit SDE integration without state projection, multi-horizon ($T \in \{10, 20, 40, 80\}$) bounded-moment verification, $M=4{,}096$ refined $90\%$ safety ceilings with Clopper--Pearson $95\%$ intervals, and coupled-Brownian time-step convergence checks.
+1. **Static Feasibility & Zero-Delay Report-Feedback Instability (`v2/src/01_sympy_audit.py`, `v2/src/02_theory_e2_e4_xi_audit.py`):** Exact 6D-to-5D closure (`D = 0`), static deterrence/due-process/cap frontiers, selective-bribery gradient reversal wedges, 2D/3D/5D zero-delay Jacobian instabilities, and bistable low-compliance lock-in under uniform signal suppression.
+2. **Dual-Modality Empirical Watermark Scores & Joint ROC Design (`v2/src/03_watermark_roc_gpu.py`, `v2/outputs/watermark_scores_empirical.npz`):** `40,992` item-level scores across LLM text (`KGW` on `Qwen2.5-0.5B-Instruct`) and natural images (`Image-FFT` and `Image-CNN` on `Flowers102`) under paraphrasing, deletion, substitution, JPEG, blur, cropping, and composite attacks.
+3. **Statistical Efficiency Limits & Minimal Information Resources (`v2_2/src/t2_theory.py`, `v2_2/src/04_module3_resource_theory.py`):** Two-phase Cramér–Rao lower bounds, finite-sample Hájek empty-review bias vs. without-replacement (WOR) Cauchy–Schwarz bounds, `R-Signal` complete-square budget decomposition, `R-Truth` perspective-convexified Neyman KKT allocations, and nested technology-switching frontiers.
+4. **Filter–Control Coupling & Equal-Budget Closed-Loop Benchmarks (`v2_2/src/02_t2_gpu_empirical_closedloop.py`, `v2_2/src/t2_closedloop.cu`):** 3D honest-core filter damping vs. 4D shrinkage Hopf and unbiased long-memory instability at zero physical delay, plus paired `float64` Itô logit-SDE benchmarks demonstrating MSE–welfare separation and pathwise deadweight decomposition across `255,000` archived paths.
+5. **Nonlinear Delay Hopf & Global Sensitivity (`v2/src/04_phase2b_nonlinear_and_gsa.py`):** Supercritical and subcritical fractional-delay Hopf bifurcations, bimodal transient welfare, dual-compliance sign reversals, and five-scramble Sobol sensitivity indices (`102,400` designs).
 
-## Repository Structure
+## Repository Layout
 
 ```text
 .
-├── src/
-│   ├── 01_verify_sympy.py              # Baseline symbolic proofs & Tables 1-3
-│   ├── 02_sim_gpu_torch.py             # Baseline ODE/SDE & Saltelli-Sobol GPU runs
-│   └── 03_plot_figures.py              # Baseline Figures 1-4, 6-8
-├── experiments/
-│   ├── exp_cost_paradox/               # Transcritical cost-floor bifurcation & Fig. 9
-│   ├── exp_delay_hopf/                 # Delay Hopf bifurcation & Fig. 10
-│   └── exp_revision_rigor/             # Extended proofs, unclamped logit-SDE & Figs. 5, 11
-├── outputs/
-│   ├── math_verified.json              # Verified symbolic baseline record
-│   ├── metrics.json                    # Archived baseline simulation metrics
-│   ├── tables/                         # LaTeX tables (tab1-tab4)
-│   └── figures/                        # Publication-ready PDF (300 DPI) & PNG figures
+├── v2/
+│   ├── src/        # Core symbolic proofs, 2D/3D/5D/6D & DDE solvers, empirical ROC pipeline
+│   └── outputs/    # Empirical watermark scores (.npz), JSON certificates, Tables 2-3, baseline figures
+├── v2_2/
+│   ├── src/        # CRLB/WOR & Module 3 KKT solvers, CUDA logit-SDE benchmarks, plotting scripts
+│   ├── outputs/    # Verified JSON/NPZ outputs, Tables 1, 4, 5, and main figures
+│   └── paper/      # Manuscript source (main.tex, references.bib) and compiled main.pdf
 ├── requirements.txt
 └── LICENSE
 ```
 
-> **Note on large binary trajectory archives (`.npz`):** Intermediate `.npz` arrays are excluded from Git tracking via `.gitignore` to keep the repository lightweight; all `.npz` datasets can be regenerated deterministically (seed `42`) by running the commands below.
+> **Note:** The earlier baseline replication package is preserved under git tag `v1.2-archive`. Large intermediate trajectory caches (`> 50 MB` `.npz`) and raw model checkpoints are excluded from git tracking and can be regenerated with the scripts below.
 
-## Quickstart & Full Reproduction
+## Quick Reproduction
 
 ```bash
-# 1. Create environment and install dependencies (CUDA-enabled PyTorch recommended)
-python -m venv .venv
-# Linux/macOS: source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-# 2. Symbolic verification (baseline + extended v1.2 machine proofs)
-python src/01_verify_sympy.py
-python experiments/exp_revision_rigor/verify_theory_v12.py
+# 1. Symbolic verification & baseline theory (SymPy)
+python v2/src/01_sympy_audit.py
+python v2_2/src/t2_theory.py
 
-# 3. Baseline simulations and figures
-python src/02_sim_gpu_torch.py
-python src/03_plot_figures.py
+# 2. Minimal information resources, convex KKT, & sampled stability checks
+python v2_2/src/04_module3_resource_theory.py
 
-# 4. Dual-boundary bifurcation experiments (Figs. 9 and 10)
-python experiments/exp_cost_paradox/run.py
-python experiments/exp_delay_hopf/run.py
+# 3. GPU-accelerated closed-loop logit-SDE benchmark & figure generation (CUDA recommended)
+python v2_2/src/02_t2_gpu_empirical_closedloop.py
+python v2_2/src/03_plot_t2_figures.py
+python v2_2/src/05_plot_module3_figures.py
 
-# 5. Unclamped float64 Itô logit-SDE verification suite (Figs. 5 and 11)
-python experiments/exp_revision_rigor/run_sde_rigor_gpu.py
-python experiments/exp_revision_rigor/plot_sde_rigor.py
+# 4. Compile manuscript PDF
+cd v2_2/paper && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 ```
-
-All simulations run with fixed random seed `42` and execute on either CUDA GPUs (tested on NVIDIA GeForce RTX 5060 Ti with PyTorch 2.11 / CUDA 12.8, peak VRAM $< 600$ MiB) or CPU fallback.
-
-## Contact & License
-
-- **Author:** Ziheng Gong, Southeast University, Nanjing 211189, China (`gzh.veritas@gmail.com`)
-- **License:** MIT License (see `LICENSE`).

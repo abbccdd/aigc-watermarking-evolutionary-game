@@ -1,0 +1,39 @@
+\begin{table}[tbp]
+\centering
+\caption{Calibrations and design ranges for the v2 mechanism experiments.}
+\label{tab:v2-parameters}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Quantity & Symbol & Calibration \\
+\midrule
+E2 minimum compliance cost & $C_w$ & 0.18 \\
+Fine limits and due-process cap & $F_{\min}, F_{\max}, \bar L_{\mathrm{fp}}$ & 0, 6, 1.35 \\
+Empirical-policy target and gain cap & $x_w^{\rm ref}, k_{\max}$ & 0.7, 8 \\
+Empirical-budget coefficients & $C_g, S_a, c_\xi, B_{\max}$ & 0.1, 0.05, 0.32, 0.4 \\
+Empirical finite audit & $N, N_{\rm traj}, \Delta_{\rm audit}$ & 32, 5,000, 0.1 \\
+Empirical diffusion and EMA memory & $\sigma_x,\sigma_z^{\rm sensitivity},t_{\rm EMA}$ & 0.08, 0.1, 0.4 \\
+Empirical horizon and discount & $T,r$ & 12, 0.06 \\
+T2 enforcement and suppression & $w,\rho_0,\eta_w$ & 0.9, 0.2, 0.99 \\
+T2 detection and variance budget & $\alpha_w,\beta_w,V$ & 0.85, 0.32, 0.07 \\
+T2 horizon and per-review cost & $T,c_{\rm rev}$ & 16, 0.009 \\
+H5 double peak & $\beta_w,\tau_{\rm obs},r,\mu_{\rm fp}$ & 0.22, 2.1, 0.15, 5 \\
+DDE step ladder & $\Delta t$ & 0.005, 0.0025, 0.00125 \\
+SDE step ladder & $\Delta t$ & 0.025, 0.0125, 0.00625 \\
+Scrambled Sobol design & $R,N_{\rm base}$ & 5, 2,048 \\
+Sobol violation detection & $\alpha_w$ & $[0.75,0.98]$ \\
+Sobol clean false-violation rate & $\beta_{w,\rm clean}$ & $[0.03,0.15]$ \\
+Sobol attack prevalence & $\gamma_{\rm rem}$ & $[0.05,0.45]$ \\
+Sobol report suppression & $h$ & $[0.25,0.75]$ \\
+Sobol independent review & $\xi$ & $[0.45,0.95]$ \\
+Sobol controller gain & $k_w$ & $[0,8]$ \\
+Sobol base fine & $F_{w0}$ & $[0.5,6]$ \\
+Sobol compliance cost & $C_w$ & $[0.12,0.55]$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.97\linewidth}
+\footnotesize Fine and governance costs are in normalized utility units. Sobol inputs have independent uniform marginals. For the E4 Sobol estimand the payoff intercept anchors the equilibrium.
+\end{minipage}
+\end{table}

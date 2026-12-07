@@ -1,0 +1,46 @@
+\begin{table}[tbp]
+\centering
+\caption{Normalized calibrations and experimental design ranges.}
+\label{tab:parameters}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Quantity & Symbol & Calibration \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Panel A: Empirical Governance Calibration}} \\
+Minimum compliance cost & $C_w$ & 0.18 \\
+Fine limits and due-process cap & $F_{\min}, F_{\max}, \bar L_{\mathrm{fp}}$ & 0, 6, 1.35 \\
+Policy target and feedback gain cap & $x_w^{\rm ref}, k_{\max}$ & 0.7, 8 \\
+Baseline supervision, auditor remuneration, and review costs & $C_g, S_a, c_\xi, B_{\max}$ & 0.1, 0.05, 0.32, 0.4 \\
+Finite audit sample size, paths, and cadence & $N, N_{\rm traj}, \Delta_{\rm audit}$ & 32, 5,000, 0.1 \\
+Logit-SDE diffusion and EMA time constant & $\sigma_x,\sigma_z,\tau_{\rm ema}$ & 0.08, 0.1, 0.4 \\
+Evaluation horizon and discount rate & $T,r$ & 12, 0.06 \\
+\addlinespace[3pt]
+\multicolumn{3}{@{}l}{\textit{Panel B: Finite-Sample Audit Variance Benchmark}} \\
+Enforcement weight and collusion ceiling & $w,\rho_0,\eta_w$ & 0.9, 0.2, 0.99 \\
+Detection rates and variance ceiling & $\alpha_w,\beta_w,V$ & 0.85, 0.32, 0.07 \\
+Horizon and nominal per-review cost & $T,c_{\rm rev}$ & 16, 0.009 \\
+\addlinespace[3pt]
+\multicolumn{3}{@{}l}{\textit{Panel C: Delay-Bifurcation and Numerical Step Grids}} \\
+Bimodal welfare regime & $\beta_w,\tau_{\rm obs},r,\mu_{\rm fp}$ & 0.22, 2.1, 0.15, 5 \\
+Fractional-delay DDE step ladder & $\Delta t$ & 0.005, 0.0025, 0.00125 \\
+It\^o logit-SDE step ladder & $\Delta t$ & 0.025, 0.0125, 0.00625 \\
+\addlinespace[3pt]
+\multicolumn{3}{@{}l}{\textit{Panel D: Global Sensitivity Analysis (Sobol) Design}} \\
+Replicates and base sample size & $R,N_{\rm base}$ & 5, 2,048 \\
+Violation detection rate & $\alpha_w$ & $[0.75,0.98]$ \\
+Clean false-violation rate & $\beta_{w,\rm clean}$ & $[0.03,0.15]$ \\
+Attack prevalence & $\gamma_{\rm rem}$ & $[0.05,0.45]$ \\
+Report suppression hazard & $h_w$ & $[0.25,0.75]$ \\
+Independent penetration review rate & $\xi$ & $[0.45,0.95]$ \\
+Controller feedback gain & $k_w$ & $[0,8]$ \\
+Baseline fine & $F_{w0}$ & $[0.5,6]$ \\
+Compliance cost & $C_w$ & $[0.12,0.55]$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.97\linewidth}
+\footnotesize Fines and governance costs are expressed in normalized per-period utility units. Sobol inputs follow independent uniform distributions over the stated intervals, with payoff intercepts anchored at equilibrium for the spectral-abscissa estimand.
+\end{minipage}
+\end{table}

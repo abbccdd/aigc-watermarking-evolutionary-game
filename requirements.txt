@@ -1,6 +1,9 @@
-sympy>=1.13
+sympy>=1.14
 mpmath>=1.3
 numpy>=1.26
-scipy>=1.13
+scipy>=1.14
 matplotlib>=3.9
 torch>=2.3
+# Optional dependencies if regenerating raw LLM/image watermark scores from scratch:
+# transformers>=4.45
+# torchvision>=0.19
