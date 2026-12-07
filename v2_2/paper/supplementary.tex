@@ -20,14 +20,14 @@
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\theequation}{S\arabic{equation}}
 
-\title{\textbf{Supplementary Material for ``From Static Deterrence to Stable AIGC Governance: Statistical Efficiency Limits, Minimal Information Resources, and Joint Regulatory Design''}}
+\title{\textbf{Supplementary Material for ``From Static Deterrence to Stable AIGC Governance: Statistical Efficiency Limits, Minimum Audit-Information Budgets, and Joint Regulatory Design''}}
 \author{Ziheng Gong$^{1,*}$ \\ \small $^{1}$Southeast University, Nanjing 211189, China \\ \small $^{*}$Corresponding author: \href{mailto:gzh.veritas@gmail.com}{gzh.veritas@gmail.com}}
 \date{\today}
 
 \begin{document}
 \maketitle
 
-This Supplementary Material compiles the extended nonlinear, delay, and high-dimensional diagnostics (Section~\ref{supp:extended}), solver convergence and archival reference values including the exact two-point Bayes minimax lower-bound ladder (Section~\ref{supp:numerics}), the complete equal-budget closed-loop benchmark table (Section~\ref{supp:closedloop}), and the cluster-bootstrap uncertainty and welfare-specification sensitivity results (Section~\ref{supp:robustness}). All theoretical proofs remain in Appendix~A of the main manuscript.
+This Supplementary Material compiles the extended nonlinear, delay, and high-dimensional diagnostics (Section~\ref{supp:extended}), solver convergence and archival reference values including the exact two-point Bayes minimax lower-bound ladder (Section~\ref{supp:numerics}), the complete equal-budget closed-loop benchmark and $36$-comparison noisy joint-ROC breakdown (Section~\ref{supp:closedloop}), the cluster-bootstrap uncertainty and welfare-specification sensitivity results (Section~\ref{supp:robustness}), and the watermark experiment reproduction protocol (Section~\ref{supp:repro}). All theoretical proofs remain in Appendix~A of the main manuscript.
 
 \section{Extended Nonlinear, Delay, Six-Dimensional, and Sensitivity Diagnostics}
 \label{supp:extended}
@@ -91,10 +91,17 @@ Symbolic identities & SymPy~1.14.0: $26$ closed-loop/bias/Hopf + $25$ resource/c
 Convex \textsc{R-Truth} programs & $197$ perspective instances (SciPy SLSQP multi-start) & KKT stat.\ $\le 7.75\times 10^{-16}$, comp.\ $\le 3.32\times 10^{-19}$, SLSQP $\le 1.13\times 10^{-12}$ \\
 Closed-loop logit-SDE & $450$ cells ($\Delta t\in\{0.025,0.0125,0.00625\}$, $5{,}000$ CRN paths/cell) & Max step gap $0.001455 \to 0.000684$ \\
 Equal-budget parity & Pilot bisection and holdout gap ($N=32$, $\Delta t=0.00625$) & Pilot $\le 4.43\times 10^{-5}$; holdout $\le 9.71\times 10^{-4}$ ($0.0625\%$) \\
-Pathwise welfare replay & $255{,}000$ trajectories ($51$ finest-step method--cell pairs); $13$ robustness specs & Identity residual $\le 1.28\times 10^{-13}$ ($1.17\times 10^{-13}$ replay) \\
-Auxiliary cross-checks & Delay DDE vs.\ \texttt{DOP853}; bimodal $J$; $810{,}000$ joint-ROC paths; Sobol vs.\ Saltelli & $\le 1.34\times 10^{-9}$; $\le 2.53\times 10^{-12}$; $\le 3.95\times 10^{-4}$; $\le 0.00644$ \\
+Pathwise welfare replay & $255{,}000$ trajectories ($51$ finest-step method--cell pairs$^\dagger$); $13$ robustness specs & Identity residual $\le 1.28\times 10^{-13}$ ($1.17\times 10^{-13}$ replay) \\
+Delay DDE solver check & Cubic Hermite fractional-delay RK4 vs.\ \texttt{DOP853} reference & Max state diff $\le 1.34\times 10^{-9}$ \\
+Bimodal transient welfare & Fine-grid quadrature vs.\ reference integration on $k_w\in[0,8]$ & Max welfare diff $\le 2.53\times 10^{-12}$ \\
+Joint-ROC noisy logit-SDE & $810{,}000$ paths ($6$ scenarios $\times 3\ \Delta t\times 3$ policies $\times 3$ controllers $\times 5{,}000$) & Step-refinement gap $\le 3.95\times 10^{-4}$ \\
+Global sensitivity (GSA) & Five-scramble Sobol ($102{,}400$ designs) vs.\ Saltelli cross-check & Max index gap $\le 0.00644$ \\
 \bottomrule
 \end{tabular}
+\par\smallskip
+\begin{minipage}{0.98\linewidth}
+\footnotesize $^\dagger$The $51$ finest-step ($\Delta t=0.00625$, $5{,}000$ paths each) replayed method--cell pairs comprise: (i) $3$ core methods (HT+RG, Adaptive Review, \textsc{R-Truth} Neyman) across all $15$ non-indifference benchmark cells ($12$ empirical ROC cells + $3$ high-variance calibrations $=45$ pairs); plus (ii) $6$ mechanism-contrast pairs on the four severe image cells---Empirical Bayes, Fixed EMA, and Adaptive Kalman on fixed-honesty severe FFT ($+3$), and Empirical Bayes on fixed-honesty severe CNN and evolving-honesty severe FFT/CNN ($+3$), totaling $45+6=51$ pairs ($255{,}000$ trajectories).
+\end{minipage}
 \end{table}
 
 \begin{table}[!htbp]
@@ -126,7 +133,7 @@ Paired welfare differentials (Sec.~6.2) & Finest step ($\Delta t=0.00625$): Empi
 \setlength{\tabcolsep}{6pt}
 \begin{tabular}{@{}rrrr@{}}
 \toprule
-Review rate $p_{\mathrm{rev}}$ & Minimax lower bound & Shrinkage HT upper bound & $P(M=0,L>0)$ at $u=0.8,h_w=0.9$ \\
+Review rate $p_{\mathrm{rev}}$ & Minimax lower bound & Shrinkage HT upper bound ($\omega_{\mathrm{sh}}<1$)$^\ddagger$ & $P(M=0,L>0)$ at $u=0.8,h_w=0.9$ \\
 \midrule
 $0.120$ & $0.033923$ & $0.130752$ & $0.026071$ \\
 $0.050$ & $0.072832$ & $0.184821$ & $0.230067$ \\
@@ -134,26 +141,60 @@ $0.020$ & $0.145320$ & $0.219907$ & $0.560076$ \\
 $0.010$ & $0.190812$ & $0.234138$ & $0.749365$ \\
 $0.005$ & $0.218470$ & $0.241848$ & $0.865940$ \\
 $0.001$ & $0.243360$ & $0.248332$ & $0.971673$ \\
-$0.000$ & $0.250000$ & $\infty$ & $1.000000$ \\
+$0.000$ & $0.250000$ & $\infty$ (const.\ $\hat{u}\equiv 0.5$: $0.250000$) & $1.000000$ \\
 \bottomrule
 \end{tabular}
+\par\smallskip
+\begin{minipage}{0.96\linewidth}
+\footnotesize $^\ddagger$The upper-bound column reports the worst-case risk of the linear-shrinkage HT estimator $(1-\omega_{\mathrm{sh}})\hat{u}_w^{\mathrm{HT}}+\omega_{\mathrm{sh}}/2$ optimized over $\omega_{\mathrm{sh}}\in[0,1)$. At $p_{\mathrm{rev}}=0$, any positive HT weight ($\omega_{\mathrm{sh}}<1$) has unbounded variance ($\infty$), whereas the degenerate constant estimator $\hat{u}\equiv 0.5$ ($\omega_{\mathrm{sh}}=1$) attains exact worst-case squared error $0.250000$ across $u\in[0,1]$, closing the zero-review minimax bracket $[0.250000,0.250000]$.
+\end{minipage}
 \end{table}
 
 \clearpage
-\section{Complete Closed-Loop Benchmark Results}
+\section{Complete Closed-Loop Benchmark and Joint-ROC Comparison Tables}
 \label{supp:closedloop}
-Table~\ref{tab:t2-deepening-summary} reports the complete finest-step ($\Delta t=0.00625$) equal-budget results across all $9$ estimators and controllers in each of the $12$ empirical ROC scenarios and all $11$ estimators in each of the three high-variance baseline calibrations.
+Table~\ref{tab:t2-deepening-summary} reports the complete finest-step ($\Delta t=0.00625$) equal-budget results across all $9$ estimators and controllers in each of the $12$ empirical ROC scenarios and all $11$ estimators in each of the three high-variance baseline calibrations (all numerical columns use five decimal places; abbreviations used in Table~\ref{tab:welfare-robustness} map as $\text{HT}=\text{HT+RG}$, $\text{EB}=\text{Empirical Bayes Shrinkage}$, $\text{EMA}=\text{Fixed EMA}$, $\text{Kal.}=\text{Adaptive Kalman}$). Table~\ref{tab:s-36-joint-roc} then enumerates all $36$ finest-step paired noisy joint-ROC comparisons supporting Section~6.3 of the main manuscript.
 
 \input{../outputs/tables/table5_t2_deepening_summary.tex}
 
 \clearpage
+\input{../outputs/tables/table_s_36_joint_roc_pairs.tex}
+
+\clearpage
 \section{Cluster-Bootstrap Contrasts and Welfare-Function Robustness}
 \label{supp:robustness}
-To account for repeated-measurement dependence across attack transformations and across detectors evaluated on the same underlying media items, the cluster bootstrap \cite{field2007cluster} resamples $416$ independent text prompts and $1{,}500$ independent \texttt{Flowers102} test images with replacement ($B=2{,}000$). Relative to clean conditions, paraphrasing drops KGW AUC by $0.1796$ ($95\%$ CI $[0.1500, 0.2093]$) and TPR at $\le 1\%$ FPR by $77.08$ percentage points ($[63.94, 86.06]$); $75\%$ cropping drops FFT and CNN AUCs by $0.4979$ ($[0.4945, 0.5017]$) and $0.5862$ ($[0.5806, 0.5919]$), while composite attacks drop AUCs by $0.4808$ ($[0.4763, 0.4856]$) and $0.5058$ ($[0.4992, 0.5125]$). On identical base images, FFT retains a modest AUC edge over CNN under $75\%$ cropping ($+0.0883$, $[0.0817, 0.0953]$) and composite distortion ($+0.0250$, $[0.0171, 0.0329]$), though their $\le 1\%$ FPR composite TPR difference is statistically indistinguishable ($+0.09$ pp, $[-0.87, +1.07]$).
+To account for repeated-measurement dependence across attack transformations and across detectors evaluated on the same underlying media items, the cluster bootstrap \cite{field2007cluster} resamples $416$ independent text prompts and $1{,}500$ independent \texttt{Flowers102} test images with replacement ($B=2{,}000$). All point contrasts below report \emph{full-sample point differences} matching Table~6 of the main manuscript verbatim, with $B=2{,}000$ cluster-bootstrap $95\%$ percentile confidence intervals in brackets. Relative to clean conditions, paraphrasing drops KGW AUC by $0.1791$ ($[0.1500, 0.2093]$) and TPR at $\le 1\%$ FPR by $79.09$ percentage points ($[63.94, 86.06]$; the bootstrap resample mean is $77.08$~pp due to discrete $1\%$ order-statistic rounding on $n=416$ prompts); $75\%$ cropping drops FFT and CNN AUCs by $0.4979$ ($[0.4945, 0.5017]$) and $0.5860$ ($[0.5806, 0.5919]$), while composite attacks drop AUCs by $0.4808$ ($[0.4763, 0.4856]$) and $0.5059$ ($[0.4992, 0.5125]$). On identical base images, FFT retains a modest AUC edge over CNN under $75\%$ cropping ($+0.0881$, $[0.0817, 0.0953]$) and composite distortion ($+0.0251$, $[0.0171, 0.0329]$), whereas their $\le 1\%$ FPR composite TPR difference ($-0.07$~pp, $[-0.87, +1.07]$~pp) is statistically indistinguishable.
 
-Table~\ref{tab:welfare-robustness} re-evaluates the closed-loop GPU trajectories across $13$ social-loss specifications spanning infringement weights $\lambda_w\in[0.65,5.20]$, false-penalty weights $\mu_{\mathrm{fp}}\in[0.5\times,4.0\times]$, discount rates $r\in[0.01,0.30]$, and linear, quadratic, cubic, and piecewise asymmetric penalty-cost functions. The separation between estimator MSE and social welfare holds robustly across all moderate-to-high infringement weights, all tested discount rates, and all four functional shapes, but reverses for Empirical Bayes shrinkage on severe FFT when infringement harm is quadrupled down ($\lambda_w=0.65$: $+0.045$) or false-penalty cost is quadrupled up ($\mu_{\mathrm{fp}}=4.0\times$: $+0.108$), underscoring that MSE--welfare divergence is a mechanism- and preference-contingent property rather than an unconditional law.
+Table~\ref{tab:welfare-robustness} re-evaluates the closed-loop GPU trajectories across $13$ social-loss specifications spanning infringement weights $\lambda_w\in[0.65,5.20]$, false-penalty weights $\mu_{\mathrm{fp}}\in[0.5\times,4.0\times]$, discount rates $r\in[0.01,0.30]$, and linear, quadratic, cubic, and piecewise asymmetric penalty-cost functions (all confidence intervals are conditional Monte Carlo $95\%$ CIs). Across all $13$ specifications, state-adaptive review wins $12/12$ empirical ROC cells and, in the severe-FFT comparison, adaptive Kalman trails fixed EMA ($-0.007$ to $-0.089$; on moderate and KGW/CNN cells in Table~\ref{tab:t2-deepening-summary}, adaptive Kalman outperforms fixed EMA). The Empirical Bayes MSE--welfare separation holds robustly across all moderate-to-high infringement weights ($\lambda_w\ge 1.30$), $\mu_{\mathrm{fp}}\le 2.0\times$, all tested discount rates, and all four functional shapes, but reverses on severe FFT when infringement harm is quadrupled down ($\lambda_w=0.65$: $+0.045$) or false-penalty cost is quadrupled up ($\mu_{\mathrm{fp}}=4.0\times$: $+0.108$), underscoring that MSE--welfare divergence is a mechanism- and preference-contingent property rather than an unconditional law.
 
 \input{../outputs/tables/table_welfare_robustness.tex}
+
+\clearpage
+\section{Watermark Experiment Reproduction Protocol}
+\label{supp:repro}
+Table~\ref{tab:repro-protocol} documents the exact generation, architecture, training, post-processing attack, and threshold-selection parameters implemented in \texttt{v2/src/03\_watermark\_roc\_gpu.py} (global pseudo-random seed $42$) to produce the $40{,}992$ empirical detector scores archived in \texttt{v2/outputs/\allowbreak watermark\_\allowbreak scores\_\allowbreak empirical.npz}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact hyperparameters and attack specifications for the laboratory text and natural-image watermark stress tests.}
+\label{tab:repro-protocol}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.73\linewidth}@{}}
+\toprule
+Component & Exact Specification (\texttt{v2/src/03\_watermark\_roc\_gpu.py}, global seed $42$) \\
+\midrule
+LLM text (KGW) & Model: \texttt{Qwen/Qwen2.5-0.5B-Instruct} (FP16, GPU); $416$ prompts ($16$ topics $\times 13$ angles $\times 2$ formats); batch size $32$; \texttt{max\_new\_tokens}$=128$, \texttt{do\_sample}=\texttt{True}, \texttt{top\_p}$=0.9$, \texttt{top\_k}$=50$, \texttt{temperature}$=0.85$ (rewriting/paraphrasing uses \texttt{temperature}$=0.65$). KGW green list: fixed cardinality $|V|/4$, logit bias $+2.0$, previous-token hash seed $(15485863\cdot t_{i-1}) \bmod (2^{64}-1)$; unique-bigram $z$-score detector. \\
+Text attacks & Six conditions per prompt pair ($416\times 2\times 6=4{,}992$ scores): Clean; random token deletion ($20\%$, $35\%$); unigram-matched substitution ($20\%$, $35\%$); neural paraphrasing via \texttt{Qwen2.5-0.5B-Instruct} (\texttt{temperature}$=0.65$, mean lexical overlap F1~$=0.48$). \\
+Image dataset & \texttt{Flowers102} ($128\times 128$ RGB), disjoint $3{,}000$ training / $1{,}500$ held-out test split ($1{,}500\times 2\times 6\times 2=36{,}000$ scores across FFT and CNN). \\
+Image FFT watermark & Orthogonal 2D FFT annular ring $8\le r\le 18$; fixed complex key from seed $1742$; spatial residual scaled to $33.0\text{ dB}$ PSNR energy limit (empirical mean PSNR $33.2\text{ dB}$, SSIM $0.923$); detector outputs normalized real inner product on the ring. \\
+Image CNN watermark & $8$-bit spatial carrier ($8\times 8$ tile repeated $16\times 16$, seed $2742$, fixed payload key); residual encoder \texttt{Conv2d(6,16,3)} $\to$ \texttt{SiLU} $\to$ \texttt{Conv2d(16,16,3)} $\to$ \texttt{SiLU} $\to$ \texttt{Conv2d(16,3,1)} with $33.0\text{ dB}$ energy cap; decoder \texttt{Conv2d(3,16,5,s=2)} $\to$ \texttt{SiLU} $\to$ \texttt{Conv2d(16,16,3,s=2)} $\to$ \texttt{SiLU} $\to$ \texttt{Conv2d(16,8,1)} plus $8\times 8$ correlation head (init $100I_8$). Trained $12$ epochs on $3{,}000$ images with \texttt{AdamW(lr=0.002)}, batch size $24$, loss $\mathrm{BCEWithLogits} + 0.1\,\|\text{null}\|^2$, cycling $5$ differentiable noise layers (identity, Gaussian $\sigma=0.012$, $40$-level quantization, $3\times 3$ box blur, $112\times 112$ crop-resize); empirical PSNR $33.1\text{ dB}$, SSIM $0.893$, bit accuracy $83.5\%$. \\
+Image attacks & Seeded per image via \texttt{SeedSequence([42, image\_id])}: Clean; JPEG quality $70$ and $50$; \texttt{crop75} ($96\times 96$ random crop resized bicubically to $128\times 128$); \texttt{blur\_noise} (Gaussian blur radius $1.0$ + $\mathcal{N}(0,3^2)$ pixel noise); \texttt{composite} ($85\%$ random crop $109\times 109$ bicubic resize + JPEG quality $65$). \\
+Threshold rules & Positive watermark declared for score $\ge \tau_{\mathrm{det}}$; violation signal $S_{\mathrm{viol}}=1-S_{\mathrm{wm}}$. Fixed $1\%$ FPR chooses the largest TPR satisfying empirical $\mathrm{FPR}\le 0.01$; mixed Youden maximizes $\mathrm{TPR}_{\mathrm{mix}}-\mathrm{FPR}$; social optimum searches all undominated ROC thresholds jointly with $(\xi,F_{w0},k_w)$ under statutory fine, budget, due-process, and stability constraints. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \bibliographystyle{unsrt}
 \bibliography{references}

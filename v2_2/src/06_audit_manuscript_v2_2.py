@@ -182,7 +182,7 @@ def main():
     cited_main, n_bib_main = check_citations(cleaned_main, bib)
     cited_supp, _ = check_citations(cleaned_supp, bib)
     all_cited = sorted(set(cited_main) | set(cited_supp))
-    assert len(all_cited) == 58, f"Expected all 58 BibTeX entries cited, got {len(all_cited)}"
+    assert len(all_cited) == n_bib_main == 59, f"Expected all 59 BibTeX entries cited, got {len(all_cited)}/{n_bib_main}"
     inputs_m, figs_m, refs_m, all_text_m = check_paths_and_labels(cleaned_main)
     inputs_s, figs_s, refs_s, all_text_s = check_paths_and_labels(cleaned_supp)
     abs_words, banned_m = check_deengineering_and_abstract(cleaned_main, all_text_m)

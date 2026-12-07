@@ -53,7 +53,7 @@ def run_cluster_bootstrap(z, B=2000, seed=42):
     text_idx = rng.integers(0, n_text, size=(B, n_text))
     img_idx = rng.integers(0, n_img, size=(B, n_img))
 
-    rows, boot_auc, boot_tpr = [], {}, {}
+    rows, pt_auc, pt_tpr, boot_auc, boot_tpr = [], {}, {}, {}, {}
     for det, det_lbl, cond, cond_lbl in COND_META:
         neg, pos = z[f"{det}__{cond}__negative"], z[f"{det}__{cond}__positive"]
         auc0, fpr0, tpr0 = auc_and_tpr(neg, pos)
@@ -63,6 +63,7 @@ def run_cluster_bootstrap(z, B=2000, seed=42):
             idx = idx_mat[b]
             aucs[b], _, tprs[b] = auc_and_tpr(neg[idx], pos[idx])
         key = f"{det}__{cond}"
+        pt_auc[key], pt_tpr[key] = auc0, tpr0
         boot_auc[key], boot_tpr[key] = aucs, tprs
         rows.append(dict(
             detector=det, detector_label=det_lbl, condition=cond, condition_label=cond_lbl,
@@ -72,20 +73,21 @@ def run_cluster_bootstrap(z, B=2000, seed=42):
             tpr_ci95=[float(np.quantile(tprs, 0.025)), float(np.quantile(tprs, 0.975))],
         ))
 
-    def diff_ci(a, b):
+    def diff_ci(pt_a, pt_b, a, b):
         d = a - b
-        return dict(mean=float(d.mean()), ci95=[float(np.quantile(d, 0.025)), float(np.quantile(d, 0.975))])
+        return dict(point_diff=float(pt_a - pt_b), boot_mean=float(d.mean()),
+                    ci95=[float(np.quantile(d, 0.025)), float(np.quantile(d, 0.975))])
 
     paired = {
-        "kgw_clean_minus_paraphrase_auc": diff_ci(boot_auc["kgw__clean"], boot_auc["kgw__paraphrase"]),
-        "kgw_clean_minus_paraphrase_tpr": diff_ci(boot_tpr["kgw__clean"], boot_tpr["kgw__paraphrase"]),
-        "fft_clean_minus_crop75_auc": diff_ci(boot_auc["fft__clean"], boot_auc["fft__crop75"]),
-        "fft_clean_minus_composite_auc": diff_ci(boot_auc["fft__clean"], boot_auc["fft__composite"]),
-        "cnn_clean_minus_crop75_auc": diff_ci(boot_auc["cnn__clean"], boot_auc["cnn__crop75"]),
-        "cnn_clean_minus_composite_auc": diff_ci(boot_auc["cnn__clean"], boot_auc["cnn__composite"]),
-        "fft_minus_cnn_crop75_auc": diff_ci(boot_auc["fft__crop75"], boot_auc["cnn__crop75"]),
-        "fft_minus_cnn_composite_auc": diff_ci(boot_auc["fft__composite"], boot_auc["cnn__composite"]),
-        "fft_minus_cnn_composite_tpr": diff_ci(boot_tpr["fft__composite"], boot_tpr["cnn__composite"]),
+        "kgw_clean_minus_paraphrase_auc": diff_ci(pt_auc["kgw__clean"], pt_auc["kgw__paraphrase"], boot_auc["kgw__clean"], boot_auc["kgw__paraphrase"]),
+        "kgw_clean_minus_paraphrase_tpr": diff_ci(pt_tpr["kgw__clean"], pt_tpr["kgw__paraphrase"], boot_tpr["kgw__clean"], boot_tpr["kgw__paraphrase"]),
+        "fft_clean_minus_crop75_auc": diff_ci(pt_auc["fft__clean"], pt_auc["fft__crop75"], boot_auc["fft__clean"], boot_auc["fft__crop75"]),
+        "fft_clean_minus_composite_auc": diff_ci(pt_auc["fft__clean"], pt_auc["fft__composite"], boot_auc["fft__clean"], boot_auc["fft__composite"]),
+        "cnn_clean_minus_crop75_auc": diff_ci(pt_auc["cnn__clean"], pt_auc["cnn__crop75"], boot_auc["cnn__clean"], boot_auc["cnn__crop75"]),
+        "cnn_clean_minus_composite_auc": diff_ci(pt_auc["cnn__clean"], pt_auc["cnn__composite"], boot_auc["cnn__clean"], boot_auc["cnn__composite"]),
+        "fft_minus_cnn_crop75_auc": diff_ci(pt_auc["fft__crop75"], pt_auc["cnn__crop75"], boot_auc["fft__crop75"], boot_auc["cnn__crop75"]),
+        "fft_minus_cnn_composite_auc": diff_ci(pt_auc["fft__composite"], pt_auc["cnn__composite"], boot_auc["fft__composite"], boot_auc["cnn__composite"]),
+        "fft_minus_cnn_composite_tpr": diff_ci(pt_tpr["fft__composite"], pt_tpr["cnn__composite"], boot_tpr["fft__composite"], boot_tpr["cnn__composite"]),
     }
     return dict(B=B, seed=seed, n_text_clusters=int(n_text), n_image_clusters=int(n_img),
                 total_scores=40992, rows=rows, paired_contrasts=paired)
@@ -163,4 +165,4 @@ if __name__ == "__main__":
     for row in ladder:
         print(f"p_rev={row['p_rev']:.3f} | lower={row['minimax_lower']:.6f} | upper={row['minimax_upper']} | P(M=0,L>0)={row['P_M0_Lgt0_at_u08']:.6f}")
     for k, v in boot["paired_contrasts"].items():
-        print(f"{k}: {v['mean']:.4f} {v['ci95']}")
+        print(f"{k}: pt={v['point_diff']:.4f} boot={v['boot_mean']:.4f} {v['ci95']}")
