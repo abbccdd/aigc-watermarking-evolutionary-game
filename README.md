@@ -1,6 +1,6 @@
 # From Static Deterrence to Stable AIGC Governance: Statistical Efficiency Limits, Minimum Audit-Information Budgets, and Joint Regulatory Design
 
-Replication package (SymPy symbolic proofs, convex KKT solvers, GPU-accelerated `float64` Itô logit-SDE and DDE routines, `40,992` repeated laboratory text and natural-image watermark scores across `1,916` base items, cluster-bootstrap/minimax diagnostics, welfare-specification robustness replay, publication figures, and compiled main manuscript + supplementary material; pinned release **`v2.3.0`**) accompanying the paper by **Ziheng Gong** (Southeast University, Nanjing, China).
+Replication package (SymPy symbolic proofs, convex KKT solvers, GPU-accelerated `float64` Itô logit-SDE and DDE routines, `40,992` repeated laboratory text and natural-image watermark scores across `1,916` base items, cluster-bootstrap/minimax diagnostics, welfare-specification robustness replay, publication figures, and compiled main manuscript + supplementary material) accompanying the paper by **Ziheng Gong** (School of Information Science and Engineering, Southeast University, Nanjing 211189, China; ORCID: [0009-0002-4612-5311](https://orcid.org/0009-0002-4612-5311)). All analytical code, verification scripts, and empirical datasets are pinned under release tag **`v2.3.0`**; the exact *Applied Mathematics and Computation* (AMC) submission manuscript (`elsarticle`, 60p main + 17p supplementary, 62 verified references) is archived verbatim under `v2_2/paper_amc/`.
 
 ## Overview
 
@@ -29,7 +29,8 @@ This repository implements and verifies the four-population evolutionary game, t
 ├── v2_2/
 │   ├── src/        # CRLB/WOR, Module 3 KKT, CUDA logit-SDE, cluster bootstrap (10), robustness (11), tables (12), audit (06)
 │   ├── outputs/    # Verified JSON/NPZ outputs, publication tables (incl. 36-comparison & robustness), main figures
-│   └── paper/      # Main manuscript (main.tex/pdf), Supplementary Material (supplementary.tex/pdf), references.bib (59 verified entries)
+│   ├── paper/      # Generic v2.3.0 baseline manuscript (main.tex/pdf, supplementary.tex/pdf, references.bib; 59 entries)
+│   └── paper_amc/  # Final AMC submission manuscript (main_amc.tex/pdf, supplementary_amc.tex/pdf, references_amc.bib; 62 entries, elsarticle)
 ├── requirements.txt
 └── LICENSE
 ```
@@ -59,9 +60,9 @@ python v2_2/src/07_plot_architecture_diagram.py
 python v2_2/src/03_plot_t2_figures.py
 python v2_2/src/05_plot_module3_figures.py
 
-# 5. Static integrity audit & dual-PDF compilation (main.pdf + supplementary.pdf)
+# 5. Static integrity audit & dual-PDF compilation (generic baseline & final AMC submission)
 python v2_2/src/06_audit_manuscript_v2_2.py
-cd v2_2/paper
-pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
-pdflatex supplementary.tex && bibtex supplementary && pdflatex supplementary.tex && pdflatex supplementary.tex
+cd v2_2/paper_amc
+pdflatex main_amc.tex && bibtex main_amc && pdflatex main_amc.tex && pdflatex main_amc.tex
+pdflatex supplementary_amc.tex && bibtex supplementary_amc && pdflatex supplementary_amc.tex && pdflatex supplementary_amc.tex
 ```

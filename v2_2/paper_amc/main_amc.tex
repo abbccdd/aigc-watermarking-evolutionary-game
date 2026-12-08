@@ -1,0 +1,871 @@
+\documentclass[review,12pt,number,sort&compress]{elsarticle}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{lineno}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+
+% Compile from v2_2/paper_amc/ with v2.2 outputs at ../outputs/ and frozen v2.1 assets at ../../v2/outputs/
+\graphicspath{{../outputs/figures/}{../../v2/outputs/figures/}{./}}
+
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+\DeclareRobustCommand{\textsc}[1]{{\normalfont\scshape #1}}
+\def\UrlBreaks{\do\/\do-\do\_}
+\emergencystretch=2em
+
+\journal{Applied Mathematics and Computation}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\newtheorem{definition}{Definition}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{From Static Deterrence to Stable AIGC Governance: Statistical Efficiency Limits, Minimum Audit-Information Budgets, and Joint Regulatory Design}
+
+\author[seu]{Ziheng Gong\corref{cor1}}
+\ead{gzh.veritas@gmail.com}
+\cortext[cor1]{Corresponding author.}
+\address[seu]{Southeast University, Nanjing 211189, China}
+
+\begin{abstract}
+Governing AI-generated content (AIGC) via watermarking and copyright rules requires more than statutory fines. Removal attacks trigger false alerts on compliant platforms, while collusive auditors suppress true violation signals. Modeling this interaction as a four-population evolutionary game over a signal--report chain exposes three disconnects across incentives, statistics, and control. First, static deterrence does not ensure dynamic stability: report-based penalties destabilize when selective suppression reverses how reports track compliance, causing zero-delay instability on low-dimensional invariant faces and conditional instability on the five-dimensional invariant manifold, while uniform suppression traps a two-dimensional face in low compliance. Second, unbiased debiasing does not ensure efficient information use: conditional two-phase estimation removes reporting bias and asymptotically attains the Cram\'er--Rao lower bound (CRLB) under regularity conditions (with finite-sample empty-review fallback bias), yet boundary-degenerate limits never imply zero-review sufficiency in finite samples, and closed-loop variance and due-process caps nest minimum audit-information budgets and shift verification frontiers. Third, lower estimation error does not ensure higher closed-loop welfare: report-shrunk filtering triggers Hopf cycles under stated conditions, while endogenous regulator--auditor coupling causes long-memory instability without shrinkage. Laboratory stress tests ($40{,}992$ repeated \texttt{Qwen2.5-0.5B-Instruct} text and \texttt{Flowers102} natural-image scores) and in-sample ROC-calibrated stochastic simulations (with conditional Monte Carlo confidence intervals) show that lower estimator error can reduce discounted welfare, whereas state-adaptive review improves welfare across all $12$ tested empirical ROC scenarios, and joint regulatory tuning yields positive in-sample welfare gains over fixed-threshold benchmarks under the calibrated social-loss specification.
+\end{abstract}
+
+\begin{keyword}
+AIGC governance \sep Evolutionary game theory \sep Auditor collusion \sep Minimum audit-information budgets \sep Two-phase sampling \sep Zero-delay instability
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+
+\section{Introduction}
+\label{sec:intro}
+
+Recent AI governance frameworks---including the European Union Artificial Intelligence Act \cite{euaiact2024}, China's 2025 \emph{Measures for Labeling Artificial Intelligence-Generated Synthetic Content} \cite{cac2025labeling} (examined alongside broader generative-AI regulation in \cite{tianfang2024chinaai}), and the NIST Generative AI Profile \cite{nist2024genai}---increasingly emphasize transparency, provenance tracing, and synthetic-content labeling, while parallel legal debates confront training-data copyright authorization \cite{samuelson2023copyright,lucchi2024chatgpt,dodds2025flexible,henderson2023fairuse}. Digital watermarking provides one technical mechanism for supporting output provenance and content labeling \cite{liu2024watermarksurvey}, although it does not independently establish the copyright authorization of training data. In practice, watermark-based enforcement faces two simultaneous pressures: benign or adversarial post-processing---such as paraphrasing, token deletion, spatial cropping, and black-box spectral attacks---sharply degrades detector recall \cite{kirchenbauer2023watermark,krishna2023paraphrasing,kirchenbauer2024reliability,wen2023treering,zhu2018hidden,zhao2024provable,pan2024markllm,huang2024robin,kassis2025unmarker,liang2025waterpark}, exposing compliant platforms to false violation flags, while external auditors hired to inspect anomalies face collusive incentives to conceal positive signals \cite{tirole1986collusion,laffont1991capture,kofman1993collusion,zhang2022fourparty}.
+
+Existing scholarship illuminates individual pieces of this problem across four separate literatures, summarized in Table~\ref{tab:lit-positioning}. Evolutionary governance models analyze multi-party strategic payoffs across privacy management \cite{lv2025aigcprivacy}, NFT copyright \cite{gao2023nftcopyright}, data security \cite{wang2025datasecurity}, external anti-corruption supervision and social monitoring of third-party judges \cite{zhou2023corruption,yang2024judges}, AI regulatory trust and AI-driven misconduct \cite{alalawi2026trust,scrimali2026aicrime}, e-commerce AIGC misuse \cite{yang2026ecommerce}, and UGC disinformation \cite{lei2026disinformation}. However, these models abstract from multitask substitution \cite{holmstrom1991multitask} between output watermarking ($x_w$) and training-data licensing ($x_c$), and do not couple empirical detector Type~I/II errors with selective report suppression. Parallel law-and-economics studies of erroneous sanctions and inspection games \cite{png1986error,polinsky2000enforcement,katsikas2016inspection} analyze enforcement errors largely in static or low-dimensional settings. The dynamic-feedback studies most closely related to our framework \cite{friedman1991evolutionary,gao2024dynamiccomp,cheng2023hopf,han2026delayed,wesson2016twostrategy,wang2026feedback} primarily examine penalty-driven oscillations and delayed responses under simplified information structures, rather than jointly modeling selective reporting, finite-sample two-phase estimation \cite{horvitz1952generalization,rogan1978prevalence,hajek1971comment,tao2020optimal,amorim2021twophase,shepherd2023multiwave}, feedback control, and platform evolution. Conversely, watermarking detection and evaluation studies \cite{dathathri2024synthid,pan2024markllm}---building on general receiver operating characteristic (ROC) methodology \cite{fawcett2006roc}---prioritize detection accuracy at fixed operating points such as a $1\%$ false-positive rate (FPR) without linking threshold selection to audit budgets or closed-loop social welfare.
+
+\begin{table}[tbp]
+\centering
+\caption{Positioning of this paper relative to four adjacent research streams.}
+\label{tab:lit-positioning}
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.21\linewidth}p{0.34\linewidth}p{0.39\linewidth}@{}}
+\toprule
+Research Stream & Primary Focus in Existing Literature & Gap Addressed in This Paper \\
+\midrule
+Evolutionary governance \cite{lv2025aigcprivacy,gao2023nftcopyright,wang2025datasecurity,zhou2023corruption,yang2024judges,alalawi2026trust,scrimali2026aicrime,yang2026ecommerce,lei2026disinformation} & Multi-party strategic incentives across platforms, regulators, and third parties & Multitask compliance $(x_w,x_c)$ coupled with empirical detector errors and selective suppression \\
+Regulatory feedback \& control \cite{friedman1991evolutionary,gao2024dynamiccomp,cheng2023hopf,han2026delayed,wesson2016twostrategy,wang2026feedback} & Dynamic penalty stabilization, Hopf cycles, and physical reporting delays & Finite-sample estimation noise, report-gradient reversal, and filter--control coupling at zero lag \\
+Watermark detection \& ROC \cite{kirchenbauer2023watermark,wen2023treering,zhu2018hidden,dathathri2024synthid,pan2024markllm} & Detector robustness and ROC performance under post-processing attacks & Mapping continuous ROC curves into audit-information budgets and closed-loop welfare \\
+Two-phase survey sampling \cite{horvitz1952generalization,rogan1978prevalence,hajek1971comment,tao2020optimal,amorim2021twophase,shepherd2023multiwave} & Unbiased debiasing, CRLB efficiency, and optimal two-phase allocation & Coupling verification allocation with compliance deterrence, due-process caps, and dynamics \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Understanding why static AIGC rules fail dynamically requires placing economics, statistics, and control inside one closed loop: platform compliance shapes violation rates, noisy detectors and collusive auditors filter those rates into finite-batch audit streams, and dynamic penalties feed back into strategic payoffs. This coupling yields three core conclusions (mapped to exact formal domains in Table~\ref{tab:theory-overview}):
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+    \item \emph{Static deterrence does not guarantee dynamic stability.} Report-anchored dynamic penalties can invert feedback under selective suppression (zero-delay instability) or lock a 2D invariant face into low compliance under uniform suppression.
+    \item \emph{Unbiased debiasing does not guarantee efficient audit-information use.} Inverse-probability debiasing inflates variance as collusion rises, whereas conditional two-phase estimation approaches the CRLB asymptotically without extra audits; yet finite-sample minimax risk stays bounded away from zero, and enforcement constraints directly raise minimum audit-information budgets.
+    \item \emph{Lower estimation error does not guarantee higher closed-loop welfare.} Stability and due-process caps shift or reverse optimal verification choices, while temporal filtering \cite{kalman1960filtering} introduces destabilizing phase lags and can depress welfare even while lowering MSE, as confirmed in stochastic simulations \cite{imhof2005stochastic,higham2001algorithmic} calibrated to laboratory text and natural-image stress tests \cite{nilsback2008flowers,field2007cluster}.
+\end{enumerate}
+
+Sections~\ref{sec:model}--\ref{sec:switching_control} establish the four-population game, zero-delay instabilities, statistical efficiency limits, minimum budgets, and filter--control coupling; Sections~\ref{sec:empirical}--\ref{sec:conclusion} present empirical stress tests, stochastic benchmarks, and design implications (proofs in \ref{app:proofs}; extended diagnostics in Supplementary Material Sections~S1--S5).
+
+\begin{table}[tbp]
+\centering
+\caption{Summary of theoretical results linking economics, statistics, and control theory.}
+\label{tab:theory-overview}
+\scriptsize
+\renewcommand{\arraystretch}{0.82}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{0.16\linewidth}p{0.15\linewidth}p{0.24\linewidth}p{0.39\linewidth}@{}}
+\toprule
+Result & Domain & Governing System / Scope & Core Finding \& Scope Boundary \\
+\midrule
+Lemma~\ref{lem:c0_e1} & Game dynamics & Full 6D $\Delta_3\times[0,1]^3$ & $\mathcal{I}=\{D=0\}$ closes to 5D iff $\varepsilon_{\mathrm{int}}\equiv 0$; full 6D remains transversely neutral. \\
+Theorem~\ref{thm:e2_frontier} & Static economics & Fixed-state slice & Fine feasibility interval, appeal squeeze, and static review floor $\xi_{\min}$. \\
+Theorem~\ref{thm:t1_wedge} & Dynamic control & 2D/3D faces \& 5D manifold $\mathcal{I}$ & Report-gradient reversal ($\Delta>0, v_x>0$): unconditional 2D/3D instability; conditional 5D instability in $\mathcal{I}$. \\
+Proposition~\ref{prop:struct1_lockin} & Dynamic game & 2D face $(w=1,x_c=0,y=0)$ & Uniform suppression creates boundary bistability, trapping $12.99\%$ of sampled interior starts ($0\%$ under truth). \\
+Theorem~\ref{thm:t2_variance} & Statistics & Fixed-state \textsc{R-Signal} & HT+RG debiasing incurs $O(1/\xi)$ variance inflation, defining statistical floor $\xi_{\mathrm{stat}}$. \\
+Theorem~\ref{thm:crlb_wor} & Statistics & Two-phase \textsc{R-Signal} & Conditional MLE asymptotically attains CRLB (empty-review fallback adds finite-sample bias); separates boundary limit from fixed-$N$ minimax risk. \\
+Theorem~\ref{thm:minimal_budget} & Resource opt. & Continuous-$N$ fixed-state & Complete-square deterrence premium (\textsc{R-Signal}) vs.\ incentive-modified Neyman ratios (\textsc{R-Truth}). \\
+Theorem~\ref{thm:nested_switching} & Control--opt. & Sampled-data loop ($\lambda=0$) & Stacked constraints nest budgets and shift/reverse \textsc{R-Signal}--\textsc{R-Truth} crossovers. \\
+Theorem~\ref{thm:filter_hopf} & Control theory & 3D core vs.\ 4D endogenous & Decoupled 3D unbiased filter always damped; shrinkage admits Hopf cycles; 4D coupling admits $\lambda=0$ instability. \\
+Proposition~\ref{prop:mse_welfare_sep} & Closed-loop eval. & Calibrated logit-SDE ($N=32$) & Lower MSE can reduce welfare under calibrated loss; adaptive review wins $12/12$ empirical ROC cells ($-0.057$ baseline counterexample). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Model Formulation and Information Structures}
+\label{sec:model}
+
+Figure~\ref{fig:arch} provides an overview of the four-stage governance architecture analyzed below, tracing platform compliance and removal attacks through noisy detection, collusive reporting, stratified enforcement, and closed-loop dynamic penalties. Table~\ref{tab:notation} summarizes the core notation used consistently across the paper.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.98\linewidth]{fig0_system_architecture.pdf}
+    \caption{Overview of the closed-loop AIGC governance architecture. (1) Platforms choose dual compliance $(a_w,a_c)\in\{0,1\}^2$ (marginals $x_w,x_c$, linkage $D$); downstream attacks ($\gamma_{\mathrm{rem}}$) and detector threshold ($\tau_{\mathrm{det}}$) map content to noisy signals $S_k\in\{0,1\}$ with rates $(\alpha_k,\beta_k)$. (2) Honest ($z$) vs.\ collusive ($1-z$) auditors apply suppression hazard $h_k=\eta_k(1-z)$ under uniform (Structure~I) or selective (Structure~II) suppression to emit observable reports $R_k$. (3) Regulators enforce reported positives ($R_k=1$) at weight $e(w)$ and sample negative/positive strata via \textsc{R-Signal} ($p_{\mathrm{rev}}=w\xi$) or \textsc{R-Truth} ($(p_0,p_1)$). (4) Finite-sample debiasing (HT+RG, two-phase MLE, WOR, or \textsc{R-Truth}) and filtering $(\tau_f,\lambda)$ drive dynamic fines $F_w(\hat{u}_t)$ that feed back into four-population evolutionary payoffs and discounted welfare $J(\theta)$.}
+    \label{fig:arch}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\caption{Core mathematical notation across model formulation, statistical estimation, and feedback control.}
+\label{tab:notation}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lp{0.70\linewidth}l@{}}
+\toprule
+Symbol & Meaning & Sec. \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Evolutionary states and institutional parameters}} \\
+$\mathbf{p}, (x_w,x_c), D$ & Platform joint distribution $(p_{00},p_{10},p_{01},p_{11})\in\Delta_3$, marginal compliance shares, linkage $p_{11}-x_w x_c$ & \ref{sec:model} \\
+$(w, y, z)$ & Regulator strictness, creator litigation share, auditor honesty fraction & \ref{sec:model} \\
+$u, \varepsilon_{\mathrm{int}}$ & Platform watermark non-compliance $u=1-x_w$; cross-payoff interaction $\Phi_{wc}-\kappa_{wc}$ ($\Phi_{wc}\equiv R_{11}-P_{00}$) & \ref{sec:model} \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\textit{Detection, reporting, and stratified review}} \\
+$(\alpha_k,\beta_k), \delta_{\mathrm{det}}$ & True- and false-violation rates ($k\in\{w,c\}$); watermark separation $\delta_{\mathrm{det}}\equiv\alpha_w-\beta_w$ & \ref{sec:model} \\
+$h_k, e(w), q_k$ & Suppression hazard $\eta_k(1-z)$; direct enforcement weight; effective sanction weight & \ref{sec:model} \\
+$p_{\mathrm{rev}}, (p_0,p_1)$ & Penetration review probability $w\xi$ on $R=0$ (\textsc{R-Signal}); strata review rates (\textsc{R-Truth}) & \ref{sec:model} \\
+$(p_R,p_S,p_{\mathrm{sup}}), \bar{R}_N$ & Conditional report, signal, and suppression probabilities; finite-sample report rate $\frac{1}{N}\sum_{i=1}^N R_i$ & \ref{sec:resources} \\
+$\theta_{\mathrm{sup}}, \psi_{\mathrm{info}}$ & Conditional suppression rate $p_{\mathrm{sup}}/(1-p_R)$ among $R=0$; Fisher information retention $1-\theta_{\mathrm{sup}}$ & \ref{sec:resources} \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\textit{Minimum audit-information budgets and filter--control dynamics}} \\
+$a_{\mathrm{var}}, c_{\mathrm{var}}, \Phi$ & \textsc{R-Signal} CRLB variance coefficients; unit-sample variance factor $\Phi(p_{\mathrm{rev}})=a_{\mathrm{var}}+c_{\mathrm{var}}/p_{\mathrm{rev}}$ & \ref{sec:resources} \\
+$\omega_0, \omega_j, \kappa_{\mathrm{det}}$ & Expected marginal review cost weights; \textsc{R-Truth} fixed-fine deterrence threshold & \ref{sec:resources} \\
+$\xi_{\mathrm{inc}}, \xi_{\mathrm{stat}}, \Delta B_{\mathrm{inc}}$ & Static incentive review floor, variance floor, and incentive-induced budget premium & \ref{sec:resources} \\
+$(\tau_f,\lambda), \delta_{\hat{u}}$ & Filter time constant and report-shrinkage weight; mean-centered filter deviation $\hat{u}-\hat{u}^*$ & \ref{sec:switching_control} \\
+$J_{\mathrm{plant}}, (\mathbf{\Phi}_{\mathrm{sh}},\mathbf{\Gamma}_{\mathrm{sh}}), H_\theta$ & Fixed-filter Jacobian, discrete sample-and-hold matrices, and unit-noise transfer factor & \ref{sec:switching_control} \\
+$B_s, (\kappa_{wx},\kappa_{xw},\kappa_{zx})$ & Equilibrium variance factor $s^*(1-s^*)$; linearized coupling slopes & \ref{sec:static_instability}, \ref{sec:switching_control} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Institutional Decoupling and Dual-Dimension Compliance}
+We model strategic interactions among four populations in continuous evolutionary time. A public regulator chooses strict supervision and penetration review with fraction $w\in[0,1]$, while AIGC platforms select a two-dimensional compliance profile $(a_w,a_c)\in\{0,1\}^2$ with joint population distribution $\mathbf{p}=(p_{00},p_{10},p_{01},p_{11})\in\Delta_3$ ($\sum_{a,b}p_{ab}=1$) and marginal compliance shares
+\begin{equation}
+x_w = p_{10}+p_{11}\in[0,1], \qquad x_c = p_{01}+p_{11}\in[0,1], \qquad D = p_{11}-x_w x_c.
+\label{eq:marginals_D}
+\end{equation}
+Completing the four-party ecosystem, human creators or rightsholders pursue active forensic litigation with fraction $y\in[0,1]$, and third-party forensic auditors report truthfully rather than colluding with fraction $z\in[0,1]$.
+
+To eliminate institutional conflation, the framework separates four regulatory objects: (i) output watermark embedding ($a_w\in\{0,1\}$), which attests only to synthetic origin; (ii) model provenance attribution; (iii) training-data copyright authorization ($a_c\in\{0,1\}$); and (iv) independent copyright verification with baseline true-violation detection rate $\alpha_{c0}\in(0,1)$ and creator litigation boost $\delta_y\ge 0$. These four objects represent distinct institutional functions rather than four independent platform strategies: the evolutionary game explicitly models watermark embedding ($a_w$) and training-data copyright authorization ($a_c$) as the platform's two strategic compliance dimensions, while model provenance attribution is represented in reduced form through the institutional linkage parameter $\delta_w$ and independent verification enters through $(\alpha_{c0},\delta_y)$. Under the baseline \textbf{Scenario~S0} ($\delta_w\equiv 0$, output watermarking only), output watermarks carry zero evidentiary spillover onto training-data licensing:
+\begin{equation}
+\alpha_c(x_w,y) = \mathrm{clip}(\alpha_{c0} + \delta_y y,\, 0,\, 1), \qquad (\delta_w\equiv 0).
+\label{eq:alpha_c_S0}
+\end{equation}
+Under the linked provenance regime \textbf{Scenario~S1}, which binds output attribution to mandatory model cards and training-data summaries ($\delta_w>0$), industry-wide watermarking improves copyright traceability via population-level spillover $\alpha_c(x_w,y) = \mathrm{clip}(\alpha_{c0} + \delta_w x_w + \delta_y y,\, 0,\, 1)$.
+
+\subsection{Probability Mapping from Empirical Detector Scores to Governance Signals}
+Empirical watermark detectors output a continuous score and trigger a positive \emph{watermark-presence} indicator $S_{\mathrm{wm}}\in\{0,1\}$ whenever the score meets or exceeds a threshold $\tau_{\mathrm{det}}$. For clean unmarked outputs ($a_w=0$), clean marked outputs ($a_w=1,\text{clean}$), and attacked marked outputs ($a_w=1,\text{attacked}$), laboratory ROC calibration yields three primitive rates: $r_0(\tau_{\mathrm{det}})=\mathbb{P}(S_{\mathrm{wm}}=1\mid a_w=0)$, $r_1^{\mathrm{clean}}(\tau_{\mathrm{det}})=\mathbb{P}(S_{\mathrm{wm}}=1\mid a_w=1,\text{clean})$, and $r_1^{\mathrm{att}}(\tau_{\mathrm{det}})=\mathbb{P}(S_{\mathrm{wm}}=1\mid a_w=1,\text{attacked})$.
+
+Regulatory enforcement acts on the complementary \emph{violation signal} $S_{\mathrm{viol}}\equiv 1-S_{\mathrm{wm}}\in\{0,1\}$. When downstream third-party attacks (e.g., paraphrasing or cropping) occur with prevalence $\gamma_{\mathrm{rem}}\in[0,1)$, the true-violation detection rate $\alpha_w$ and the compliant platform's false-violation rate $\beta_w$ are uniquely determined by
+\begin{equation}
+\alpha_w(\tau_{\mathrm{det}}) = 1 - r_0(\tau_{\mathrm{det}}), \qquad
+\beta_w(\tau_{\mathrm{det}},\gamma_{\mathrm{rem}}) = 1 - r_1^{\mathrm{clean}}(\tau_{\mathrm{det}}) + \gamma_{\mathrm{rem}}\big(r_1^{\mathrm{clean}}(\tau_{\mathrm{det}}) - r_1^{\mathrm{att}}(\tau_{\mathrm{det}})\big).
+\label{eq:roc_mapping}
+\end{equation}
+Provided $r_1^{\mathrm{clean}}(\tau_{\mathrm{det}}) > r_1^{\mathrm{att}}(\tau_{\mathrm{det}})$, higher downstream attack prevalence strictly increases the false-violation risk $\beta_w$ borne by compliant platforms rather than reducing $\alpha_w$. For the copyright dimension, independent auditing generates violation signal $S_c\in\{0,1\}$ with true-violation rate $\alpha_c(x_w,y)$ and false-violation rate $\beta_c\in[0,\alpha_{c0})$.
+
+\subsection{Two-Stage Signal-to-Report Chain and Penetration Review Models}
+Auditors observe the technical signal $S_k$ ($k\in\{w,c\}$) and issue report $R_k\in\{0,1\}$. Honest auditors ($z$) report truthfully ($R_k=S_k$); collusive auditors ($1-z$) suppress positive signals with conditional probability $\eta_k\in(0,1]$, yielding marginal suppression hazard $h_k=\eta_k(1-z)$. We analyze two canonical information structures:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item \textbf{Structure~I (Signal-Only Indistinguishability):} Collusive auditors observe only $S_k$ and suppress all positive signals uniformly: $\mathbb{P}(R_k=1\mid a_k=0)=\alpha_k(1-h_k)$ and $\mathbb{P}(R_k=1\mid a_k=1)=\beta_k(1-h_k)$, so $\Delta_k^{\mathrm{rep,I}}=(\alpha_k-\beta_k)(1-h_k)$ and case-level selective bribes vanish ($b_{p,k}\equiv 0$).
+    \item \textbf{Structure~II (Selective Suppression with Conditional Bribery Transfers):} Platforms know their own $a_k$, so only truly non-compliant platforms ($a_k=0$) seek suppression upon $S_k=1$, whereas false-positive compliant platforms ($a_k=1$) do not. Here $h_k=\eta_k(1-z)$ is governed by auditor collusion prevalence rather than endogenously by the transfer size, while $b_{p,k}\ge 0$ denotes a conditional per-event side payment paid upon suppression of a true violation signal. Hence $\mathbb{P}(R_k=1\mid a_k=0)=\alpha_k(1-h_k)$ and $\mathbb{P}(R_k=1\mid a_k=1)=\beta_k$, yielding report-stage gap $\Delta_k^{\mathrm{rep,II}}=\alpha_k(1-h_k)-\beta_k$ and auditor suppression flow $\Gamma_{\mathrm{sup}}^{\mathrm{II}}=\sum_{k\in\{w,c\}}(1-x_k)\alpha_k\eta_k$ matched event-for-event with $\sum_k b_k(1-x_k)\alpha_k\eta_k$.
+\end{itemize}
+
+Taking each audited item as the common sampling unit ensures that direct enforcement and penetration review are mutually exclusive events. Reported positives ($R_k=1$) bypass sampling and incur direct regulatory sanction with enforcement weight $e(w)=\rho_0+(1-\rho_0)w\in[\rho_0,1]$. Negative or suppressed reports ($R_k=0$) undergo independent penetration review by strict regulators with probability $p_0=w\xi_0\in[0,1]$, written $p_{\mathrm{rev}}=w\xi$ when only negative reports are reviewed.
+
+We compare two penetration-review verification regimes:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item \textbf{\textsc{R-Signal} (signal-audit verification):} Reviewers verify whether technical signal $S_k=1$ was suppressed without observing ground truth $a_k$. The effective sanction weight $q_k = e(w)(1-h_k) + w\xi h_k$ satisfies $w\xi\le q_k\le e(w)\le 1$, giving $\tilde{\alpha}_w=\alpha_w q_w$, $\tilde{\beta}_w^{\mathrm{I}}=\beta_w q_w$, $\tilde{\beta}_w^{\mathrm{II}}=\beta_w e(w)$, and effective penalty deterrence gaps
+    \begin{equation}
+    \Delta_w^{\mathrm{eff,I}} = (\alpha_w-\beta_w)q_w, \qquad \Delta_w^{\mathrm{eff,II}} = \alpha_w q_w - \beta_w e(w).
+    \label{eq:delta_eff}
+    \end{equation}
+    \item \textbf{\textsc{R-Truth} (ground-truth forensic verification):} Deep verification identifies ground truth $a_k$ across both negative ($p_0=w\xi_0$) and positive ($p_1=w\xi_1$) strata at unit cost $c_{\mathrm{truth}}>c_{\mathrm{sig}}$, recovering missed violations in $R_k=0$ and overturning false positives in $R_k=1$ at rate $p_1$. On a $w=1$ slice ($e=1$) under Structure~II, effective \textsc{R-Truth} deterrence becomes $\Delta_w^{\mathrm{T}} = \alpha_w(1-h_w) + [1-\alpha_w(1-h_w)]p_0 - \beta_w(1-p_1)$.
+\end{itemize}
+
+\subsection{Full 6D/5D Normalized Payoffs, Replicator Dynamics, and Exact Closure}
+All monetary and reputational terms are expressed in consistent per-period normalized utility units. Three sets of components govern platform payoffs:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item \textbf{Dynamic fines:} Platforms face watermark and copyright fines $F_w(x_w)=\mathrm{clip}(F_{w0}+k_w(x_w^{\mathrm{ref}}-x_w),F_{\min},F_{\max})$ and $F_c(x_c)=\mathrm{clip}(F_{c0}+k_c(x_c^{\mathrm{ref}}-x_c),F_{\min},F_{\max})$.
+    \item \textbf{Frictions and policy transfers:} Compliant platforms incur appeal cost $c_{\mathrm{app},k}\ge 0$ per false sanction, while Structure~II allows selective per-signal bribes $b_{p,k}\ge 0$ ($b_{p,k}\equiv 0$ under Structure~I). Optional cross-dimension transfers consist of a dual-compliance reward $R_{11}\ge 0$ and a dual-non-compliance surcharge $P_{00}\ge 0$, inducing net policy interaction $\Phi_{wc}\equiv R_{11}-P_{00}$.
+    \item \textbf{Copyright enforcement weights:} Creator litigation supplements public enforcement via $\tilde{\alpha}_c(w,x_w,y,z)=\alpha_c(x_w,y)[q_c+\theta_p y(1-q_c)]$ ($\theta_p\in[0,1]$), with $\tilde{\beta}_c$ mapped symmetrically.
+\end{itemize}
+Platform payoffs $U_{ab}$ and mean payoff $\bar{U}_p=\sum_{a,b}p_{ab}U_{ab}$ are then:
+\begin{equation}
+\begin{aligned}
+U_{00} &= \Pi_p - P_{00} - \tilde{\alpha}_w F_w - \alpha_w h_w b_{p,w} - \tilde{\alpha}_c F_c - \alpha_c h_c b_{p,c}, \\
+U_{10} &= \Pi_p - C_w - \tilde{\beta}_w(F_w + c_{\mathrm{app},w}) - \tilde{\alpha}_c F_c - \alpha_c h_c b_{p,c}, \\
+U_{01} &= \Pi_p - C_c - \tilde{\alpha}_w F_w - \alpha_w h_w b_{p,w} - \tilde{\beta}_c(F_c + c_{\mathrm{app},c}), \\
+U_{11} &= \Pi_p + R_{11} - (C_w+C_c+\kappa_{wc}) - \tilde{\beta}_w(F_w+c_{\mathrm{app},w}) - \tilde{\beta}_c(F_c+c_{\mathrm{app},c}).
+\end{aligned}
+\label{eq:platform_payoffs}
+\end{equation}
+Our additive benchmarks set $R_{11}=P_{00}=\kappa_{wc}=0$ so that $\Phi_{wc}=0$ and $\varepsilon_{\mathrm{int}}=0$; coupled-cost cases ($\kappa_{wc}=\pm 2$) are tested separately in Supplementary Material Section~S1. We likewise set direct per-event platform bribes to the absorption limit $b_{p,k}=0$ while keeping positive private collusion rents $b_k>0$ inside the auditor payoff $B_{\mathrm{eff}}(x_w,x_c)$, reflecting retainer-embedded or non-pecuniary gains rather than closed event-for-event transfers. Allowing $b_{p,k}>0$ under Structure~II shifts effective compliance cost to $C_{\mathrm{eff},w}^{\mathrm{II}}=C_w+\tilde{\beta}_w^{\mathrm{II}}c_{\mathrm{app},w}-\alpha_w h_w b_{p,w}$, while leaving the report-gradient reversal and zero-delay trace criteria of Section~\ref{sec:static_instability} intact.
+
+To write the full evolutionary system compactly, group the regulator and auditor terms into three definitions:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item \textbf{Suppression flows:} $\Gamma_{\mathrm{sup}}^{\mathrm{I}}=(1-x_w)\alpha_w\eta_w + x_w\beta_w\eta_w + (1-x_c)\alpha_c\eta_c + x_c\beta_c\eta_c$ under Structure~I and $\Gamma_{\mathrm{sup}}^{\mathrm{II}}=(1-x_w)\alpha_w\eta_w + (1-x_c)\alpha_c\eta_c$ under Structure~II.
+    \item \textbf{Enforcement and collusion transfers:} Regulators receive revenue share $R_{g,k}=\nu_k F_k$ and impose quadratic anti-collusion surcharges $F_a(w)=F_{a0}+\gamma_a(1-w)^2$, while auditors collect collusion rent $B_{\mathrm{eff}}(x_w,x_c)=b_0+b_w(1-x_w)\alpha_w\eta_w+b_c(1-x_c)\alpha_c\eta_c$.
+    \item \textbf{False-sanction and review costs:} Let $h_k^{\mathrm{rep}}$ denote compliant-report suppression ($h_k$ under Structure~I, $0$ under Structure~II) and $c_{\mathrm{reg,fp}}$ denote the administrative cost per direct-report-triggered false sanction, while penetration-review operating costs enter separately through $-\xi c_\xi$.
+\end{itemize}
+The full 6D replicator system \cite{taylor1978evolutionarily,weibull1995evolutionary} on $\Delta_3\times[0,1]^3$ is then
+\begin{equation}
+\dot{p}_{ab} = p_{ab}(U_{ab} - \bar{U}_p), \qquad
+\dot{w} = w(1-w)\Delta U_w, \qquad
+\dot{y} = y(1-y)\Delta U_y, \qquad
+\dot{z} = z(1-z)\Delta U_z,
+\label{eq:6d_replicator}
+\end{equation}
+with population payoff differentials
+\begin{equation}
+\begin{aligned}
+\Delta U_w &= (1-x_w)\big[(1-\rho_0)\alpha_w(1-h_w)+\xi\alpha_w h_w\big]R_{g,w} \\
+&\quad + (1-x_c)\big[(1-\rho_0)\alpha_c(1-h_c)+\xi\alpha_c h_c\big]R_{g,c}
+ + (1-z)\xi\Gamma_{\mathrm{sup}}G_a \\
+&\quad + \phi_w\big(M_g - (1-x_c)L_g\big) - C_g - \xi c_\xi
+ - \sum_{k\in\{w,c\}} x_k\beta_k(1-\rho_0)(1-h_k^{\mathrm{rep}})c_{\mathrm{reg,fp}}, \\
+\Delta U_y &= (1-x_c)\theta_y \alpha_c(x_w,1)(R_{y0}+w R_{y1}) - C_y, \\
+\Delta U_z &= S_a + R_a - B_{\mathrm{eff}}(x_w,x_c) + w\xi\big(F_{a0}+\gamma_a(1-w)^2\big)\Gamma_{\mathrm{sup}}.
+\end{aligned}
+\label{eq:three_party_diffs}
+\end{equation}
+Table~\ref{tab:parameters} compiles the normalized calibrations. Across all sections, discounted social welfare follows transfer neutrality \cite{polinsky2000enforcement}:
+\begin{equation}
+\begin{aligned}
+J(\theta) &= \mathbb{E}\!\bigg[\int_0^T e^{-rt}\,\Big(-\lambda_w(1-x_w)-\lambda_c(1-x_c)-x_w C_w-x_c C_c-\kappa_{wc}p_{11} \\
+&\qquad\qquad\qquad -w C_g-y C_y-\mu_{\mathrm{fp}}\mathcal{L}_{\mathrm{fp}}-\mathcal{C}_{\mathrm{rev}}\Big)\,dt\bigg],
+\end{aligned}
+\label{eq:welfare_obj}
+\end{equation}
+where $\mathcal{L}_{\mathrm{fp}}=\sum_k \beta_{\mathrm{eff},k}x_k\psi_{\mathrm{fp}}(F_k)$ captures false-penalty deadweight and $\mathcal{C}_{\mathrm{rev}}$ denotes review expenditure. Static formulations take $\psi_{\mathrm{fp}}(F)=F$. On the watermark-only closed-loop slices (Sections~\ref{sec:closedloop_benchmark}--\ref{sec:joint_roc}), copyright and creator terms drop out, $\lambda_w=2.6$, and $\psi_{\mathrm{fp}}(F)=F^2/8$ so that controller variance enters welfare at second order. Baseline supervision and honest-auditor pay then enter as $C_g+S_a(1-h_w)$ (matching $w C_g$ at $w=1$), while $\mathcal{C}_{\mathrm{rev}}$ uses expected event-scaled review cost in Section~\ref{sec:closedloop_benchmark} and nominal flow cost $c_\xi\xi$ in Section~\ref{sec:joint_roc}.
+
+{\let\small\scriptsize\renewcommand{\arraystretch}{0.88}\input{../outputs/tables/table1_parameters.tex}}
+
+Lemma~\ref{lem:c0_e1} shows that additive platform payoffs ($\varepsilon_{\mathrm{int}}=0$) isolate an exact five-dimensional marginal manifold, whereas cross-dimension interactions drive linkage disequilibrium $D(t)$ away from independence.
+
+\begin{lemma}[Exact 6D-to-5D Closure, Cross-Odds Polarization, and Constant-Payoff Convergence]
+\label{lem:c0_e1}
+Let $\Delta U_w^{\mathrm{marg}}=U_{10}-U_{00}$, $\Delta U_c^{\mathrm{marg}}=U_{01}-U_{00}$, and $\varepsilon_{\mathrm{int}} \equiv U_{11}+U_{00}-U_{10}-U_{01} = \Phi_{wc}-\kappa_{wc}$. Writing $\mathbf{p}=((1-x_w)(1-x_c)+D,\,x_w(1-x_c)-D,\,(1-x_w)x_c-D,\,x_w x_c+D)$ yields
+\begin{equation}
+\begin{aligned}
+\dot{x}_w &= x_w(1-x_w)\Delta U_w^{\mathrm{marg}} + D\,\Delta U_c^{\mathrm{marg}} + \varepsilon_{\mathrm{int}} p_{11}(1-x_w), \\
+\dot{x}_c &= x_c(1-x_c)\Delta U_c^{\mathrm{marg}} + D\,\Delta U_w^{\mathrm{marg}} + \varepsilon_{\mathrm{int}} p_{11}(1-x_c),
+\end{aligned}
+\label{eq:marginal_exact}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+\dot{D} &= -\varepsilon_{\mathrm{int}} D^2 + D\big[(1-2x_w)\Delta U_w^{\mathrm{marg}} + (1-2x_c)\Delta U_c^{\mathrm{marg}} + \varepsilon_{\mathrm{int}}(1-x_w-x_c)\big] \\
+&\quad + \varepsilon_{\mathrm{int}} x_w(1-x_w)x_c(1-x_c).
+\end{aligned}
+\label{eq:d_dot}
+\end{equation}
+Consequently:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+    \item The product manifold $\mathcal{I}=\{D=0\}$ is positively invariant iff $\varepsilon_{\mathrm{int}}\equiv 0$ identically on the relative interior $\mathrm{int}(\mathcal{I})=\{D=0,\,x_w,x_c\in(0,1)\}$ (on boundary faces $x_w\in\{0,1\}$ or $x_c\in\{0,1\}$, $x_w(1-x_w)x_c(1-x_c)=0$ already forces $\dot{D}\equiv 0$). On $\mathcal{I}$, the dynamics reduce to a closed 5D system with $3^5-1=242$ invariant boundary faces. Exact manifold invariance does not imply transverse attraction, and when $\varepsilon_{\mathrm{int}}\equiv 0$, the cross-odds ratio is conserved.
+    \item Along any full-support trajectory ($p_{ab}(0)>0$), the log cross-odds $Q(t)=\allowbreak p_{11}(t)p_{00}(t)/\allowbreak [p_{10}(t)\allowbreak p_{01}(t)]$ obeys $d\ln Q/dt = \varepsilon_{\mathrm{int}}$, driving Fr\'echet--Hoeffding polarization ($p_{11}(t)-\allowbreak\max(0,\allowbreak x_w(t)+\allowbreak x_c(t)-1)\allowbreak\to 0$) whenever $\kappa_{wc}>\Phi_{wc}=0$.
+    \item In Eq.~\eqref{eq:platform_payoffs}, a standalone double-compliance reward ($R_{11}>0,P_{00}=0$) raises $\varepsilon_{\mathrm{int}}$ via $\Phi_{wc}=+R_{11}$, whereas a standalone $(0,0)$ surcharge ($P_{00}>0,R_{11}=0$) lowers it via $\Phi_{wc}=-P_{00}<0$ (while also raising marginal compliance gains $\Delta U_w^{\mathrm{marg}}$ and $\Delta U_c^{\mathrm{marg}}$ by $P_{00}$). Under constant payoffs from any full-support initial state $\mathbf{p}(0)\in\mathrm{int}(\Delta_3)$, $p_{11}\to 1$ iff $U_{11}>\max(U_{00},U_{10},U_{01})$ (proof in \ref{app:proofs}).
+\end{enumerate}
+\end{lemma}
+Lemma~\ref{lem:c0_e1} draws a clean boundary between additive regimes ($\varepsilon_{\mathrm{int}}=0$), where watermarking and copyright compliance close onto the 5D invariant manifold $\mathcal{I}=\{D=0\}$ while the full 6D system retains a transverse zero eigenvalue (conserving $Q(t)$), and coupled regimes ($\varepsilon_{\mathrm{int}}\neq 0$), where linkage disequilibrium $D(t)$ drives systematic departures from 5D dynamics. Consequently, Hurwitz stability proved inside $\mathcal{I}$ never implies asymptotic stability in the ambient 6D state space. Because watermark detection noise, selective suppression, and feedback control already create the tightest operational bottleneck on the additive slice, Sections~\ref{sec:static_instability}--\ref{sec:empirical} analyze the watermark enforcement subsystem and its 4D/5D couplings within $\mathcal{I}$, while full 6D linkage deviations and linked-copyright comparative statics are documented in Supplementary Material Section~S1.
+
+\section{Static Incentive Feasibility and Report-Induced Instability}
+\label{sec:static_instability}
+
+Section~\ref{sec:model} established the four-population game and showed that additive payoffs isolate a five-dimensional invariant marginal manifold. We now ask two structural questions on that benchmark: first, when statically feasible fines exist under statutory and due-process caps; and second, why statically feasible rules can still lose dynamic stability once penalties react to manipulable audit reports.
+
+\subsection{Multi-Constraint Static Incentive Feasibility Frontier}
+Fix an institutional and detection state under the baseline $b_{p,w}=0$ payoff specification, holding copyright compliance fixed or additively separable. Throughout the analysis, we distinguish three deterrence conditions: a positive effective deterrence gap ($\Delta = \tilde{\alpha}_w - \tilde{\beta}_w > 0$), static incentive compatibility ($\Delta F_w \ge C_w + \tilde{\beta}_w c_{\mathrm{app},w} \equiv C_{\mathrm{eff}}$, with strict compliance advantage when the inequality is strict), and interior-equilibrium balance ($\Delta F_{w0} = C_{\mathrm{eff}}$, where $\dot{x}_w=0$ at $x_w^*\in(0,1)$). A statutory fine $F_w$ is statically feasible only when it satisfies static incentive compatibility alongside the statutory range $F_{\min}\le F_w\le F_{\max}$ and the due-process cap $\tilde{\beta}_w F_w \le \bar{L}_{\mathrm{fp}}$.
+
+\begin{theorem}[Multi-Constraint Static Feasibility Frontier and Review Recovery]
+\label{thm:e2_frontier}
+Under the baseline $b_{p,w}=0$ watermark marginal payoff, assume $C_w>0$, $c_{\mathrm{app},w}\ge 0$, $\bar{L}_{\mathrm{fp}}>0$, and $0\le F_{\min}\le F_{\max}$ with $F_{\max}>0$, so that $C_{\mathrm{eff}}=C_w+\tilde{\beta}_w c_{\mathrm{app},w}>0$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+    \item \textbf{Admissible fine interval:} When $\tilde{\beta}_w>0$, a feasible fine $F_w$ exists if and only if
+    \begin{equation}
+    \Delta > 0 \qquad \text{and} \qquad
+    \max\!\left(F_{\min},\,\frac{C_{\mathrm{eff}}}{\Delta}\right) \le \min\!\left(F_{\max},\,\frac{\bar{L}_{\mathrm{fp}}}{\tilde{\beta}_w}\right),
+    \label{eq:e2_interval}
+    \end{equation}
+    or equivalently: (i) $\mathrm{LR}_w \equiv \tilde{\alpha}_w/\tilde{\beta}_w \ge 1 + C_{\mathrm{eff}}/\bar{L}_{\mathrm{fp}}$, (ii) $\Delta F_{\max} \ge C_{\mathrm{eff}}$, and (iii) $\tilde{\beta}_w F_{\min} \le \bar{L}_{\mathrm{fp}}$.
+    \item \textbf{Structure~I versus Structure~II (appeal-cost regimes):} Under Structure~I ($\tilde{\alpha}_w=\alpha_w q_w$, $\tilde{\beta}_w=\beta_w q_w>0$, $C_{\mathrm{eff}}(q_w)=C_w+\beta_w q_w c_{\mathrm{app},w}$), the likelihood ratio $\tilde{\alpha}_w/\tilde{\beta}_w=\alpha_w/\beta_w$ is independent of $(q_w,\xi)$. Adopting $\bar{L}_{\mathrm{fp}}/(\beta_w F_{\min})\equiv +\infty$ when $F_{\min}=0$, zero appeal cost ($c_{\mathrm{app},w}=0$) yields $\alpha_w/\beta_w \ge 1 + C_w/\bar{L}_{\mathrm{fp}}$ and $q_w \in [C_w/((\alpha_w-\beta_w)F_{\max}),\, \bar{L}_{\mathrm{fp}}/(\beta_w F_{\min})]$. Positive appeal cost ($c_{\mathrm{app},w}>0$) additionally requires $\alpha_w/\beta_w > 1 + C_w/\bar{L}_{\mathrm{fp}}$ and $(\alpha_w-\beta_w)F_{\max}>\beta_w c_{\mathrm{app},w}$, squeezing $q_w$ from both sides:
+    \begin{equation}
+    \frac{C_w}{(\alpha_w-\beta_w)F_{\max}-\beta_w c_{\mathrm{app},w}}
+    \le q_w \le
+    \min\!\left\{\frac{(\alpha_w/\beta_w - 1)\bar{L}_{\mathrm{fp}}-C_w}{\beta_w c_{\mathrm{app},w}},\, \frac{\bar{L}_{\mathrm{fp}}}{\beta_w F_{\min}}\right\}.
+    \label{eq:e2_struct1_appeal}
+    \end{equation}
+    Under Structure~II ($\tilde{\alpha}_w=\alpha_w q_w$, $\tilde{\beta}_w=\beta_w e>0$), selective suppression erodes the likelihood ratio to $(\alpha_w q_w)/(\beta_w e)$, tightening the technical threshold to $\alpha_w/\beta_w \ge (e/q_w)(1+C_{\mathrm{eff}}/\bar{L}_{\mathrm{fp}})$.
+    \item \textbf{Minimal penetration review for feasibility recovery:} Define $U\equiv\min(F_{\max},\allowbreak \bar{L}_{\mathrm{fp}}/\tilde{\beta}_w)$ for $\tilde{\beta}_w>0$, and $U=F_{\max}$ if $\tilde{\beta}_w=0$. Under Structure~II with $\alpha_w>0$ and $w h_w>0$, feasibility holds iff $F_{\min}\le U$, $q_w \ge q_{\min}^{\mathrm{II}} \equiv (\beta_w e + \allowbreak C_{\mathrm{eff}}/U)/\alpha_w$, and
+    \begin{equation}
+    \xi_{\min} = \max\!\left\{0,\, \frac{q_{\min}^{\mathrm{II}} - e(1-h_w)}{w h_w}\right\} \le 1
+    \label{eq:xi_min}
+    \end{equation}
+    (proof in \ref{app:proofs}).
+\end{enumerate}
+\end{theorem}
+\begin{remark}[Degenerate boundary cases]
+In Part~1, when $\tilde{\beta}_w=0$ ($\beta_w=0$ with $\tilde{\alpha}_w>0$, or $q_w=0$ under Structure~I, or $e=0$ under Structure~II), we have $C_{\mathrm{eff}}=C_w>0$ and feasibility reduces to $\tilde{\alpha}_w F_{\max}\ge C_w$, which fails whenever $q_w=0$, $\alpha_w=0$, or $e=0$ under Structure~II. In Part~3, feasibility likewise fails if $\alpha_w=0$ since $C_{\mathrm{eff}}>0$; when $w h_w=0$, $q_w=e(1-h_w)$ does not depend on $\xi$, so feasibility holds iff $F_{\min}\le U$ and $e(1-h_w)\ge q_{\min}^{\mathrm{II}}$, with any $\xi\in[0,1]$ admissible.
+\end{remark}
+
+Raising statutory fines alone cannot offset weak detector discrimination or unchecked selective collusion: any fine steep enough to deter violations breaches either $F_{\max}$ or $\bar{L}_{\mathrm{fp}}$ unless penetration review restores $\tilde{\alpha}_w/\tilde{\beta}_w$. Figure~\ref{fig:fig1} maps the three resulting failure regimes (illustrated analytically at unit compliance cost $C_w=1,\bar{L}_{\mathrm{fp}}=0.5,F_{\max}=4,w=e=1$): \emph{technology-limited infeasibility} (at $\alpha_w=0.68,\beta_w=0.55$, deterrence needs $F_w\ge 7.69$ while due process allows at most $0.91$), \emph{statutory-cap failure} (at $\alpha_w=0.8,\beta_w=0.2,q_w=0.3$, the required fine $5.56$ exceeds $F_{\max}=4$), and \emph{collusion-blocked infeasibility} under Structure~II ($h_w=0.6$, where lifting penetration review to $\xi=7/12$ reopens admissibility at $F_w=2.5$).
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.92\linewidth]{fig1_feasibility_and_wedge.pdf}
+    \caption{Static incentive feasibility frontier and the gradient-reversal wedge ($\alpha_w=0.80$, $F_{\max}=6$, $\bar{L}_{\mathrm{fp}}=1.35$, $C_w=0.18$, $w=e=1$). (a) Technology-limited vs.\ suppression-limited infeasibility at $\xi=0.5$. (b) The wedge between report-gradient reversal and zero final deterrence. (c) Minimal review $\xi_{\min}$ restoring feasibility. (d) Admissible fine interval at $h_w=0.70$.}
+    \label{fig:fig1}
+\end{figure}
+
+\subsection{The Signal-Inversion Wedge and Zero-Delay Instability}
+Suppose a regulator satisfies $\Delta>0$ yet anchors dynamic feedback to the deterministic expected report-positive rate $\hat{v}_w(x_w,z) \equiv p_R(\mathbf{s}) = (1-x_w)\alpha_w(1-h_w) + x_w \beta_w^{\mathrm{rep}}(z)$:
+\begin{equation}
+F_w^{\mathrm{obs}}(x_w,z) = \mathrm{clip}\big(F_{w0} + k_w(\hat{v}_w(x_w,z) - \hat{v}_w(x_w^*,z^*)),\, F_{\min},\, F_{\max}\big),
+\label{eq:f_obs}
+\end{equation}
+with $v_x \equiv \partial \hat{v}_w/\partial x_w = \beta_w^{\mathrm{rep}}-\alpha_w(1-h_w)$ and $v_z \equiv \partial \hat{v}_w/\partial z$. Under Structure~II, $\beta_w^{\mathrm{rep}}=\beta_w$, so $v_x>0$ whenever $\beta_w > \alpha_w(1-h_w)$. Throughout the local Jacobian analysis, write $B_s\equiv s^*(1-s^*)$ for the equilibrium replicator variance factor of state $s\in\{w,x_w,x_c,y,z\}$ (abbreviated $B_x,B_c,B_w,B_z$), and let $\kappa_{zx}\equiv \partial\Delta U_z/\partial x_w$ denote how auditor honesty payoffs respond to platform compliance. Theorem~\ref{thm:t1_wedge} shows that selective suppression opens a parameter wedge in which effective deterrence remains positive ($\Delta>0$) yet report-anchored feedback reverses sign, destabilizing low-dimensional equilibria with zero communication delay.
+
+\begin{theorem}[Positive Deterrence Gap vs.\ Zero-Delay Jacobian Instability]
+\label{thm:t1_wedge}
+At an interior equilibrium $\mathbf{s}^*$ (where $\Delta F_{w0}=C_{\mathrm{eff}}$) on an unsaturated smooth branch ($F_{\min}<F_{w0}<F_{\max},k_w>0$) under Structure~II, \textsc{R-Signal}, and the exact additive-payoff 5D reduction ($D=0,\varepsilon_{\mathrm{int}}=0$), a positive effective deterrence gap ($\Delta>0$) coexists with report-gradient reversal ($v_x>0$) in the exact wedge
+\begin{equation}
+\alpha_w(1-h_w) < \beta_w < \alpha_w\!\left(1 - h_w + \frac{w\xi}{e}h_w\right).
+\label{eq:wedge}
+\end{equation}
+Within Eq.~\eqref{eq:wedge}, assume constant $G_a$, zero appeal cost ($c_{\mathrm{app},w}=0$), and $w$-independent feedback $F_w^{\mathrm{obs}}$ as in Eq.~\eqref{eq:f_obs}, so that the full payoff ledger Eq.~\eqref{eq:three_party_diffs} structurally implies $j_{ww}=j_{zz}=0$ on the $\{x_c=0,y=0\}$ face. Then:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+    \item \textbf{2D $(x_w,z)$ face:} $\mathrm{tr}\,J_2^{\mathrm{obs}}=B_x\Delta k_w v_x>0$ unconditionally for every $k_w>0$, whereas true-state feedback gives $\mathrm{tr}\,J_2^{\mathrm{true}}=-B_x\Delta k_w<0$ (which is Hurwitz-stable when $\det J_2^{\mathrm{true}}>0$).
+    \item \textbf{3D $\{x_c=0,y=0\}$ face:} Because $\partial\Delta U_w/\partial w\equiv 0$ and $\partial\Delta U_z/\partial z\equiv 0$ in Eq.~\eqref{eq:three_party_diffs}, $c_1=-\mathrm{tr}\,J_3^{\mathrm{obs}}=-B_x\Delta k_w v_x<0$ violates the Routh--Hurwitz positivity condition for every $k_w>0$.
+    \item \textbf{Full 5D rank-one law within $\mathcal{I}$:} Letting $\mathbf{g}=(B_i\partial\Delta U_i/\partial F_w)_{i=1}^5$, the monic closed-loop characteristic polynomial on $\mathcal{I}=\{D=0\}$ satisfies $P_5(\lambda;k_w)=\det(\lambda I-J_0)-k_w\nabla v^\top\mathrm{adj}(\lambda I-J_0)\mathbf{g}=\lambda^5+\sum_{m=1}^5 c_m\lambda^{5-m}$, yielding unconditional trace instability ($c_1<0$) whenever $k_w>B_c\Delta_c^{\mathrm{eff}}k_c/(B_x\Delta v_x)$, while strict Hurwitz stability \emph{within the 5D invariant manifold $\mathcal{I}$} holds iff all five leading principal minors $\det H_j>0$ ($j=1,\dots,5$) of its Hurwitz matrix $H$ are positive (the ambient 6D system remains transversely neutral by Lemma~\ref{lem:c0_e1}; proof in \ref{app:proofs}).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Positive per-event bribes]
+Allowing direct platform bribes $b_{p,k}>0$ under Structure~II shifts the $(1,2)$ entry of $J_2^{\mathrm{obs}}$ to $B_x(F_{w0}\Delta_z+\Delta k_w v_z-\alpha_w\eta_w b_{p,w})$ (where $\Delta_z\equiv\partial\Delta/\partial z$), while leaving $v_x$, the reversal wedge Eq.~\eqref{eq:wedge}, and the 2D/3D trace criteria unchanged.
+\end{remark}
+
+Mechanistically, when selective suppression makes reported violations $\hat{v}_w$ rise with true compliance $x_w$ ($v_x>0$), proportional feedback lowers fines as compliance falls, turning stabilizing negative feedback into destabilizing positive feedback with zero communication delay. Broad numerical sweeps confirm this regime (Fig.~\ref{fig:fig2}a; full scan counts in Supplementary Material Sections~S1--S2): across $271{,}740$ statically feasible wedge points in a $4.21\times 10^6$-point 2D grid, $100\%$ of positive-gain ($k_w>0$) points destabilize unconditionally (neutral points occur solely on $k_w=0,\kappa_{zx}\le 0$ slices). All sampled wedge equilibria likewise destabilize on the 3D invariant face (typical abscissa $+0.89$ vs.\ $-0.017$ under true-state feedback), and $71.3\%$ remain unstable inside the 5D manifold $\mathcal{I}$---primarily through higher-order Hurwitz modes---while cross-dimensional damping stabilizes the remaining $28.7\%$ within $\mathcal{I}$ down to $-0.058$ (with transverse $D$ neutral in 6D).
+
+Under Structure~I, the report gradient keeps the right sign whenever $\alpha_w>\beta_w$. Even so, positive report sensitivity to auditor honesty ($\hat{v}_z^{\mathrm{I}}>0$) interacts with positive auditor feedback ($\kappa_{zx}>0$) to create a self-reinforcing collusion trap on the two-dimensional invariant face $(w=1,x_c=0,y=0)$ that vanishes under true-state feedback:
+
+\begin{proposition}[Structure~I Bistable Low-Compliance Lock-In on an Invariant 2D Face]
+\label{prop:struct1_lockin}
+Restricted to the two-dimensional invariant face $(w=1,x_c=0,y=0)$ with parameters $(\alpha_w,\allowbreak \beta_w,\allowbreak \eta_w,\allowbreak \xi,\allowbreak F_{w0},\allowbreak k_w,\allowbreak C_w)=(0.8,\allowbreak 0.2,\allowbreak 0.8,\allowbreak 0.5,\allowbreak 4,\allowbreak 4,\allowbreak 1.4)$, feedback anchor $(x_w^{\mathrm{ref}},z^{\mathrm{ref}})=(1,1)$, and $\Delta U_z=x_w-0.5$, the report-feedback fine $F_w^{\mathrm{obs}}=4+4[\hat{v}_w(x_w,z)-0.2]$ remains strictly positive and creates a bistable structure between two locally asymptotically stable boundary equilibria for interior initial states in $(0,1)^2$: both the low-compliance corner $(0,0)$ ($\lambda=(-0.0176,-0.5)$) and the high-compliance corner $(1,1)$ ($\lambda=(-1,-0.5)$) are local sinks, separated by the hyperbolic interior saddle $(0.5,0.0709)$ ($\lambda\approx(-0.1886,+0.1305)$), and $(0,0)$ possesses a positively invariant trapping rectangle $[0,0.49]\times[0,0.005]$ on this face. Under true-state feedback $F_w^{\mathrm{true}}=4+4(1-x_w)$, by contrast, every initial state in the open square $(0,1)^2$ of this face converges to $(1,1)$, while the coordinate boundaries $\{x_w=0\}$ and $\{z=0\}$ remain invariant (proof in \ref{app:proofs}).
+\end{proposition}
+Here, dishonest auditors underreport violations, relaxing report-anchored fines and eroding platform compliance until the system locks into high suppression. Unclamped logit RK4 integration over the strictly interior cell-center grid $\mathcal{G}_{101}^{\mathrm{int}}\subset(0,1)^2$ ($\Delta t=0.005,T=80$) confirms this positive-measure low-compliance basin relative to the 2D invariant face (not the full 5D space) under report feedback versus global interior convergence under true-state feedback (exact basin shares appear in Fig.~\ref{fig:fig2}b--c; closed-grid counts in Supplementary Material Section~S1).
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.92\linewidth]{fig2_zero_delay_instability_and_basins.pdf}
+    \caption{Zero-delay report-feedback instability and Structure~I lock-in. (a) Spectral abscissas comparing report vs.\ true-state feedback across 2D, 3D, 5D unstable, and the 5D stable counterexample inside $\mathcal{I}$ ($-0.0580$). (b) On the 2D invariant face $(w=1,x_c=0,y=0)$, Structure~I report feedback traps $12.99\%$ ($1{,}325/10{,}201$) of strictly interior starts on $\mathcal{G}_{101}^{\mathrm{int}}$ into $(0,0)$. (c) True-state feedback sends $100\%$ ($10{,}201/10{,}201$) of interior starts on that face to $(1,1)$.}
+    \label{fig:fig2}
+\end{figure}
+
+\section{Statistical Efficiency and Minimum Audit-Information Budgets}
+\label{sec:resources}
+
+Section~\ref{sec:static_instability} showed that anchoring dynamic penalties to raw audit reports induces zero-delay instability or low-compliance lock-in on invariant faces. Recovering true non-compliance $u=1-x_w$ from partially verified negative-report strata is formally a two-phase validation problem \cite{tao2020optimal,amorim2021twophase,shepherd2023multiwave}: phase~1 observes cheap manipulable reports $R_i$ on $N$ items, while phase~2 conducts costly penetration review on a subsample. This section bridges game incentives to sampling theory by quantifying the variance cost of inverse-probability debiasing, deriving the two-phase Cram\'er--Rao frontier and its boundary-degenerate limits, and solving for minimum audit-information budgets.
+
+\subsection{\texorpdfstring{Inverse-Probability Variance Explosion and Statistical Precision Floor ($\xi_{\mathrm{stat}}$)}{Inverse-Probability Variance Explosion and Statistical Precision Floor (xi\_stat)}}
+\label{sec:ht_rg_floor}
+Eliminating report-feedback bias requires estimating true non-compliance $u=1-x_w$ from finite audit batches of $N$ i.i.d.\ audited platform items (each independent output item serves as the sampling unit; if operational audits sample near-duplicate outputs or repeated variants of the same prompt or image with intra-cluster correlation $\rho_{\mathrm{icc}}>0$ and mean cluster size $\bar{m}$, the Kish design effect $1+(\bar{m}-1)\rho_{\mathrm{icc}}$ inflates estimation variance and raises the required batch size $N$ or review floor $\xi_{\mathrm{stat}}$ proportionally). Under \textsc{R-Signal} ($R_i\le S_i$), negative reports ($R_i=0$) undergo independent penetration review with indicator $Z_i\sim\mathrm{Bernoulli}(p_{\mathrm{rev}})$, where $p_{\mathrm{rev}}\equiv w\xi\in(0,1]$ and $Z_i$ is conditionally independent of $S_i$ given $(w,x_w,z,R_i=0)$, while $Z_i\equiv 0$ on $R_i=1$. Combining Horvitz--Thompson inverse-probability weighting \cite{horvitz1952generalization} with Rogan--Gladen error inversion \cite{rogan1978prevalence} yields the unclipped linear estimator
+\begin{equation}
+\tilde{S}_i = R_i + \frac{Z_i(S_i - R_i)}{w\xi}, \qquad
+\bar{\tilde{S}}_N = \frac{1}{N}\sum_{i=1}^N \tilde{S}_i, \qquad
+\hat{u}_w^{\mathrm{HT}} = \frac{\bar{\tilde{S}}_N - \beta_w}{\alpha_w - \beta_w}.
+\label{eq:ht_rg}
+\end{equation}
+Closed-loop penalty rules later clip this estimate to $\hat{u}_{\mathrm{ctrl}}=\mathrm{clip}(\hat{u},0,1)$, which breaks exact finite-sample unbiasedness. Conditioned on $(w,x_w,z)$, write $p_S = u\alpha_w+(1-u)\beta_w$, $p_{\mathrm{sup}}=\mathbb{P}(S_i=1,R_i=0)$, $p_R=p_S-p_{\mathrm{sup}}$, and let $\bar{R}_N\equiv\frac{1}{N}\sum_{i=1}^N R_i$ denote the finite-sample report rate (mean $p_R$, variance $V_R=p_R(1-p_R)/N$). For any variance ceiling $V>0$, define $K_{\mathrm{var}}(\mathbf{s})\equiv N(\alpha_w-\beta_w)^2 V - p_S(1-p_S) + p_{\mathrm{sup}}$. Theorem~\ref{thm:t2_variance} derives the exact conditional variance, statistical review floor, and oracle linear-shrinkage weight of $\hat{u}_w^{\mathrm{HT}}$.
+
+\begin{theorem}[HT+RG Unbiasedness, Variance Explosion, and Review Floor]
+\label{thm:t2_variance}
+Conditioned on $(w,x_w,z)$ with $\alpha_w>\beta_w$ and $p_{\mathrm{rev}}=w\xi>0$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+    \item \textbf{Unbiasedness and conditional variance:} The unclipped estimator satisfies $\mathbb{E}[\hat{u}_w^{\mathrm{HT}}\mid w,x_w,z] = u$, with exact conditional variance
+    \begin{equation}
+    \mathrm{Var}(\hat{u}_w^{\mathrm{HT}} \mid w, x_w, z) = \frac{1}{N(\alpha_w-\beta_w)^2}\left[p_S(1-p_S) + \frac{1 - w\xi}{w\xi}\, p_{\mathrm{sup}}\right].
+    \label{eq:ht_var}
+    \end{equation}
+    \item \textbf{Statistical precision floor:} When $p_{\mathrm{sup}}>0$, enforcing $\mathrm{Var}(\hat{u}_w^{\mathrm{HT}}\mid w,x_w,z)\le V$ admits a feasible review rate $\xi\in(0,1]$ if and only if $K_{\mathrm{var}}(\mathbf{s})>0$ and $p_{\mathrm{sup}}/[w K_{\mathrm{var}}(\mathbf{s})]\le 1$, giving the pointwise floor
+    \begin{equation}
+    \xi \ge \xi_{\mathrm{stat}}(\mathbf{s}) \equiv \frac{p_{\mathrm{sup}}}{w\,K_{\mathrm{var}}(\mathbf{s})} = \frac{p_{\mathrm{sup}}}{w\big[N(\alpha_w-\beta_w)^2 V - p_S(1-p_S) + p_{\mathrm{sup}}\big]},
+    \label{eq:xi_stat}
+    \end{equation}
+    and the uniform trajectory floor $\xi_{\mathrm{uniform}} = \sup_{\mathbf{s}\in S}\xi_{\mathrm{stat}}(\mathbf{s})$ over any feasible operating set $S$. When $p_{\mathrm{sup}}=0$, variance feasibility reduces to $p_S(1-p_S)/[N(\alpha_w-\beta_w)^2]\le V$, imposing no positive lower bound on $\xi$ when satisfied and failing otherwise.
+    \item \textbf{Linear report shrinkage:} The shrinkage estimator $(1-\lambda)\hat{u}_w^{\mathrm{HT}}+\lambda\bar{R}_N$ has bias $\lambda(p_R-u)$ and oracle pointwise MSE weight
+    \begin{gather*}
+    \lambda^*(\mathbf{s})=\mathrm{clip}\!\left(\frac{\mathrm{Var}(\hat{u}_w^{\mathrm{HT}})-K_{\mathrm{cov}}}{\mathrm{Var}(\hat{u}_w^{\mathrm{HT}})+V_R-2K_{\mathrm{cov}}+(p_R-u)^2},\,0,\,1\right), \\
+    K_{\mathrm{cov}}=\mathrm{Cov}(\hat{u}_w^{\mathrm{HT}},\bar{R}_N\mid w,x_w,z)=\frac{p_R(1-p_S)}{N(\alpha_w-\beta_w)}
+    \end{gather*}
+    (proof in \ref{app:proofs}).
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:t2_variance} exposes a sharp divide between static deterrence and feedback control. Deterrence requires only that expected fines cover compliance cost, whereas closed-loop control must also contain the $O(1/\xi)$ inverse-probability noise created by collusive suppression. In a $650{,}000$-path stochastic benchmark ($N=32,\alpha_w=0.85,\beta_w=0.32,\eta_w=0.99,w=0.9,V=0.07$; Supplementary Material Section~S1), severe suppression lifts the required review rate from the static incentive floor $\xi_{\mathrm{inc}}\equiv\xi_{\min}=0.33$ to the statistical floor $\xi_{\mathrm{stat}}=0.62$ (and from $0$ to $0.43$ under moderate suppression). At $\xi=0.001$, raw HT+RG variance reaches $66.3$; fixed-$35\%$ shrinkage improves discounted welfare at low review under moderate suppression ($\xi=0.10$: $-19.52\to -19.20$) yet reduces welfare at higher review under severe suppression ($\xi=0.55$: $-12.95\to -13.26$).
+
+\subsection{Fisher Information, Two-Phase CRLB, and WOR Budget Equivalence}
+The HT+RG estimator in Eq.~\eqref{eq:ht_rg} divides by the nominal review count $p_{\mathrm{rev}}N$ and ignores the realized negative-stratum counts $(L, M)$, where $L=N-N_1$ is the number of negative reports and $M=N_2+N_3$ is the number reviewed. Under \textsc{R-Signal} ($R_i\le S_i$), each sampled item falls into one of four categories, $(E_1,E_2,E_3,E_4)=(\{R=1\},\{R=0,Z=1,S=1\},\{R=0,Z=1,S=0\},\{R=0,Z=0\})$, with multinomial probabilities $(p_R,\, p_{\mathrm{rev}}(1-p_R)\theta_{\mathrm{sup}},\, p_{\mathrm{rev}}(1-p_R)(1-\theta_{\mathrm{sup}}),\, (1-p_{\mathrm{rev}})(1-p_R))$. Here $\delta_{\mathrm{det}}\equiv\alpha_w-\beta_w>0$ and $\theta_{\mathrm{sup}}\equiv p_{\mathrm{sup}}/(1-p_R)\in(0,1)$ is the conditional suppression probability among negative reports.
+
+Conditioning on the realized negative stratum $L$ and the conditionally ancillary count $M\mid L$ produces the two-phase ratio estimator $\hat{p}_S^{\mathrm{MLE}} = N_1/N + (1-N_1/N)(N_2/M)$ and $\hat{u}_w^{\mathrm{MLE}}=(\hat{p}_S^{\mathrm{MLE}}-\beta_w)/\delta_{\mathrm{det}}$ (recalling detector separation $\delta_{\mathrm{det}}\equiv\alpha_w-\beta_w>0$), which is the relaxed-domain H\'ajek MLE \cite{hajek1971comment} and matches the constrained MLE on interior realizations. Theorem~\ref{thm:crlb_wor} proves that this two-phase ratio estimator asymptotically attains the Cram\'er--Rao lower bound while clarifying how without-replacement stratification compares at equal expected review effort.
+
+\begin{theorem}[Two-Phase CRLB, Information Retention, and WOR Budget Equivalence]
+\label{thm:crlb_wor}
+Assume $0<p_R<p_S<1$, $p_{\mathrm{rev}}\in(0,1]$, $\delta_{\mathrm{det}}>0$, and regular interior parameterization $(u,h_w)$ with $\partial p_{\mathrm{sup}}/\partial h_w\neq 0$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+    \item \textbf{Orthogonal Fisher matrix and CRLB:} Under both Structure~I ($p_{\mathrm{sup}}=h_w p_S$) and Structure~II ($p_{\mathrm{sup}}=h_w\alpha_w u$), any regular unbiased (and asymptotically efficient two-phase MLE) estimator obeys the identical Cram\'er--Rao lower bound
+    \begin{equation}
+    [I_{u,h}^{-1}]_{uu} = \frac{1}{N \delta_{\mathrm{det}}^2}\left[p_S(1-p_S) + \left(\frac{1}{p_{\mathrm{rev}}}-1\right)p_{\mathrm{sup}}\,\psi_{\mathrm{info}}\right], \qquad
+    \psi_{\mathrm{info}} \equiv 1 - \theta_{\mathrm{sup}} = \frac{1-p_S}{1-p_R}.
+    \label{eq:crlb_u}
+    \end{equation}
+    Whenever $p_{\mathrm{rev}}<1$ and $p_{\mathrm{sup}}>0$, the two-phase CRLB lies strictly below the HT+RG variance by $\mathrm{Var}(\hat{u}_w^{\mathrm{HT}})-[I_{u,h}^{-1}]_{uu} = \frac{(p_{\mathrm{rev}}^{-1}-1)p_{\mathrm{sup}}^2}{N \delta_{\mathrm{det}}^2(1-p_R)} > 0$; under the stated regularity conditions, the asymptotically efficient two-phase MLE approaches this lower bound as $N$ grows, while its empty-review fallback introduces the finite-sample bias characterized in Part~2. Because $p_S=u\alpha_w+(1-u)\beta_w\le\alpha_w$, the boundary-degenerate local limit $p_{\mathrm{rev}}\to 0$ and $(1-p_S)/p_{\mathrm{rev}}\to 0$ (which forces $p_S\to 1$) cannot arise at any fixed $\alpha_w<1$; it requires jointly $u\to 1$ and $\alpha_w\to 1$ such that $1-p_S = u(1-\alpha_w)+(1-u)(1-\beta_w) = o(p_{\mathrm{rev}})$, while $p_{\mathrm{sup}}\to p_{\mathrm{sup}}^*>0$ and $\delta_{\mathrm{det}}$ stays bounded away from zero, along which the local information-matrix bound vanishes ($[I_{u,h}^{-1}]_{uu}\to 0$) while $\mathrm{Var}(\hat{u}_w^{\mathrm{HT}})\to\infty$.
+    \item \textbf{Finite-sample empty-review bias and WOR Cauchy--Schwarz floor:} Under Bernoulli sampling ($M\sim\mathrm{Bin}(L,p_{\mathrm{rev}})$), assigning fallback conditional probability $\theta_0=1/2$ on empty review $M=0$ creates exact finite-sample bias
+    \begin{equation}
+    \mathrm{Bias}(\hat{u}_w^{\mathrm{MLE}}) = \frac{(\theta_0-\theta_{\mathrm{sup}})(1-p_R)(1-p_{\mathrm{rev}})[1-p_{\mathrm{rev}}(1-p_R)]^{N-1}}{\delta_{\mathrm{det}}}.
+    \label{eq:hajek_bias}
+    \end{equation}
+    Conversely, without-replacement (WOR) stratification reviewing $m(L)\in\{1,\dots,L\}$ items when $L>0$ (and $m(0)=0$, with $L^2/m(L)\equiv 0$ at $L=0$) is strictly unbiased and satisfies $\mathrm{Var}(\hat{p}_S^{\mathrm{WOR}}) = N^{-1} p_R(1-p_R)(1-\theta_{\mathrm{sup}})^2 + N^{-2}\theta_{\mathrm{sup}}(1-\theta_{\mathrm{sup}})\mathbb{E}[L^2/m(L)]$ (with zero hypergeometric sampling variance when $L=0$ or $L=1$, where $m(1)=1$). While $m(L)=\max(1,\lceil p_{\mathrm{rev}}L\rceil)\ge p_{\mathrm{rev}}L$ beats the nominal-$p_{\mathrm{rev}}$ CRLB, matching the \emph{same expected review count} $p_{\mathrm{eq}}=\mathbb{E}[m(L)]/\mathbb{E}[L]$ obeys $\mathrm{Var}(\hat{u}_w^{\mathrm{WOR}}) \ge [I_{u,h}^{-1}(p_{\mathrm{eq}})]_{uu}$ by Cauchy--Schwarz, with equality iff $m(L)/L$ is constant on $L>0$ (proof in \ref{app:proofs}).
+\end{enumerate}
+\end{theorem}
+\begin{remark}
+\label{rem:finite_minimax}
+The limit in Part~1 is strictly a \emph{boundary-degenerate local limit} (unreachable at any fixed $\alpha_w<1$, and forcing both $u\to 1$ and $\alpha_w\to 1$) and provides no uniform finite-sample estimation guarantee across the parameter space when audit budgets vanish ($p_{\mathrm{rev}}\to 0$). At fixed $N$, local Fisher precision must be separated from finite-sample risk: for the fallback H\'ajek estimator with $\theta_0\neq\theta_{\mathrm{sup}}$, positive empty-review probability $P(M=0,L>0)>0$ induces nonzero bias and MSE, and globally over $(u,h_w)$, fixed-$N$ minimax risk stays strictly bounded away from zero and is nondecreasing as $p_{\mathrm{rev}}\downarrow 0$ toward the unidentifiable zero-review floor (by Blackwell ordering via randomized thinning: data at any $p'_{\mathrm{rev}}<p_{\mathrm{rev}}$ can be simulated from $p_{\mathrm{rev}}$-data by independently discarding each review outcome with probability $1-p'_{\mathrm{rev}}/p_{\mathrm{rev}}$, so less review cannot improve minimax risk).
+\end{remark}
+
+Conditioning on the realized review count $M$ rather than nominal $p_{\mathrm{rev}}N$ eliminates sampling noise in the review indicator and removes the quadratic $p_{\mathrm{sup}}^2$ variance penalty without extra audits. At $N=32$ and nominal $p_{\mathrm{rev}}=0.12$ (Fig.~\ref{fig:fig3}), Bernoulli sampling carries a $2.6\%$ empty-review probability and small H\'ajek bias ($-0.0077$), while unbiased WOR stratification attains variance $0.0466$ via slightly higher expected reviews ($3.96$ vs.\ $3.45$), just above the equal-effort CRLB ($0.0464$ at $p_{\mathrm{eq}}=0.138$). Over $h_w\le 0.9$, worst-case HT+RG variance reaches $3.45\times$ the regular CRLB ($0.274$ vs.\ $0.079$), and finite-sample minimax risk at $p_{\mathrm{rev}}=0.12$ lies in $[0.034, 0.131]$. Operationalizing Remark~\ref{rem:finite_minimax} at $N=32$, shrinking $p_{\mathrm{rev}}$ from $0.12$ to $0.02$, $0.005$, $0.001$, and $0$ drives the exact two-point Bayes minimax lower bound monotonically upward from $0.033923$ to $0.145320$, $0.218470$, $0.243360$, and $0.250000$ as empty-review probability climbs from $2.61\%$ to $100\%$ (proofs and full ladder in \ref{app:proofs} and Supplementary Material Section~S2).
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.92\linewidth]{fig_t2_1_fisher_crlb_and_minimax.pdf}
+    \caption{Statistical efficiency limits under \textsc{R-Signal} ($N=32,\alpha_w=0.98,\beta_w=0.12,h_w=0.9$). (a) Variance at nominal $p_{\mathrm{rev}}=0.12$ across HT+RG, CRLB, and WOR. (b) Information-retention factor $\psi_{\mathrm{info}}$ and empty-review probability $P(M=0,L>0)$. (c) Finite-sample H\'ajek bias/MSE vs.\ unbiased WOR risk. (d) Worst-case HT+RG variance to worst-case regular CRLB ratio across $p_{\mathrm{rev}}$.}
+    \label{fig:fig3}
+\end{figure}
+
+\subsection{Minimum Audit-Information Budgets and Incentive-Modified Allocations}
+We now solve the regulator's joint sampling-and-review allocation problem under a precision ceiling $\mathrm{Var}\le V$, compliance deterrence, and due-process caps in the benchmark Structure~II fixed-fine regime ($w=e=1$, $b_{p,w}=c_{\mathrm{app},w}=0$), with statutory fine $F\in[F_{\min},F_{\max}]$ and $F>0$. Both verification technologies share positive regular variance parameters and positive sampling and verification costs $c_b,c_{\mathrm{sig}},c_{\mathrm{truth}}>0$; our reference calibration assumes $c_{\mathrm{truth}}>c_{\mathrm{sig}}$, while the equal-cost case $c_{\mathrm{truth}}=c_{\mathrm{sig}}$ is examined in Section~\ref{sec:switching}.
+
+Because \textsc{R-Truth} verifies ground truth on positive reports ($R=1$) and can overturn false flags, due-process feasibility takes different forms across the two regimes:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item \textbf{\textsc{R-Signal} (auditing $R=0$ only):} Reviewing positive reports adds no statistical precision ($\xi_1^*\equiv 0$ for pure precision) and cannot overturn false sanctions, so due process imposes a hard fine cap $\beta_w F\le\bar{L}_{\mathrm{fp}}$. The expected review cost weight is $\omega_0=c_{\mathrm{sig}}(1-p_R)$, and the asymptotic variance scales as $\mathrm{CRLB}(N,p_{\mathrm{rev}})=\Phi(p_{\mathrm{rev}})/N$, where $\Phi(p_{\mathrm{rev}})=a_{\mathrm{var}}+c_{\mathrm{var}}/p_{\mathrm{rev}}$ with $a_{\mathrm{var}}=\frac{p_R(1-p_S)^2}{(1-p_R)\delta_{\mathrm{det}}^2}$ and $c_{\mathrm{var}}=\frac{p_{\mathrm{sup}}(1-p_S)}{(1-p_R)\delta_{\mathrm{det}}^2}$.
+    \item \textbf{\textsc{R-Truth} (auditing both strata):} Reviewing stratum $j\in\{0,1\}$ carries cost weight $\omega_j=c_{\mathrm{truth}}\pi_j$ ($\pi_1=p_R$, $\pi_0=1-p_R$) and observes true non-compliance $Y=1-a_w\in\{0,1\}$, with stratum moments $\mu_j=\mathbb{E}[Y\mid R=j]$ and $v_j=\mu_j(1-\mu_j)$. This yields variance coefficients $a_T=\pi_0\pi_1(\mu_1-\mu_0)^2\ge 0$ and $c_j=\pi_j v_j>0$. Crucially, overturning false positives turns the due-process cap $\beta_w(1-p_1)F\le\bar{L}_{\mathrm{fp}}$ into a positive-stratum review floor: $p_1\ge p_{1,\mathrm{dp}}\equiv\max(0,1-\bar{L}_{\mathrm{fp}}/(\beta_w F))$ for $\beta_w>0$ (with $p_{1,\mathrm{dp}}=0$ when $\beta_w=0$).
+\end{itemize}
+Applying the continuous sample-size relaxation $N\ge\Phi(\mathbf{p}_{\mathrm{rev}})/V$ over $\mathbf{p}_{\mathrm{rev}}\in[p_{\min},p_{\max}]$ ($p_{\max}=1$ at $w=1$) and minimizing per-cycle expenditure $B=(c_b+\sum_j \omega_j p_j)\Phi(\mathbf{p}_{\mathrm{rev}})/V$ gives the asymptotic budget frontier. Theorem~\ref{thm:minimal_budget} characterizes the exact solution for each regime, showing that deterrence adds an explicit quadratic surcharge under \textsc{R-Signal} yet discounts effective stratum prices under \textsc{R-Truth}.
+
+\begin{theorem}[Minimal Fixed-State Governance Budgets, Complete-Square Decomposition, and Convex Neyman Allocation]
+\label{thm:minimal_budget}
+Fix an operating state under Structure~II ($w=e=1,b_{p,w}=c_{\mathrm{app},w}=0$) and a fine $F\in[F_{\min},F_{\max}]$ with $F>0$, assuming positive variance and cost parameters ($a_{\mathrm{var}},c_{\mathrm{var}},c_b,\omega_0>0$ under \textsc{R-Signal}; $a_T\ge 0$ and $c_j,\omega_j>0$ under \textsc{R-Truth}):
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+    \item \textbf{\textsc{R-Signal} complete-square decomposition:} Suppose $\beta_w F\le\bar{L}_{\mathrm{fp}}$ and $\alpha_w h_w>0$. The unconstrained optimal review rate
+    \[
+    \tilde{p}=\sqrt{\frac{c_b c_{\mathrm{var}}}{\omega_0 a_{\mathrm{var}}}} =\sqrt{\frac{c_b}{c_{\mathrm{sig}}}\frac{p_{\mathrm{sup}}}{p_R(1-p_R)(1-p_S)}}
+    \]
+    cancels the explicit $\delta_{\mathrm{det}}^{-2}$ factor while remaining linked to detector ROC through $(p_R,p_{\mathrm{sup}},p_S)$. Fixed-fine deterrence requires $p_{\mathrm{rev}}\ge p_{\mathrm{inc}}(F)\equiv\max\!\big(0,\,[\beta_w + C_w/F - \alpha_w(1-h_w)]/(\alpha_w h_w)\big)$. Whenever $p_{\mathrm{inc}}(F)\le p_{\max}$ (otherwise, or if $\beta_w F>\bar{L}_{\mathrm{fp}}$, \textsc{R-Signal} is infeasible), $p_{\mathrm{rev}}^*=\mathrm{clip}(\tilde{p},p_{\mathrm{inc}}(F),p_{\max})$ uniquely minimizes $B^{\mathrm{S}}(p_{\mathrm{rev}};V)$ and obeys
+    \begin{equation}
+    B_{\min}^{\mathrm{S}}(V;\mathrm{inc}) = B_{\min}^{\mathrm{free}} + \Delta B_{\mathrm{inc}} + \Delta B_{\mathrm{sat}}, \qquad
+    B_{\min}^{\mathrm{free}} = \frac{(\sqrt{c_b a_{\mathrm{var}}}+\sqrt{\omega_0 c_{\mathrm{var}}})^2}{V},
+    \label{eq:complete_square}
+    \end{equation}
+    separating the irreducible information floor $B_{\min}^{\mathrm{free}}$ from the incentive-induced premium and capacity saturation cost:
+    \begin{gather*}
+    \Delta B_{\mathrm{inc}} = \frac{\big(\sqrt{\omega_0 a_{\mathrm{var}}\,p_{\mathrm{inc}}(F)}-\sqrt{c_b c_{\mathrm{var}}/p_{\mathrm{inc}}(F)}\big)^2}{V}\,\mathbf{1}_{\{\tilde{p}<p_{\mathrm{inc}}(F)\}}, \\
+    \Delta B_{\mathrm{sat}} = \frac{\big(\sqrt{\omega_0 a_{\mathrm{var}}\,p_{\max}}-\sqrt{c_b c_{\mathrm{var}}/p_{\max}}\big)^2}{V}\,\mathbf{1}_{\{\tilde{p}>p_{\max}\}}.
+    \end{gather*}
+    By contrast, the HT+RG intercept $a_{\mathrm{HT}}=[p_S(1-p_S)-p_{\mathrm{sup}}]/\delta_{\mathrm{det}}^2$ turns negative whenever $p_{\mathrm{sup}}>p_S(1-p_S)$, forcing full review ($p_{\mathrm{HT}}^*=p_{\max}$).
+    \item \textbf{\textsc{R-Truth} perspective convexification and modified Neyman allocation:} Writing $a_0=1-\alpha_w(1-h_w)$, $a_1=\beta_w$, and $\kappa_{\mathrm{det}}=C_w/F-\alpha_w(1-h_w)+\beta_w$, substituting $m_j=N p_j$ converts the bilinear budget problem into a convex program in $(N,m_0,m_1)$ with a linear objective and a strictly convex precision constraint on the positive orthant when $a_T,c_0,c_1>0$ (ensuring a unique minimizer):
+    \begin{equation}
+    \begin{aligned}
+    \min_{N>0,\,0<m_j\le N}\;& c_b N + \omega_0 m_0 + \omega_1 m_1 \\
+    \mathrm{s.t.}\;& \frac{a_T}{N}+\frac{c_0}{m_0}+\frac{c_1}{m_1}\le V,\quad a_0 m_0+a_1 m_1\ge \kappa_{\mathrm{det}} N,\quad m_1\ge p_{1,\mathrm{dp}}N.
+    \end{aligned}
+    \label{eq:truth_perspective}
+    \end{equation}
+    Under Slater's condition (strict feasibility on $0<m_j<N$), KKT optimality is necessary and sufficient within the stratified ratio-estimator class. At any strict interior optimum ($0<p_0^*,p_1^*<1$),
+    \begin{equation}
+    \frac{p_0^*}{p_1^*} = \sqrt{\frac{c_0/\omega_0^{\mathrm{eff}}(\mu)}{c_1/\omega_1^{\mathrm{eff}}(\mu)}}, \qquad
+    \omega_j^{\mathrm{eff}}(\mu) \equiv \omega_j - \frac{V}{\Phi(\mathbf{p}_{\mathrm{rev}}^*)}\big(\mu_{\mathrm{inc}}a_j + \mu_{\mathrm{dp}}\mathbf{1}_{\{j=1\}}\big) > 0,
+    \label{eq:modified_neyman}
+    \end{equation}
+    so shadow prices $(\mu_{\mathrm{inc}},\mu_{\mathrm{dp}})\ge 0$ weakly reduce effective stratum prices relative to classical Neyman allocation \cite{neyman1934representative}, strictly so whenever $\mu_{\mathrm{inc}}a_j+\mu_{\mathrm{dp}}\mathbf{1}_{\{j=1\}}>0$ (proof in \ref{app:proofs}).
+\end{enumerate}
+\end{theorem}
+\begin{remark}[Boundary and capacity-saturated cases]
+In Part~2, Slater's condition fails only at degenerate boundaries such as $a_0+a_1=\kappa_{\mathrm{det}}$ or $p_{1,\mathrm{dp}}=1$. Moreover, if an upper capacity bound $p_j^*=1$ binds with multiplier $\mu_{j,\mathrm{cap}}>0$, stationarity adds $+\frac{V}{\Phi(\mathbf{p}_{\mathrm{rev}}^*)}\mu_{j,\mathrm{cap}}$ to $\omega_j^{\mathrm{eff}}(\mu)$, so Eq.~\eqref{eq:modified_neyman} applies unmodified only to interior strata with $p_j^*<1$.
+\end{remark}
+
+The two verification regimes price deterrence constraints in opposite ways. Under \textsc{R-Signal}, deterrence pushes review above $\tilde{p}$ at an explicit quadratic surcharge $\Delta B_{\mathrm{inc}}$. Under \textsc{R-Truth}, each verified item cuts estimation variance while also easing deterrence or due-process bottlenecks, so the KKT shadow prices discount marginal verification cost below its nominal unit price. Figure~\ref{fig:fig4} illustrates how incentive constraints reshape Neyman shares along the CNN attack curve, trace a precision-only switch surface, and separate continuous-$N$ asymptotics from fixed-$N=32$ budget saturation. At $\alpha_w=0.99,\beta_w=0.43,u=0.75$, HT+RG turns negative-intercept by $h_w=0.17$ and locks into full review at $h_w=0.8$, whereas CRLB exits saturation at $7.15\times$ the reference signal cost and reaches the deterrence floor at $52.6\times$ (Fig.~\ref{fig:fig5}a); across $197$ benchmark instances of Eq.~\eqref{eq:truth_perspective}, KKT residuals confirm global optimality (Fig.~\ref{fig:fig5}b; exact residuals and co-active multipliers in Supplementary Material Section~S2).
+
+Because Theorem~\ref{thm:minimal_budget} relaxes sample size to continuous $N$, naive ceiling rounding $N=\lceil n\rceil$ at fixed $p_{\mathrm{rev}}^*$ adds roughly $17\%$ discrete overhead near integer transitions ($11.65$ vs.\ $9.97$), whereas jointly re-optimizing $(N,p_{\mathrm{rev}})$ under the asymptotic kernel recovers $9.98$ at $N=3$. At very small sample sizes, however, empty-review H\'ajek bias breaks asymptotic feasibility ($0.197 > V=0.191$ at $N=3$); optimizing exact finite-sample risk restores feasibility at $N=4$ for $10.44$ under Bernoulli H\'ajek and $11.13$ under unbiased WOR, both beating naive rounding (full precision in Supplementary Material Section~S2).
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.92\linewidth]{fig_t2_2_info_acquisition_and_phase_transition.pdf}
+    \caption{Information acquisition and precision--cost trade-offs. (a) Unconstrained vs.\ incentive-constrained Neyman allocation under \textsc{R-Truth} and \textsc{R-Signal} across CNN attack share $\gamma_{\mathrm{rem}}$. (b) Precision-only switch surface in $(\delta_{\mathrm{det}}, c_{\mathrm{truth}}/c_{\mathrm{sig}})$. (c) Empirical budget ratio across KGW, FFT, and CNN. (d) Fixed-$N=32$ budget saturation vs.\ continuous-$N$ asymptotics ($V_{\mathrm{sat}}^{\mathrm{Truth}}=0.0059$ vs.\ $0.022\text{--}0.045$ under \textsc{R-Signal}).}
+    \label{fig:fig4}
+\end{figure}
+
+\section{Information Acquisition Switching and Filter--Control Coupling}
+\label{sec:switching_control}
+
+\subsection{Nested Feasibility Sets and Three-Frontier Technology Switching}
+\label{sec:switching}
+Section~\ref{sec:resources} priced estimation variance at a single, fixed operating state. In closed-loop governance, however, audit noise does not stay contained in one period: a noisy estimate shifts the dynamic fine, perturbs platform compliance, and propagates into future audit batches. To measure how single-period estimation variance amplifies into steady-state penalty volatility, we linearize the sampled-data feedback loop around a policy-consistent local equilibrium and summarize its noise amplification in a single scalar transmission factor, $H_\theta^m(\mathbf{p}_{\mathrm{rev}})$.
+
+Consider a finite-sample shrinkage estimator $\tilde{u}^{(\lambda)}=(1-\lambda)\hat{u}+\lambda\bar{R}_N$, where $\bar{R}_N=\frac{1}{N}\sum_{i=1}^N R_i$ has conditional mean $p_R(\mathbf{s})$ and variance $p_R(1-p_R)/N$. Its asymptotic innovation variance per audit refresh is
+\[
+\mathrm{Var}_{\mathrm{in}}(\lambda) = (1-\lambda)^2\mathrm{Var}(\hat{u}) + \lambda^2\mathrm{Var}(\bar{R}_N) + 2\lambda(1-\lambda)\mathrm{Cov}(\hat{u},\bar{R}_N) \equiv \frac{\Phi_m^{(\lambda)}(\mathbf{p}_{\mathrm{rev}})}{N},
+\]
+with $\mathrm{Cov}(\hat{u},\bar{R}_N)=\frac{p_R(1-p_S)}{N\delta_{\mathrm{det}}}$ under \textsc{R-Signal} (HT+RG or orthogonal two-phase MLE) and $\frac{p_R(1-p_R)(\mu_1-\mu_0)}{N}$ under \textsc{R-Truth}. For the baseline unbiased filter ($\lambda=0$), $\Phi_m^{(0)}(\mathbf{p}_{\mathrm{rev}})\equiv\Phi_m(\mathbf{p}_{\mathrm{rev}})$ reduces identically to Section~\ref{sec:resources}.
+
+Under controller $\theta=(k_w,\tau_f,\lambda,\Delta_{\mathrm{audit}})$, we linearize the fixed-filter system around a policy-consistent local equilibrium satisfying $\Delta(\mathbf{p}_{\mathrm{rev}})F_{w0}=C_{\mathrm{eff}}$ (either at the policy-induced equilibrium or by re-anchoring baseline payoff intercepts so $\mathbf{s}^*$ stays stationary). Let $J_{\mathrm{plant}}^m(\mathbf{p}_{\mathrm{rev}})$, $\mathbf{g}^m(\mathbf{p}_{\mathrm{rev}})$, and $\boldsymbol{\ell}^{m\top}(\mathbf{p}_{\mathrm{rev}})$ be the resulting plant Jacobian, fine-injection vector, and filter readout vector. Over each audit-refresh interval $\Delta_{\mathrm{audit}}$, the matrix exponential $\exp\!\big(\Delta_{\mathrm{audit}}\begin{psmallmatrix}J_{\mathrm{plant}}^m & \mathbf{g}^m\\ \mathbf{0}^\top & 0\end{psmallmatrix}\big)=\begin{psmallmatrix}\mathbf{E}_{\mathrm{sh}}^m & \mathbf{G}_{\mathrm{sh}}^m\\ \mathbf{0}^\top & 1\end{psmallmatrix}$ and post-update EMA weight $w_{\mathrm{ema}}=1-e^{-\Delta_{\mathrm{audit}}/\tau_f}$ define the sampled-data transition matrix and innovation vector
+\[
+\mathbf{\Phi}_{\mathrm{sh}}^m(\mathbf{p}_{\mathrm{rev}}) =
+\begin{pmatrix}
+\mathbf{E}_{\mathrm{sh}}^m & \mathbf{G}_{\mathrm{sh}}^m \\
+w_{\mathrm{ema}}\boldsymbol{\ell}^{m\top} \mathbf{E}_{\mathrm{sh}}^m & 1-w_{\mathrm{ema}}+w_{\mathrm{ema}}\boldsymbol{\ell}^{m\top} \mathbf{G}_{\mathrm{sh}}^m
+\end{pmatrix},
+\qquad
+\mathbf{\Gamma}_{\mathrm{sh}} = (\mathbf{0}^\top,\, w_{\mathrm{ema}})^\top.
+\]
+Discrete sampled-data stability is governed by the Schur spectral-radius condition $\rho(\mathbf{\Phi}_{\mathrm{sh}}^m(\mathbf{p}_{\mathrm{rev}}))<1$, which is distinct from continuous-time Hurwitz stability ($\max\Re(s)<0$) and converges to it as $\Delta_{\mathrm{audit}}\downarrow 0$. Whenever $\rho(\mathbf{\Phi}_{\mathrm{sh}}^m(\mathbf{p}_{\mathrm{rev}}))<1$, the discrete Lyapunov equation $P = \mathbf{\Phi}_{\mathrm{sh}}^m P (\mathbf{\Phi}_{\mathrm{sh}}^m)^\top + \mathbf{\Gamma}_{\mathrm{sh}} \mathbf{\Gamma}_{\mathrm{sh}}^\top$ yields $H_\theta^m(\mathbf{p}_{\mathrm{rev}}) = P_{\delta\delta}$, so steady-state control variance equals $V_c = H_\theta^m(\mathbf{p}_{\mathrm{rev}})\Phi_m^{(\lambda)}(\mathbf{p}_{\mathrm{rev}})/N$.
+
+At fixed compliance $x=1-u$, imposing a control-variance cap $\bar{V}_c$ and a \emph{fixed-state false-penalty flow proxy} $q_0(1-p_1)(F^2 + k_w^2 H_\theta^m(\mathbf{p}_{\mathrm{rev}})\Phi_m^{(\lambda)}(\mathbf{p}_{\mathrm{rev}})/N)\le \ell_{\mathrm{fp}}$ ($q_0=\mu_{\mathrm{fp}}\beta_w x/8$, $p_1\equiv 0$ under \textsc{R-Signal}) bounds admissible estimation variance. When state fluctuations $\delta x = x-x^*$ co-evolve with fine deviations $k_w\delta\hat{u}$, expanding the quadratic penalty flow yields
+\begin{equation}
+\mathbb{E}\big[(x^*+\delta x)(F+k_w\delta\hat{u})^2\big] = x^* F^2 + \big(x^* k_w^2 P_{\delta\delta} + 2 F k_w P_{x\delta}\big)\mathrm{Var}_{\mathrm{in}}(\lambda) + k_w^2\mathbb{E}\big[\delta x(\delta\hat{u})^2\big],
+\label{eq:welfare_cov_expansion}
+\end{equation}
+where $P_{x\delta}$ is the $(x_w,\delta_{\hat{u}})$ cross-covariance entry of $P$, defining the second-order local welfare-noise transfer factor $H_{\mathrm{wf}}^m \equiv P_{\delta\delta} + \frac{2F}{x^* k_w}P_{x\delta}$. At the calibrated equilibrium, negative regulatory feedback gives $P_{x\delta}=-0.00191<0$, so $H_{\mathrm{wf}}=0.119 < H_\theta=0.125$; the fixed-state proxy therefore strictly upper-bounds the local second-order expansion. Theorem~\ref{thm:nested_switching} formalizes how these stacked caps nest the admissible resource domains for $\lambda=0$ ($\Phi_m^{(0)}\equiv\Phi_m$) and shift or reverse technology switching boundaries (with the matching $H_{\mathrm{wf}}$ branch derived in \ref{app:proofs}).
+
+\begin{theorem}[Nested Feasibility Sets and Conditional Technology Switching]
+\label{thm:nested_switching}
+Fix a conditional operating state $(u,\alpha_w,\beta_w,h_w)$, fixed fine $F>0$, and unbiased filtering ($\lambda=0$, so $\Phi_m^{(0)}\equiv\Phi_m$). Write $K_m(\mathbf{p}_{\mathrm{rev}})\equiv(c_b+\sum_j \omega_j p_j)\Phi_m(\mathbf{p}_{\mathrm{rev}})$ and
+\[
+V_{\mathrm{allow}}^m(\mathbf{p}_{\mathrm{rev}})\equiv\min\!\left\{V,\,\frac{\bar{V}_c}{H_\theta^m(\mathbf{p}_{\mathrm{rev}})},\,\frac{\ell_{\mathrm{fp}}/(q_0(1-p_1))-F^2}{k_w^2 H_\theta^m(\mathbf{p}_{\mathrm{rev}})}\right\}
+\]
+(with $p_1\equiv 0$ under \textsc{R-Signal}). Then:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+    \item \textbf{Nested domains and general coupled budgets:} For either verification technology $m\in\{\mathrm{S},\mathrm{T}\}$, sequentially enforcing incentive/due-process and local stability/control-variance/welfare constraints nests the admissible domains, $\mathcal{F}_{\mathrm{stable}}^m \subseteq \mathcal{F}_{\mathrm{noise}}^m \subseteq \mathcal{F}_{\mathrm{governance}}^m \subseteq \mathcal{F}_{\mathrm{statistical}}^m$, so $B_{\min}^{m,\mathrm{stat}}(V)\le \allowbreak B_{\min}^{m,\mathrm{gov}}(V)\le \allowbreak B_{\min}^{m,\mathrm{noise}}(V,\bar{V}_c)\le \allowbreak B_{\min}^{m,\mathrm{stab}}(V,\bar{V}_c,\ell_{\mathrm{fp}})$ whenever nonempty. Along any policy-consistent local equilibrium linearization $(J_{\mathrm{plant}}^m(\mathbf{p}_{\mathrm{rev}}),\mathbf{g}^m(\mathbf{p}_{\mathrm{rev}}),\boldsymbol{\ell}^{m\top}(\mathbf{p}_{\mathrm{rev}}))$ satisfying $\Delta(\mathbf{p}_{\mathrm{rev}})F_{w0}=C_{\mathrm{eff}}$,
+    \begin{equation}
+    \begin{aligned}
+    B_{\min}^{m,\mathrm{noise}}(V,\bar{V}_c) &= \inf_{\substack{\mathbf{p}_{\mathrm{rev}}\in\mathcal{F}_{\mathrm{gov}}^m \\ \rho(\mathbf{\Phi}_{\mathrm{sh}}^m(\mathbf{p}_{\mathrm{rev}}))<1}} K_m(\mathbf{p}_{\mathrm{rev}})\max\!\left(\frac{1}{V},\frac{H_\theta^m(\mathbf{p}_{\mathrm{rev}})}{\bar{V}_c}\right), \\
+    B_{\min}^{m,\mathrm{stab}}(V,\bar{V}_c,\ell_{\mathrm{fp}}) &= \inf_{\substack{\mathbf{p}_{\mathrm{rev}}\in\mathcal{F}_{\mathrm{gov}}^m \\ \rho(\mathbf{\Phi}_{\mathrm{sh}}^m(\mathbf{p}_{\mathrm{rev}}))<1,\, V_{\mathrm{allow}}^m>0}} \frac{K_m(\mathbf{p}_{\mathrm{rev}})}{V_{\mathrm{allow}}^m(\mathbf{p}_{\mathrm{rev}})}.
+    \end{aligned}
+    \label{eq:coupled_budgets}
+    \end{equation}
+    \item \textbf{Frozen local dynamics and \textsc{R-Truth} positive-review floor:} Under frozen local dynamics ($\rho(\mathbf{\Phi}_{\mathrm{sh}})<1$ and fixed $H_\theta^m\equiv H_\theta$), $B_{\min}^{m,\mathrm{noise}}$ separates into $K_{\mathrm{gov}}^m/V_{\mathrm{eff}}(\theta)$ with $V_{\mathrm{eff}}(\theta)\equiv\min(V,\bar{V}_c/H_\theta)$, and $V_{\mathrm{allow}}^m$ depends solely on $p_1$. For \textsc{R-Truth} with $q_0>0$, set $\widetilde{V}_c \equiv \min(H_\theta V,\,\bar{V}_c)$ and $\widetilde{p}_{1,w}\equiv 1-\ell_{\mathrm{fp}}/[q_0(F^2+k_w^2\widetilde{V}_c)]$. Whenever $\widetilde{p}_{1,w}\in(p_{1,\mathrm{dp}},1)$, let $p_{1,\min}\equiv\max(0,\,p_{1,\mathrm{dp}},\,1-\ell_{\mathrm{fp}}/(q_0 F^2))$; under the one-sided marginal cost--risk condition
+    \begin{equation}
+    \frac{\omega_1}{c_b + \omega_1 p_{1,\min}} \le \frac{F^2}{k_w^2 \widetilde{V}_c},
+    \label{eq:th6_sufficient}
+    \end{equation}
+    relaxing the false-penalty ceiling strictly outweighs added verification cost across $(p_{1,\min},\widetilde{p}_{1,w})$, so optimal \textsc{R-Truth} policies satisfy $p_1^*\ge \max(p_{1,\mathrm{dp}},\widetilde{p}_{1,w})$.
+    \item \textbf{Non-monotonic technology switching:} Because $V_{\mathrm{eff}}(\theta)$, $V_{\mathrm{allow}}^{\mathrm{S}}(0)$, and $V_{\mathrm{allow}}^{\mathrm{T}}(p_1)$ enter $B_{\min}^{\mathrm{S}}$ and $B_{\min}^{\mathrm{T}}$ asymmetrically across attack-shifted ROC curves, nested feasibility within each technology does not preserve a single ordering of the \textsc{R-Signal}--\textsc{R-Truth} switching threshold. Switching boundaries can shift earlier under control constraints, separate at the due-process cutoff, or reverse twice along the same ROC family (proof in \ref{app:proofs}).
+\end{enumerate}
+\end{theorem}
+\begin{remark}[Degenerate welfare-cap limits]
+When $q_0=0$ ($\beta_w=0$ or $u=1$), the welfare cap in Part~2 is inactive and $\widetilde{p}_{1,w}$ is omitted; when $k_w=0$, $\widetilde{p}_{1,w}=1-\ell_{\mathrm{fp}}/(q_0 F^2)$; at $p_1=1$, expected false-penalty flow is identically zero ($\le\ell_{\mathrm{fp}}$); and when $\widetilde{p}_{1,w}\le p_{1,\mathrm{dp}}$, precision and control constraints govern $p_1^*$ throughout $[p_{1,\mathrm{dp}},1]$.
+\end{remark}
+
+The Lyapunov transmission factor $H_\theta$ bridges fixed-state budgeting (Theorem~\ref{thm:minimal_budget}) and closed-loop stability. Even when \textsc{R-Signal} satisfies static deterrence and precision targets, the extra sampling needed to keep feedback fluctuations inside due-process welfare caps can hand cost leadership to \textsc{R-Truth}. Table~\ref{tab:switching-summary} and Fig.~\ref{fig:fig5}c summarize the resulting switching patterns across cost ratios $c_{\mathrm{truth}}/c_{\mathrm{sig}}\in\{1,2,3\}$ under the frozen local-dynamics calibration ($u=0.75, h_w=0.80, c_b=0.11, H_\theta=0.125$, where $H_\theta V>\bar{V}_c=0.001$ makes the control cap bind; institutional costs appear in Table~\ref{tab:parameters}). At the baseline ratio $c_{\mathrm{truth}}/c_{\mathrm{sig}}=2$, adding stability and welfare bounds pulls the crossover roughly $7$--$9$ percentage points earlier and creates sharp cross-tier reversals: on FFT at $\gamma_{\mathrm{rem}}=0.365$, \textsc{R-Signal} is cheaper under static governance ($4.14$ vs.\ $4.69$) yet twice as costly under the stability cap ($35.11$ vs.\ $17.53$). Similarly, at $\gamma_{\mathrm{rem}}=0.445$, a budget of $17.73$ meets \textsc{R-Signal} static governance and precision ($0.0081<0.03$) yet misses its stable-control floor ($17.94$), whereas \textsc{R-Truth} clears every constraint at $17.52$ (six-decimal crossings and the $H_\theta V<\bar{V}_c$ check appear in Supplementary Material Section~S2).
+
+\begin{table}[!htbp]
+\centering
+\caption{Conditional \textsc{R-Signal}--\textsc{R-Truth} switching attack shares $\gamma_{\mathrm{rem}}$ and severe-attack budgets under the reference empirical calibration ($V=0.03,\ell_{\mathrm{fp}}=0.0486,k_w=4,F=3$).}
+\label{tab:switching-summary}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llp{0.23\linewidth}p{0.27\linewidth}@{}}
+\toprule
+Cost ratio & Regime / metric & Threshold $\gamma_{\mathrm{rem}}$ or budget & Pattern \\
+\midrule
+$c_{\mathrm{truth}}/c_{\mathrm{sig}}=2$ & Precision \& static gov.\ $\gamma_{\mathrm{rem}}$ & KGW/FFT/CNN: $0.536$ / $0.433$ / $0.430$ & Coincident baseline crossover \\
+$c_{\mathrm{truth}}/c_{\mathrm{sig}}=2$ & Stable welfare $\gamma_{\mathrm{rem}}$ & KGW/FFT/CNN: $0.450$ / $0.365$ / $0.362$ & Earlier switch under control cap \\
+$c_{\mathrm{truth}}/c_{\mathrm{sig}}=3$ & FFT separated frontiers & Stab.\ $0.365$; DP $0.456$; Stat.\ $0.581$ & Three tiers separate cleanly \\
+$c_{\mathrm{truth}}/c_{\mathrm{sig}}=1$ & Equal-cost double switching & FFT: $0.0039$ and $0.0588$ & \textsc{R-Truth} $\to$ \textsc{R-Signal} $\to$ \textsc{R-Truth} \\
+$c_{\mathrm{truth}}/c_{\mathrm{sig}}=2$, $\gamma_{\mathrm{rem}}=0.99$ & \textsc{R-Truth} budget (FFT/CNN) & $2.99$ / $2.88$ & \textsc{R-Signal} infeasible ($p_{\mathrm{inc}}>1$); \textsc{R-Truth} feasible \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.92\linewidth]{fig_t2_5_minimal_resource_and_unified_switch.pdf}
+    \caption{Minimal information resource decomposition, KKT shadow pricing, nested technology switching, and pathwise welfare decomposition. (a) \textsc{R-Signal} complete-square decomposition vs.\ HT+RG saturation. (b) Co-active incentive and due-process shadow prices under \textsc{R-Truth}. (c) Three nested switching frontiers across KGW, FFT, and CNN under the reference empirical calibration. (d) Exact pathwise decomposition of the four MSE--welfare divergence comparisons.}
+    \label{fig:fig5}
+\end{figure}
+
+\subsection{Filter--Control Coupling: 3D Core Damping vs.\ 4D Endogenous Instability}
+\label{sec:filter_hopf}
+Section~\ref{sec:switching} priced steady-state noise amplification across stable filters. We now ask when the filter time constant $\tau_f$ itself destabilizes the closed loop at zero physical delay ($\tau_{\mathrm{phys}}=0$).
+
+Regulators routinely smooth noisy audit estimates through a first-order filter with deterministic mean-field readout $\bar{u}^{(\lambda)}(\mathbf{s})=(1-\lambda)u+\lambda p_R(\mathbf{s})$, namely $\tau_f \dot{\delta}_{\hat{u}} = (\bar{u}^{(\lambda)}(\mathbf{s})-\hat{u}^*) - \delta_{\hat{u}}$ in mean-centered coordinates $\delta_{\hat{u}}\equiv\hat{u}-\hat{u}^*$. Re-anchoring dynamic penalties as $F_w = F_{w0} + k_w(\hat{u}-\hat{u}^*)$ around $\hat{u}^*=(1-\lambda)u^*+\lambda p_R^*$ preserves the target equilibrium $(\mathbf{s}^*, \delta_{\hat{u}}^*=0)$ across all $(\lambda,\tau_f)$. Writing $J_{\mathrm{plant}}$ for the fixed-filter plant Jacobian, $\mathbf{g}$ for penalty injection, and $\boldsymbol{\ell}^\top = (1-\lambda)\nabla u^\top + \lambda\nabla p_R^\top$ for the filtered readout gradient, block determinant expansion gives the universal characteristic polynomial
+\begin{equation}
+P(s) = (s + \tau_f^{-1})\det(sI - J_{\mathrm{plant}}) - \tau_f^{-1}\boldsymbol{\ell}^\top \mathrm{adj}(sI - J_{\mathrm{plant}})\,\mathbf{g}.
+\label{eq:aug_charpoly}
+\end{equation}
+To separate honest-core damping from collusive phase shifts, recall $B_s\equiv s^*(1-s^*)$ and write $\kappa_{wx}\equiv -\partial\Delta U_w/\partial x_w>0$ and $\kappa_{xw}\equiv \partial\Delta U_{x_w}/\partial w>0$ for the honest regulator--platform coupling slopes, giving $A_w=B_w\kappa_{wx}>0$ and $B_w'=B_x\kappa_{xw}>0$. On the $(x_w,z,\delta_{\hat{u}})$ shrinkage slice with $0<h_w<\eta_w\le 1$, $z^*=1-h_w/\eta_w\in(0,1)$, and $v_z=(1-x_w^*)\alpha_w\eta_w>0$, define $G_x=x_w^*(1-x_w^*)\Delta k_w$, $J_{12}=x_w^*(1-x_w^*)F_{w0}\alpha_w\eta_w(1-\xi)$, $J_{21}=z^*(1-z^*)\kappa_{zx}$ (with auditor slope $\kappa_{zx}\equiv \partial\Delta U_z/\partial x_w$), $\psi_x = -(1-\lambda)+\lambda v_x$, and $\psi_z=\lambda v_z$. Theorem~\ref{thm:filter_hopf} shows that unbiased filtering is unconditionally damped on a revenue-decoupled 3D core face, yet both report shrinkage and 4D regulator revenue coupling convert filter memory into oscillatory or long-memory instability.
+
+\begin{theorem}[3D Honest-Core Filter Damping vs.\ 4D Endogenous Phase-Shift Instability]
+\label{thm:filter_hopf}
+Consider first-order mean-field deviation filtering $\tau_f\dot{\delta}_{\hat{u}}=(\bar{u}^{(\lambda)}(\mathbf{s})-\hat{u}^*)-\delta_{\hat{u}}$ with $\bar{u}^{(\lambda)}(\mathbf{s})=(1-\lambda)u+\lambda p_R(\mathbf{s})$ at zero physical delay ($\tau_{\mathrm{phys}}=0$):
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+    \item \textbf{Unconditional 3D core damping under revenue decoupling:} Consider the honest regulator--platform core face $(w,x_w,\delta_{\hat{u}})$ under unbiased filtering ($\lambda=0$), with positive coupling coefficients $A_w=B_w\kappa_{wx}>0$, $B_w'=B_x\kappa_{xw}>0$, and $G_x=B_x\Delta k_w>0$. If regulator payoffs are decoupled from dynamic fine variations so that $G_w \equiv k_w B_w \partial\Delta U_w/\partial F_w = 0$ (for example, $\nu_w=0$ or fixed-benchmark fine evaluation), Eq.~\eqref{eq:aug_charpoly} reduces to $P_3(s)=s^3 + \tau_f^{-1}s^2 + (A_w B_w'+G_x/\tau_f)s + A_w B_w'/\tau_f$, whose Routh--Hurwitz margin satisfies $H_2 \equiv c_1 c_2 - c_3 = G_x/\tau_f^2 > 0$ for all $\tau_f>0$ and $k_w>0$. When dynamic fines enter regulator payoffs directly ($G_w>0$), $P_3(s)$ gains $+B_w' G_w/\tau_f$ and $H_2=(G_x-\tau_f B_w' G_w)/\tau_f^2$, creating a finite ceiling $\tau_f < G_x/(B_w' G_w)$.
+    \item \textbf{2D/3D shrinkage re-entry and supercritical Hopf:} Along an unsaturated smooth fine branch ($F_{\min}<F_{w0}<F_{\max}$) of the $(x_w,z,\delta_{\hat{u}})$ slice with $\Delta>0$, $k_w>0$, and report-gradient reversal ($v_x>0$), unfiltered report mixing destabilizes above $\lambda_{\mathrm{crit}}=1/[1+h_w\alpha_w-(\alpha_w-\beta_w)]$. Below $\lambda_{\mathrm{crit}}$ (where $\psi_x<0$), whenever $J_{21}<0$ and $-J_{12}J_{21}+G_x|\psi_x|/\tau_{\mathrm{crit}}>0$ hold with nonzero transversality and negative first Lyapunov coefficient, increasing filter memory $\tau_f$ triggers a supercritical Hopf bifurcation at $\tau_{\mathrm{crit}}=\psi_x/(J_{21}\psi_z)=|\psi_x|/(|J_{21}|\psi_z)>0$ for $\lambda\in(0,\lambda_{\mathrm{crit}})$.
+    \item \textbf{Endogenous 4D regulator--auditor phase shift and spectral crossing:} On the full 4D interior equilibrium $(w^*,x_w^*,z^*,\delta_{\hat{u}}^*)$ of Eq.~\eqref{eq:three_party_diffs} with characteristic polynomial $P_4(s)=s^4+c_1 s^3+c_2 s^2+c_3 s+c_4$, oscillatory Hopf boundaries satisfy $H_3=c_3(c_1 c_2-c_3)-c_1^2 c_4=0$ with $c_1,c_3,c_4,H_2>0$ and $\Re[-P_{\tau_f}/P_s]\neq 0$, factoring critically as $P_4(s)=(s^2+\omega_c^2)(s^2+c_1 s+c_4/\omega_c^2)$ where $\omega_c^2=c_3/c_1$. Moreover, endogenous regulator coupling ($\nu_w>0\implies G_w>0$) permits right-half-plane crossings even under unbiased filtering ($\lambda=0$; proof in \ref{app:proofs}).
+\end{enumerate}
+\end{theorem}
+
+Numerically, on the unit-ceiling $(x_w,z,\delta_{\hat{u}})$ slice ($\eta_w=1$), unfiltered report mixing destabilizes near $\lambda_{\mathrm{crit}}\approx 0.72\text{--}0.73$ across KGW, FFT, and CNN, and subcritical shrinkage ($\lambda=0.96\lambda_{\mathrm{crit}}, k_w=4$) triggers supercritical Hopf cycles around $\tau_{\mathrm{crit}}\approx 11.6\text{--}11.7$. Endogenous 4D coupling roughly halves that margin: at the calibrated 4D equilibrium $(0.973,0.543,0.387)$ ($\eta_w=0.930, \nu_w=0.516, \lambda=0.752$), the first Hopf crossing drops to $\tau_{\mathrm{crit}}^{(4\mathrm{D})}\approx 1.05$ at $k_w=4$ ($0.79$--$1.42$ for $k_w\in[2,8]$) versus $2.01$ on $w=1$ (Fig.~\ref{fig:fig6}a,c,d). Even under unbiased filtering ($\lambda=0$), a $61\times 121$ scan ($\tau_f\in[0.05,1800]$) stays $100\%$ stable on the decoupled $w=1$ slice ($G_w=0$) yet turns linearly unstable on $21.9\%$ of the 4D grid once $\tau_f\ge 168.4$ (Fig.~\ref{fig:fig6}b). Paired double-precision logit-SDE impulse runs ($\Delta t=0.00625$, $\pm 0.04$ logit impulses) confirm these thresholds dynamically: late-time compliance half-difference RMS stays below $2.6\times 10^{-5}$ in near-critical unbiased runs but jumps nearly $60$-fold under shrinkage ($0.0019\to 0.110$ from $0.25$ to $3\,\tau_{\mathrm{crit}}^{(4\mathrm{D})}$; Fig.~\ref{fig:fig6}d), while sample-and-hold discretization ($\Delta_{\mathrm{audit}}=0.10$) shifts the crossing by $<0.08\%$ ($\tau_{\mathrm{crit}}^{\mathrm{sampled}}\approx 1.045$ vs.\ $1.046$, full grid counts in Supplementary Material Section~S2).
+
+The underlying control mechanism is phase lag at zero physical delay: first-order smoothing delays penalty adjustments behind compliance shifts, so report shrinkage ($\lambda>0$) re-injects positive-feedback oscillations while endogenous regulator revenue coupling ($\nu_w>0$) turns slow filter memory into long-horizon drift even when estimates are unbiased.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.92\linewidth]{fig_t2_3_filter_phase_shift_hopf.pdf}
+    \caption{Zero-physical-delay filter--control stability in 4D endogenous vs.\ $w=1$ dynamics. (a) First 4D spectral crossing across $\tau_f/\tau_{\mathrm{crit}}$ under shrinkage ($\lambda=0.7525$). (b) Unbiased ($\lambda=0$) long-memory linear instability in endogenous 4D vs.\ $0/7{,}381$ instability on $w=1$; the ``Stress calibration'' curve tracks the high-suppression equilibrium $(w^*,x_w^*,z^*)=(0.368,0.206,0.438)$ ($\eta_w=0.956$, $\nu_w=1.885$), which is unstable across all $7{,}381$ grid points. (c) Paired logit-impulse trajectories. (d) Late-time RMS confirming sharp stabilization vs.\ oscillatory amplification.}
+    \label{fig:fig6}
+\end{figure}
+
+\section{Empirical Text and Natural-Image Watermark Evaluation and Stochastic Governance Experiments}
+\label{sec:empirical}
+
+Sections~\ref{sec:resources}--\ref{sec:switching_control} characterized technology switching and filter--control instabilities analytically under stylized ROC curves. We now ground the framework in continuous detector score distributions from laboratory text and natural-image stress tests and evaluate its closed-loop predictions via paired double-precision GPU stochastic differential equations. Before presenting the results, we separate our empirical evidence into three distinct tiers: (i) \emph{laboratory detector stress tests under attack} on a small open-weights language model and natural photographs; (ii) \emph{calibrated statistical and closed-loop SDE simulations} parameterized from those empirical ROC curves; and (iii) \emph{real-world regulatory deployment validation}, which lies beyond current field data and remains an open empirical frontier.
+
+\subsection{Empirical Watermark Score Distributions and Cluster-Bootstrap Inference}
+To avoid parametric Gaussian tail approximations, we evaluate continuous detector scores across $40{,}992$ repeated item-level evaluations derived from $1{,}916$ independent base media units (Table~\ref{tab:v2-watermarks}, Fig.~\ref{fig:fig7}; full hyperparameters in Supplementary Material Section~S5):
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item \textbf{LLM text watermarking (KGW):} Using \texttt{Qwen2.5-0.5B-Instruct} (FP16), we score $416$ unmarked/watermarked $128$-token pairs \cite{kirchenbauer2023watermark} across six conditions (clean, $20\%/35\%$ deletion, $20\%/35\%$ substitution, and neural paraphrasing \cite{krishna2023paraphrasing}, F1~$=0.48$), yielding $4{,}992$ repeated scores. This provides a tractable laboratory stress test rather than a survey of frontier commercial LLMs.
+    \item \textbf{Natural-image watermarking (FFT and CNN):} On $1{,}500$ held-out \texttt{Flowers102} test photographs \cite{nilsback2008flowers} (disjoint from $3{,}000$ training images), we evaluate an FFT spectral watermark \cite{wen2023treering} (mean PSNR $33.2\text{ dB}$) and a residual CNN watermark \cite{zhu2018hidden} (mean PSNR $33.1\text{ dB}$) across clean, JPEG~$70/50$, $75\%$ crop-resize, blur+noise, and composite ($85\%$ crop + JPEG~$65$) attacks ($36{,}000$ repeated scores). Because \texttt{Flowers102} consists of natural photographs rather than production diffusion outputs, these results benchmark post-processing degradation rather than commercial AIGC pipelines directly.
+\end{itemize}
+
+Because repeated attack transforms and paired FFT/CNN evaluations on the same base unit induce within-item dependence, Table~\ref{tab:v2-watermarks} reports full-sample point estimates alongside $95\%$ cluster-bootstrap confidence intervals ($B=2{,}000$ resamples by base prompt or image \cite{field2007cluster}; full paired contrasts in Supplementary Material Section~S4). Three headline empirical patterns stand out in Table~\ref{tab:v2-watermarks}. First, all three detectors separate clean content cleanly ($\mathrm{AUC}=1.00$), yet semantic paraphrasing drops KGW recall at $\le 1\%$ FPR by $79.09$~pp down to $20.91\%$ ($[13.94\%, 36.06\%]$). Second, spatial cropping severely degrades both image detectors: $75\%$ cropping collapses FFT and CNN matched-negative AUCs to $0.5021$ and $0.4140$, and under composite attacks both fall below $1.5\%$ TPR at $\le 1\%$ FPR ($1.33\%$ vs.\ $1.40\%$, statistically indistinguishable). Third, scoring attacked CNN positives against \emph{clean} negatives inflates AUC from $0.494$ to $0.586$, confirming that clean-negative benchmarks understate score-distribution drift.
+
+Table~\ref{tab:v2-watermarks} reports matched-negative diagnostics to isolate this shift; in our governance mappings (Eq.~\eqref{eq:roc_mapping}), $\alpha_w$ is anchored on clean unwatermarked negatives while $\gamma_{\mathrm{rem}}$ scales attacked positives ($\beta_w$), with attacked-negative sensitivity tracked as an auxiliary check.
+
+\input{../outputs/tables/table2_empirical_watermarks_v22.tex}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.92\linewidth]{fig4_empirical_watermark_scores_roc.pdf}
+    \caption{Empirical continuous detector score distributions ($40{,}992$ repeated scores across $1{,}916$ base items) and ROC curves. (a)--(b) KGW text CDFs and ROCs under paraphrasing. (c)--(f) Image-FFT and Image-CNN CDFs and ROCs under composite attacks, contrasting fixed-$1\%$ FPR, mixed Youden, and welfare-optimal thresholds.}
+    \label{fig:fig7}
+\end{figure}
+
+\subsection{Equal-Budget Closed-Loop Benchmark and Estimation--Welfare Separation}
+\label{sec:closedloop_benchmark}
+To test whether lower estimation MSE translates into higher closed-loop welfare, we benchmark nine estimators and controllers at equal expected discounted review cost (matched within $0.0625\%$ on empirical ROC cells and $0.0784\%$ overall via pilot bisection). The design spans $12$ empirical ROC cells---combining KGW paraphrase, FFT composite, and CNN composite under moderate or severe attacks with fixed or evolving auditor honesty (fixing $\xi=0.2645$ on moderate KGW so WOR matches expected cost)---alongside three high-variance baseline calibrations (adding Raw Report and Oracle Truth references) and one indifference check, evaluated over $5{,}000$ common-random-number (CRN) paths per cell across three step sizes down to $\Delta t=0.00625$, with $\sigma_x=0.08$, $\sigma_z\in\{0,0.10\}$, and $\tau_{\mathrm{ema}}=0.40$ (Fig.~\ref{fig:fig8}; full convergence and solver diagnostics appear in Supplementary Material Sections~S2--S3). All reported SDE intervals below are \emph{conditional Monte Carlo $95\%$ confidence intervals}, capturing finite-audit and diffusion randomness conditional on the empirical ROC operating points and pilot-calibrated policies rather than end-to-end ROC estimation uncertainty.
+
+Three implementation rules keep the comparison exact across estimators:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item \textbf{Logit-SDE integration:} In logit coordinates $Y_i=\ln[X_i/(1-X_i)]$, fixed-honesty runs hold $z(t)\equiv z_0$ constant, whereas evolving-honesty runs ($\sigma_z=0.10$) integrate both $x_w$ and $z$ via the double-precision (\texttt{float64}) It\^o SDE $dY_i = [\Delta U_i + \sigma_i^2(X_i-1/2)]\,dt + \sigma_i\,dW_i$.
+    \item \textbf{Controls and fine bounds:} Sample-and-hold updates occur every $\Delta_{\mathrm{audit}}=0.10$ ($N=32$) using clipped estimates $\hat{u}_{\mathrm{ctrl}}=\mathrm{clip}(\text{signal},0,1)$ and EMA-driven adaptive review $p_{\mathrm{rev},t}=\mathrm{clip}\big(c_{\mathrm{adapt}}\sqrt{0.05+\hat{\theta}_{\mathrm{sup},t}(1-\hat{\theta}_{\mathrm{sup},t})},10^{-4},1\big)$, where the baseline scaling parameter $c_{\mathrm{adapt}}$ is pilot-calibrated to match HT+RG review expenditure. Fines obey $F_w\in[0,\min(F_{\max},\bar{L}_{\mathrm{fp}}/\beta_w)]$ on the $12$ empirical cells (binding at $4.983<6$ under severe FFT), and $F_w\in[0,6]$ with $w=0.9,x_w^{\mathrm{ref}}=0.60,\mu_{\mathrm{fp}}=0.65,T=16$ on the three high-variance baseline cells.
+    \item \textbf{WOR batch accounting:} Under WOR stratification ($m(L)=\max(1,\lceil p_t L\rceil)$ for $L>0$, $m(0)=0$), both deterrence in $\Delta$ and review expenditure use the realized batch fraction $m(L)/L$. When $L=0$, zero items are reviewed ($m(0)/N=0$) and the deterrence weight falls back to nominal $p_t$, with randomized mixing of $p_t$ matching HT+RG expected discounted review cost.
+\end{itemize}
+
+Instantaneous social loss equals $2.6 u + C_w x_w + \mu_{\mathrm{fp}}\beta_{\mathrm{eff}}x_w F_w^2/8 + C_g + S_a(1-h_w)$ plus expected event-scaled review cost, where $\beta_{\mathrm{eff}}(t)=\beta_w e(1-p_1)$ under \textsc{R-Truth} and $\beta_w e$ otherwise. Defining the false-penalty weight measure $d\nu = e^{-rt}\mu_{\mathrm{fp}}\beta_{\mathrm{eff}}(t)x_w(t)\,dt/8$, total mass $W_\nu = \int_0^T d\nu$, and normalized probability measure $d\bar{\nu}=d\nu/W_\nu$ ($W_\nu>0$), discounted false-penalty deadweight decomposes as
+\begin{equation}
+\int_0^T F_w(t)^2\,d\nu = W_\nu\big[(\mathbb{E}_{\bar{\nu}}F_w)^2 + \mathrm{Var}_{\bar{\nu}}(F_w)\big],
+\label{eq:fp_normalized_decomp}
+\end{equation}
+where only the variance term $W_\nu\mathrm{Var}_{\bar{\nu}}(F_w)$ reduces to $W_\nu k_w^2\mathrm{Var}_{\bar{\nu}}(\hat{u}_{\mathrm{ctrl}})$ on unsaturated segments (and the integral vanishes when $W_\nu=0$). Exact pathwise replay confirms Eq.~\eqref{eq:fp_normalized_decomp} to machine precision (Supplementary Material Section~S2). Proposition~\ref{prop:mse_welfare_sep} formalizes the resulting MSE--welfare separation under our normalized social-loss functional and proportional feedback rule, and sensitivity checks confirm both its persistence across moderate parameters and its boundary reversals.
+
+\begin{proposition}[Conditional Separation of Estimation-Error Optimality and Closed-Loop Welfare Optimality]
+\label{prop:mse_welfare_sep}
+Under the baseline normalized welfare specification ($\lambda_w=2.6$, $\mu_{\mathrm{fp}}=0.48$ on empirical cells and $0.65$ on baseline calibrations, $r=0.06$, quadratic false-penalty cost $F_w^2/8$) and proportional fine feedback along the finest-step trajectories ($\Delta t=0.00625$; Fig.~\ref{fig:fig5}d, Fig.~\ref{fig:fig8}, and Supplementary Material Section~S3):
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+    \item \textbf{Lower control MSE does not imply higher welfare:} Under severe FFT and CNN attacks with fixed honesty, Empirical Bayes shrinkage cuts control-estimate MSE relative to HT+RG ($0.152\to 0.092$ and $0.080\to 0.076$) yet \emph{lowers} discounted welfare by $-0.22$ and $-0.90$ units; evolving honesty yields nearly identical drops of $-0.20$ and $-0.89$ (five-decimal conditional CIs appear in Supplementary Material Section~S3). Pathwise decomposition traces these losses to early deterrence shortfalls ($t<2$ discounted infringement harm rises by $+0.023$ and $+0.162$, expanding to $-0.35$ and $-1.21$ in cumulative infringement welfare over $[0,T]$ and outweighing false-penalty savings of $+0.11$ and $+0.23$). Likewise, under severe FFT attacks, adaptive Kalman cuts control MSE relative to fixed EMA ($0.025$ vs.\ $0.040$) yet loses $-0.022$ in welfare due to early response lag and terminal fine overshoot.
+    \item \textbf{Adaptive review ($\xi_t$) vs.\ non-monotone \textsc{R-Truth} ranking:} State-dependent adaptive review outperforms constant-budget HT+RG across all $12$ empirical ROC cells and all three step sizes (finest-step gains $+0.17$ to $+0.57$), although a $-0.057$ counterexample arises in the moderate high-variance baseline calibration. At double verification cost ($c_{\mathrm{truth}}/c_{\mathrm{sig}}=2$), \textsc{R-Truth} Neyman review strongly beats HT+RG under severe FFT ($+4.65$) and CNN ($+3.32$) attacks while trailing under severe KGW ($-0.30$).
+\end{enumerate}
+\end{proposition}
+To test whether this separation depends on our baseline normalization, we replayed the finest-step GPU trajectories across $13$ social-loss variants spanning $\lambda_w\in[0.65,5.20]$, $\mu_{\mathrm{fp}}\in[0.5\times,4.0\times]$, $r\in[0.01,0.30]$, and linear, quadratic, cubic, and piecewise asymmetric penalty costs (Supplementary Material Section~S4). Across all $13$ specifications, state-adaptive review preserves $12/12$ empirical ROC wins (all lower $95\%$ conditional CIs $>0$), and adaptive Kalman continues to trail fixed EMA on severe FFT ($-0.007$ to $-0.089$, while outperforming EMA on moderate and KGW/CNN cells in Section~S3). Empirical Bayes shrinkage remains welfare-inferior across all moderate-to-high infringement weights ($\lambda_w\ge 1.30$), $\mu_{\mathrm{fp}}\le 2.0\times$, all discount rates, and all four cost shapes, reversing only under extreme preference weights ($\lambda_w=0.65$: $+0.045$ on severe FFT and $+0.010$ on severe CNN; $\mu_{\mathrm{fp}}=4.0\times$: $+0.108$ on severe FFT). Thus, Proposition~\ref{prop:mse_welfare_sep} establishes a mechanism- and preference-contingent separation rather than an unconditional law (note also that Section~\ref{sec:closedloop_benchmark} re-optimizes thresholds per attack level, whereas Theorem~\ref{thm:nested_switching} holds thresholds fixed across $\gamma_{\mathrm{rem}}$).
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.92\linewidth]{fig_t2_4_empirical_closedloop_benchmark.pdf}
+    \caption{Equal-budget empirical closed-loop benchmark ($\Delta t=0.00625$, $5{,}000$ CRN paths per cell). (a) Control-estimate MSE across HT+RG, EMA, Kalman, and Empirical Bayes shrinkage. (b) Paired welfare difference $J-J_{\mathrm{HT+RG}}$ with conditional $95\%$ Monte Carlo CIs confirming MSE--welfare separation. (c) Welfare gains of equal-budget adaptive review across all $12$ empirical ROC cells. (d) Matched expected discounted review-cost balance ($\le 0.0625\%$ tolerance).}
+    \label{fig:fig8}
+\end{figure}
+
+\subsection{Empirical ROC Joint Regulatory Instrument Optimization}
+\label{sec:joint_roc}
+While Section~\ref{sec:closedloop_benchmark} held detector thresholds fixed per attack level, we now optimize $\tau_{\mathrm{det}}$ jointly with $(\xi,F_{w0},k_w)$ along the empirical ROC frontier. Mapping undominated empirical ROC thresholds via Eq.~\eqref{eq:roc_mapping} into Theorems~\ref{thm:e2_frontier}--\ref{thm:t1_wedge} confirms that all $15$ non-clean detector--attack pairs admit statically feasible thresholds that still destabilize 2D report feedback at zero delay (e.g., KGW Delete~$35\%$ at $h_w=0.99,\xi=0.75$ yields abscissa $+0.120$ vs.\ $-8.8\times 10^{-4}$ under verified-state feedback; Fig.~\ref{fig:fig9}a--b).
+
+Jointly optimizing $(\tau_{\mathrm{det}},\xi,F_{w0},k_w)$ over the empirical ROC frontier markedly outperforms fixed-$1\%$ FPR \cite{dathathri2024synthid} and Youden \cite{fawcett2006roc} rules (Table~\ref{tab:v2-joint}, Fig.~\ref{fig:fig9}c--d). Because threshold selection and evaluation share the same $416$-prompt and $1{,}500$-image score arrays, these improvements represent \emph{in-sample empirical-ROC calibrated policy gains} rather than out-of-sample field validation. On the $w=1$ slice of Table~\ref{tab:v2-joint}, the program enforces statutory fine caps, the total monitoring budget $C_g+c_\xi\xi+S_a(1-h_w)\le B_{\max}=0.40$ ($\xi\le 0.90625$ at $h_w=0.80$), due-process ceiling $\max_{x_w}\beta_w F_w\le 1.35$, $\xi\in[\xi_{\min}^{\mathrm{pos}},1]$, and local stability margins ($\alpha(J(\theta))\le -\epsilon_{\mathrm{stab}}$ or $\tau_{\mathrm{obs}}\le(1-\rho_{\mathrm{margin}})\tau_c$).
+
+Under finite-audit noise ($N=32$, $810{,}000$ CRN paths across $6$ KGW/CNN cells, $3$ step sizes, $3$ threshold policies, and $3$ controllers), finest-step ($\Delta t=0.00625$) HT+RG joint design lifts welfare over fixed-$1\%$ FPR by $+4.52$ (conditional $95\%$ CI $[4.47, 4.57]$) on severe paraphrased KGW and $+7.25$ ($[7.19, 7.31]$) on severe composite CNN, and exceeds mixed Youden by $+0.80$ and $+3.88$. All $36$ finest-step paired comparisons are strictly positive (minimum lower conditional $95\%$ CI bound $+0.1151$; full $36$-row breakdown in Supplementary Material Section~S3). Note that Table~\ref{tab:v2-joint} charges nominal flow review cost $c_\xi\xi$ (creating an accounting offset relative to event-scaled costs in Section~S3), and adding the strict $V\le 0.07$ variance cap disqualifies all severe-composite image thresholds and clean Youden on paraphrased KGW, leaving $323$ admissible social thresholds. Extended nonlinear diagnostics---including fractional-delay subcritical Hopf jumps \cite{kuang1993delay}, bimodal welfare, 6D linkage deviations, and multi-scramble Sobol rankings \cite{sobol2001global,jansen1999analysis,saltelli2010variance}---appear in Supplementary Material Sections~S1--S2.
+
+\input{../outputs/tables/table6_joint_mechanism_comparison_v22.tex}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.92\linewidth]{fig5_empirical_mechanism_bridge.pdf}
+    \caption{Empirical ROC bridge to incentive feasibility, dynamic stability, and noisy closed-loop welfare. (a) Maximum incentive-feasible attack share at $\xi=0.5$. (b) Spectral-abscissa jump across all $15$ non-clean detector--attack pairs. (c) Expected-flow in-sample welfare gains under joint regulatory design. (d) Paired noisy finite-audit gains ($N=32$, conditional $95\%$ Monte Carlo CIs) across HT+RG, EMA, and report controllers.}
+    \label{fig:fig9}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Implications for Governance Design}
+
+\paragraph{Budget for Statistical Precision, Not Static Deterrence Alone}
+Sizing audit review rates solely for static deterrence ($\xi_{\mathrm{inc}}$) leaves dynamic penalties exposed to $O(1/\xi)$ noise whenever auditors collude, nearly doubling the required review floor in high-variance regimes ($33\%\to 62\%$). Agencies should replace naive inverse-probability weighting with conditional two-phase estimation (eliminating the $p_{\mathrm{sup}}^2$ variance penalty without extra audits) while maintaining non-trivial finite-sample review floors rather than relying on boundary-degenerate CRLB limits.
+
+\paragraph{Upgrade to Ground-Truth Verification When Constraints Bind}
+Signal-only audits can appear cheaper statically yet become dominated once closed-loop stability and due-process caps bind, pulling the \textsc{R-Signal}--\textsc{R-Truth} crossover forward by $7$--$9$~pp of attack intensity at $c_{\mathrm{truth}}/c_{\mathrm{sig}}=2$ (Table~\ref{tab:switching-summary}). Because reviewing flagged positives ($p_1>0$) directly caps false-penalty deadweight, regulators should evaluate local verification costs and detector ROC curves jointly before locking into signal-only protocols.
+
+\paragraph{Treat Filter Memory and Shrinkage as Control Risks}
+Temporal smoothing and shrinkage should be tuned as closed-loop control parameters rather than standalone statistical denoisers. When damped penalty responses blunt early deterrence, lower estimator MSE can depress discounted welfare, and long filter memory induces Hopf cycles under shrinkage or long-horizon drift ($\tau_f\ge 168.4$) once regulator payoffs couple endogenously to dynamic fines.
+
+\paragraph{Co-Optimize Detection Thresholds and Enforcement Instruments}
+Fixing detector thresholds at a clean-data $1\%$ FPR ignores how removal attacks shift false-violation liability ($\beta_w$) onto compliant platforms. Co-optimizing $(\tau_{\mathrm{det}},\xi,F_{w0},k_w)$ along the empirical ROC frontier reconciles statutory fine, monitoring-budget, and due-process caps while delivering $+4.52$ to $+7.25$ units of in-sample welfare gain over fixed-$1\%$ FPR rules.
+
+\subsection{Scope Conditions and Future Directions}
+Four scope boundaries qualify these findings:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+    \item \textbf{Dynamical domains:} Our 5D Hurwitz stability results hold within the additive invariant manifold $\mathcal{I}=\{D=0\}$ (while full 6D dynamics remain transversely neutral whenever $\varepsilon_{\mathrm{int}}=0$), and Proposition~\ref{prop:struct1_lockin}'s $12.99\%$ trapping basin is established relative to the 2D invariant face $(w=1,x_c=0,y=0)$ rather than the full 5D state space.
+    \item \textbf{Empirical scope and in-sample calibration:} Our detector scores come from laboratory stress tests across $416$ prompts (\texttt{Qwen2.5-0.5B-Instruct}) and $1{,}500$ natural photographs (\texttt{Flowers102}) rather than commercial frontier LLMs, production diffusion generators, or field regulatory audits. Moreover, joint-ROC policy gains are in-sample calibrations with conditional Monte Carlo CIs, so production deployment requires out-of-sample re-calibration on target media pipelines and field validation.
+    \item \textbf{Normalized cost and welfare weights:} Institutional costs, statutory caps, and welfare weights $(\lambda_w=2.6,\mu_{\mathrm{fp}}=0.48/0.65)$ represent normalized scenarios; as our $13$-specification sensitivity sweep confirms, estimator MSE--welfare divergence is a property of our feedback rule and loss structure that reverses under extreme preferences ($\lambda_w=0.65$ or $\mu_{\mathrm{fp}}=4.0\times$).
+    \item \textbf{Static vs.\ sequential acquisition:} Theorem~\ref{thm:minimal_budget} solves continuous-sample fixed-fine budgets rather than a global dynamic optimal control problem; extending minimax-optimal sequential acquisition to full 6D stochastic delay games with endogenous threshold adaptation remains an important direction for future work.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper demonstrates that durable AIGC watermarking and copyright governance cannot be achieved by pairing static statutory fines with standalone technical detectors. By integrating four-population evolutionary dynamics, finite-sample two-phase statistical efficiency theory, and closed-loop feedback control---and calibrating the resulting framework to $40{,}992$ laboratory text and natural-image detector evaluations---we show how enforcement fails whenever incentives, estimation, and control are designed separately. Resilient compliance under removal attacks and auditor collusion requires treating detector thresholds, verification technology, minimum audit-information budgets, and penalty filters as a single coupled regulatory design problem.
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Ziheng Gong:} Conceptualization, Methodology, Formal analysis, Software, Validation, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Declaration of Competing Interest}
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data and Code Availability}
+Analytical derivations, empirical watermark score arrays ($40{,}992$ repeated text and image evaluations across $1{,}916$ base items), GPU It\^o logit-SDE simulation routines, cluster-bootstrap/minimax checks, welfare-robustness replay scripts, and plotting scripts are publicly available at \url{https://github.com/abbccdd/aigc-watermarking-evolutionary-game} (pinned release tag \texttt{v2.3.0}). Symbolic checks used SymPy~1.14.0, convex programs used SciPy~1.17.1, and double-precision (\texttt{float64}) stochastic simulations ran in PyTorch~2.11.0+cu128 (Python~3.11) on an NVIDIA RTX~5060~Ti GPU under fixed pseudo-random seed~42.
+
+\appendix
+\section{Supplemental Theoretical Proofs}
+\label{app:proofs}
+
+\subsection{\texorpdfstring{Proofs of Lemma~\ref{lem:c0_e1}, Theorem~\ref{thm:e2_frontier}, Theorem~\ref{thm:t1_wedge}, and Proposition~\ref{prop:struct1_lockin}}{Proofs of Lemma 1, Theorem 1, Theorem 2, and Proposition 1}}
+
+\noindent\textbf{Proof of Lemma~\ref{lem:c0_e1}.}
+Differentiating $x_w=p_{10}+p_{11}$ and $x_c=p_{01}+p_{11}$ under $\dot{p}_{ab}=p_{ab}(U_{ab}-\bar{U}_p)$, with $U_{11}=U_{00}+\Delta U_w^{\mathrm{marg}}+\Delta U_c^{\mathrm{marg}}+\varepsilon_{\mathrm{int}}$ and $\bar{U}_p=U_{00}+x_w \Delta U_w^{\mathrm{marg}}+x_c \Delta U_c^{\mathrm{marg}}+\varepsilon_{\mathrm{int}}p_{11}$, yields Eqs.~\eqref{eq:marginal_exact}--\eqref{eq:d_dot}.
+
+\emph{Manifold invariance:} Setting $D=0$ gives $\dot{D}|_{D=0}=\varepsilon_{\mathrm{int}}x_w(1-x_w)x_c(1-x_c)$, which vanishes identically on $\mathrm{int}(\mathcal{I})=\{D=0,x_w,x_c\in(0,1)\}$ iff $\varepsilon_{\mathrm{int}}\equiv 0$ on $\mathrm{int}(\mathcal{I})$ (on boundary faces $x_w\in\{0,1\}$ or $x_c\in\{0,1\}$, the factor $x_w(1-x_w)x_c(1-x_c)$ is already zero).
+
+\emph{Cross-odds and constant payoffs:} Direct differentiation gives $d\ln Q/dt=U_{11}+U_{00}-U_{10}-U_{01}=\varepsilon_{\mathrm{int}}$. When $\kappa_{wc}>\Phi_{wc}=0$, $Q(t)=Q(0)e^{-\kappa_{wc}t}\to 0$, and $p_{11}(t)-\max(0,x_w(t)+x_c(t)-1)=\min(p_{11},p_{00})\le\sqrt{p_{11}p_{00}}=\sqrt{Q p_{10}p_{01}}\to 0$ establishes Fr\'echet--Hoeffding polarization. Under constant payoffs, $p_{ab}(t)=p_{ab}(0)e^{U_{ab}t}/\sum_{c,d}p_{cd}(0)e^{U_{cd}t}$, so $p_{11}\to 1$ from any $\mathbf{p}(0)\in\mathrm{int}(\Delta_3)$ iff $U_{11}>\max(U_{00},U_{10},U_{01})$ (if $p_{11}(0)=0$, that boundary face remains invariant).
+
+\medskip
+\noindent\textbf{Proof of Theorem~\ref{thm:e2_frontier}.}
+Since $C_{\mathrm{eff}}>0$, $\Delta F_w\ge C_{\mathrm{eff}}$ forces $\Delta>0$ and $F_w\ge C_{\mathrm{eff}}/\Delta$. When $\tilde{\beta}_w>0$, intersecting $[C_{\mathrm{eff}}/\Delta,\infty)$ with $[F_{\min},F_{\max}]$ and $[0,\bar{L}_{\mathrm{fp}}/\tilde{\beta}_w]$ gives Eq.~\eqref{eq:e2_interval}, which is equivalent to (i)--(iii). When $\tilde{\beta}_w=0$ ($\beta_w=0$ with $\tilde{\alpha}_w>0$, or $e=0$ under Structure~II), the due-process cap $\tilde{\beta}_w F_w\le\bar{L}_{\mathrm{fp}}$ is vacuous and admissibility simplifies to $\tilde{\alpha}_w F_{\max}\ge C_w$ (infeasible whenever $q_w=0$ or $\alpha_w=0$).
+
+\emph{Structure~I:} Here $\Delta=(\alpha_w-\beta_w)q_w$, $\tilde{\beta}_w=\beta_w q_w>0$, and $C_{\mathrm{eff}}=C_w+\beta_w q_w c_{\mathrm{app},w}$. At $c_{\mathrm{app},w}=0$, conditions (i)--(iii) isolate $q_w\in[C_w/((\alpha_w-\beta_w)F_{\max}),\bar{L}_{\mathrm{fp}}/(\beta_w F_{\min})]$ (interpreted as $+\infty$ at $F_{\min}=0$). For $c_{\mathrm{app},w}>0$, (i) rearranges to $\beta_w q_w c_{\mathrm{app},w}\le (\alpha_w/\beta_w-1)\bar{L}_{\mathrm{fp}}-C_w$ and (ii) to $[(\alpha_w-\beta_w)F_{\max}-\beta_w c_{\mathrm{app},w}]q_w\ge C_w$, proving Eq.~\eqref{eq:e2_struct1_appeal}.
+
+\emph{Structure~II:} With $\alpha_w>0$, combining $F_{\min}\le U$ and $C_{\mathrm{eff}}/(\alpha_w q_w-\beta_w e)\le U$ yields $q_w\ge q_{\min}^{\mathrm{II}}$ and Eq.~\eqref{eq:xi_min} when $w h_w>0$, or $e(1-h_w)\ge q_{\min}^{\mathrm{II}}$ when $w h_w=0$.
+
+\medskip
+\noindent\textbf{Proof of Theorem~\ref{thm:t1_wedge}.}
+Linearizing Eqs.~\eqref{eq:6d_replicator}--\eqref{eq:three_party_diffs} on the 5D reduction ($D=0,\varepsilon_{\mathrm{int}}=0$) at an unsaturated interior equilibrium $\mathbf{s}^*$ adds the rank-one perturbation $k_w \mathbf{g}\nabla v^\top$, where $\nabla v=(0,v_x,0,0,v_z)^\top$ and $\mathbf{g}_i=B_i\partial\Delta U_i/\partial F_w$. The matrix determinant lemma, $\det(\lambda I-J_0-k_w \mathbf{g}\nabla v^\top)=\det(\lambda I-J_0)(1-k_w\nabla v^\top(\lambda I-J_0)^{-1}\mathbf{g})$, yields $P_5(\lambda;k_w)$. Strict 5D Hurwitz stability within $\mathcal{I}=\{D=0\}$ requires all five leading principal minors $\det H_j>0$ ($j=1,\dots,5$) of the Hurwitz matrix $H$ of $P_5(\lambda;k_w)$, whereas full 6D interior equilibria retain a zero transverse eigenvalue under $\varepsilon_{\mathrm{int}}\equiv 0$ by Lemma~\ref{lem:c0_e1}.
+
+On the 3D $\{x_c=0,y=0\}$ face under constant $G_a$, $c_{\mathrm{app},w}=0$, and $w$-independent $F_w^{\mathrm{obs}}$ (Eq.~\eqref{eq:f_obs}), differentiating Eq.~\eqref{eq:three_party_diffs} gives $\partial\Delta U_w/\partial w\equiv 0$ and $\partial\Delta U_z/\partial z\equiv 0$, so $j_{ww}=j_{zz}=0$ holds identically. Restricting to the 2D $(x_w,z)$ face ($B_s=s^*(1-s^*)$, $\Delta_z=\alpha_w\eta_w(e-w\xi)$, $v_z=\alpha_w\eta_w(1-x_w^*)$, $\kappa_{zx}=\partial_{x_w}\Delta U_z$),
+\[
+J_2^{\mathrm{obs}} = \begin{pmatrix} B_x \Delta k_w v_x & B_x (F_{w0}\Delta_z + \Delta k_w v_z) \\ B_z \kappa_{zx} & 0 \end{pmatrix}.
+\]
+Inside Eq.~\eqref{eq:wedge} ($v_x>0$), $\mathrm{tr}\,J_2^{\mathrm{obs}}=B_x\Delta k_w v_x>0$ forces instability for all $k_w>0$ (and likewise $c_1=-\mathrm{tr}\,J_3^{\mathrm{obs}}<0$ on the 3D face). Under true-state feedback, $\mathrm{tr}\,J_2^{\mathrm{true}}=-B_x\Delta k_w<0$, giving Hurwitz stability whenever $\det J_2^{\mathrm{true}}=-B_x B_z \kappa_{zx} F_{w0}\Delta_z>0$.
+
+\medskip
+\noindent\textbf{Proof of Proposition~\ref{prop:struct1_lockin}.}
+Under Structure~I ($\Delta(z)=(\alpha_w-\beta_w)(1-h_w+\xi h_w)$), set $\alpha_w=0.8$, $\beta_w=0.2$, $\eta_w=0.8$, $\xi=0.5$, $F_{w0}=k_w=4$, $C_w=1.4$, and anchor $(1,1)$, so $\hat{v}_w(1,1)=\beta_w=0.2$.
+
+\emph{True-state feedback:} Everywhere on $[0,1]^2$, $F_w^{\mathrm{true}}=4+4(1-x_w)\ge 4$ and $\Delta(z)=0.36+0.24z\ge 0.36$, giving $\Delta(z)F_w^{\mathrm{true}}-C_w\ge 0.04>0$. Every strictly interior trajectory in $(0,1)^2$ therefore moves monotonically to $x_w\to 1$, whereupon $\dot{z}=z(1-z)(x_w-0.5)$ drives $z\to 1$. Hence all $10{,}201$ points on $\mathcal{G}_{101}^{\mathrm{int}}\subset(0,1)^2$ converge to $(1,1)$, whereas on the closed grid $\{i/100\}^2$, the $201$ boundary states on $\{x_w=0\}\cup\{z=0\}$ stay on those invariant axes and the remaining $10{,}000/10{,}201\approx 98.03\%$ converge to $(1,1)$.
+
+\emph{Report feedback:} Under $F_w^{\mathrm{obs}}=\mathrm{clip}(4+4[\hat{v}_w(x_w,z)-0.2],0,8)$, the Jacobian at any corner $(x_w,z)\in\{0,1\}^2$ is diagonal with entries $(1-2x_w)(\Delta(z)F_w^{\mathrm{obs}}-C_w)$ and $(1-2z)(x_w-0.5)$. At the low-compliance corner $(0,0)$, $h_w=0.8$, $\Delta(0)=0.36$, $\hat{v}_w(0,0)=0.16$, and $F_w^{\mathrm{obs}}(0,0)=3.84$, yielding eigenvalues $\lambda=(0.36\times 3.84 - 1.4,\, -0.5)=(-0.0176,-0.5)$ (locally asymptotically stable). At the high-compliance corner $(1,1)$, $h_w=0$, $\Delta(1)=0.60$, $\hat{v}_w(1,1)=0.20$, and $F_w^{\mathrm{obs}}(1,1)=4.0$, yielding $\lambda=(-(0.60\times 4.0 - 1.4),\, -(1-0.5))=(-1.0,-0.5)$ (also locally asymptotically stable). Solving $\Delta U_z=0$ and $\Delta(z)F_w^{\mathrm{obs}}(0.5,z)=1.4$ on $(0,1)^2$ yields the unique interior equilibrium $(0.5, 0.070882)$, whose Jacobian has opposite-sign real eigenvalues $\lambda\approx(-0.1886, +0.1305)$, confirming a hyperbolic saddle separating the two boundary sinks. Finally, inside $R=[0,0.49]\times[0,0.005]$ we have $h_w=0.8(1-z)\in[0.796,0.8]$, $\Delta(z)\le 0.3612$, and $\hat{v}_w(x_w,z)\le 0.1632$. Thus $F_w^{\mathrm{obs}}\le 3.8528$ and $\Delta(z)F_w^{\mathrm{obs}}-C_w\le -0.0083<0$ throughout $R$, while $\Delta U_z=x_w-0.5\le -0.01<0$. Because $\{x_w=0\}$ and $\{z=0\}$ are invariant and the vector field points strictly inward along $\{x_w=0.49\}$ and $\{z=0.005\}$, $R$ is positively invariant and all interior orbits in $R$ converge monotonically to $(0,0)$.
+
+\subsection{\texorpdfstring{Proofs of Theorems~\ref{thm:t2_variance}, \ref{thm:crlb_wor}, \ref{thm:minimal_budget}, \ref{thm:nested_switching}, and~\ref{thm:filter_hopf}, and Section~\ref{sec:resources} Minimax Bounds}{Proofs of Theorems 3, 4, 5, 6, and 7, and Section 4 Minimax Bounds}}
+\noindent\textbf{Proof of Theorem~\ref{thm:t2_variance}.} Under \textsc{R-Signal}, $\tilde{S}_i=1$ w.p.\ $p_R$, $1/p_{\mathrm{rev}}$ w.p.\ $p_{\mathrm{rev}}\,p_{\mathrm{sup}}$, and $0$ otherwise, giving $\mathbb{E}[\tilde{S}_i]=p_S$, $\mathrm{Var}(\tilde{S}_i)=p_S(1-p_S)+(p_{\mathrm{rev}}^{-1}-1)p_{\mathrm{sup}}$, and $\mathrm{Cov}(\tilde{S}_i,R_i)=p_R(1-p_S)$. Solving $\mathrm{Var}(\hat{u}_w^{\mathrm{HT}}\mid w,x_w,z)\le V$ is equivalent to $(w\xi) K_{\mathrm{var}}(\mathbf{s}) \ge p_{\mathrm{sup}}$, requiring $K_{\mathrm{var}}(\mathbf{s})>0$ and $\xi \ge p_{\mathrm{sup}}/[w K_{\mathrm{var}}(\mathbf{s})]\in(0,1]$ when $p_{\mathrm{sup}}>0$, or $p_S(1-p_S)/[N(\alpha_w-\beta_w)^2]\le V$ when $p_{\mathrm{sup}}=0$; differentiating MSE yields $\lambda^*(\mathbf{s})$.
+
+\medskip
+\noindent\textbf{Proof of Theorem~\ref{thm:crlb_wor}.}
+In the orthogonal coordinates $(p_R,\theta_{\mathrm{sup}})$, $p_S=p_R+(1-p_R)\theta_{\mathrm{sup}}$ and the multinomial likelihood factorizes into binomials for $N_1\mid p_R$, $M\mid (L,p_{\mathrm{rev}})$ (free of $(u,h_w)$), and $N_2\mid (M,\theta_{\mathrm{sup}})$, giving $I_{p_R,\theta_{\mathrm{sup}}}=N\,\mathrm{diag}\big(\frac{1}{p_R(1-p_R)},\frac{p_{\mathrm{rev}}(1-p_R)}{\theta_{\mathrm{sup}}(1-\theta_{\mathrm{sup}})}\big)$. Since $\nabla_{(p_R,\theta_{\mathrm{sup}})} p_S = (1-\theta_{\mathrm{sup}}, 1-p_R)^\top$ and the Jacobian $\partial(p_R,\theta_{\mathrm{sup}})/\partial(u,h_w)$ is nonsingular ($\det = \delta_{\mathrm{det}}(\partial p_{\mathrm{sup}}/\partial h_w)/(1-p_R)\neq 0$),
+\[
+\nabla p_S^\top I_{p_R,\theta_{\mathrm{sup}}}^{-1} \nabla p_S = \frac{1}{N}\left[p_R(1-p_R)(1-\theta_{\mathrm{sup}})^2 + \frac{(1-p_R)\theta_{\mathrm{sup}}(1-\theta_{\mathrm{sup}})}{p_{\mathrm{rev}}}\right].
+\]
+Substituting $p_R(1-p_R)(1-\theta_{\mathrm{sup}})^2 = \frac{p_R(1-p_S)^2}{1-p_R} = p_S(1-p_S) - p_{\mathrm{sup}}\frac{1-p_S}{1-p_R}$ and $(1-p_R)\theta_{\mathrm{sup}}(1-\theta_{\mathrm{sup}}) = p_{\mathrm{sup}}(1-\theta_{\mathrm{sup}})$ yields Eq.~\eqref{eq:crlb_u}, matching Eq.~\eqref{eq:ht_var} minus $(p_{\mathrm{rev}}^{-1}-1)p_{\mathrm{sup}}^2/[N \delta_{\mathrm{det}}^2(1-p_R)]$.
+
+For finite-sample H\'ajek bias, conditioning on the realized negative-report count $L$ gives $\mathbb{E}[\hat{p}_S^{\mathrm{MLE}}-p_S\mid L] = (1-\frac{L}{N}) + \frac{L}{N}\theta_{\mathrm{sup}} - p_S + \frac{L}{N}(\theta_0-\theta_{\mathrm{sup}})(1-p_{\mathrm{rev}})^L$. Because $\mathbb{E}[L]=N(1-p_R)$ and $p_R+(1-p_R)\theta_{\mathrm{sup}}=p_S$, the first three terms cancel identically under expectation over $L\sim\mathrm{Bin}(N,1-p_R)$, and $\mathbb{E}[L(1-p_{\mathrm{rev}})^L]=N(1-p_R)(1-p_{\mathrm{rev}})[1-p_{\mathrm{rev}}(1-p_R)]^{N-1}$ yields Eq.~\eqref{eq:hajek_bias}. For WOR stratification, applying the law of total variance over $L$ with hypergeometric variance $\mathrm{Var}(K_{\mathrm{rev}}/m\mid L,K_{\mathrm{viol}})=\frac{K_{\mathrm{viol}}(L-K_{\mathrm{viol}})}{L^2}\frac{L-m}{m(L-1)}$ for $L\ge 2$ (and $0$ for $L=1,m=1$) integrated over $K_{\mathrm{viol}}\sim\mathrm{Bin}(L,\theta_{\mathrm{sup}})$ and combined with $\mathrm{Var}(K_{\mathrm{viol}}/L\mid L)=\theta_{\mathrm{sup}}(1-\theta_{\mathrm{sup}})/L$ gives $\mathrm{Var}(\hat{p}_S^{\mathrm{WOR}}\mid L)=\frac{\theta_{\mathrm{sup}}(1-\theta_{\mathrm{sup}})}{N^2}\frac{L^2}{m(L)}$ ($0$ at $L=0$), hence expectation $\frac{\theta_{\mathrm{sup}}(1-\theta_{\mathrm{sup}})}{N^2}\mathbb{E}[L^2/m(L)]$. Multiplying by $\mathbb{E}[m(L)] = p_{\mathrm{eq}}\mathbb{E}[L] = p_{\mathrm{eq}}N(1-p_R)$ and applying Cauchy--Schwarz establishes $\mathrm{Var}(\hat{u}_w^{\mathrm{WOR}})\ge [I_{u,h}^{-1}(p_{\mathrm{eq}})]_{uu}$.
+
+\medskip
+\noindent\textbf{Supplementary finite-sample minimax bounds (Section~\ref{sec:resources}).} Under Structure~II ($p_{\mathrm{sup}}=h_w\alpha_w u$) and \textsc{R-Signal} with Bernoulli penetration review, fix the Section~\ref{sec:resources} benchmark parameters $N=32$, $\alpha_w=0.98$, $\beta_w=0.12$, and $p_{\mathrm{rev}}=0.12$ over $(u,h_w)\in[0,1]\times[0,0.9]$ under squared-error loss $\mathbb{E}[(\hat{u}-u)^2]$. Placing an equal-weight two-point prior $P(\theta=\theta_1)=P(\theta=\theta_2)=\tfrac{1}{2}$ on $\theta_1=(\allowbreak 0.813897,\allowbreak 0.867419)$ and $\theta_2=(\allowbreak 0.202877,\allowbreak 0.900000)$ and summing the exact Bayes risk $\tfrac{1}{2}(u_1-u_2)^2\sum_{\mathbf{n}} L_1(\mathbf{n})L_2(\mathbf{n})/[L_1(\mathbf{n})+L_2(\mathbf{n})]$ over all $\binom{N+3}{3}=6{,}545$ four-category multinomial count vectors gives the finite-sample minimax lower bound $R_{\min}\ge 0.033923$. Conversely, for the linear-shrinkage HT estimator $(1-\omega_{\mathrm{sh}})\hat{u}_w^{\mathrm{HT}}+\omega_{\mathrm{sh}}/2$ at $\omega_{\mathrm{sh}}=0.523008$, variance is strictly increasing in $h_w$ and maximized at $h_w=0.9$; taking the exact quadratic supremum over $u\in[0,1]$ yields the uniform upper bound $R_{\min}\le 0.130752$.
+
+\medskip
+\noindent\textbf{Proof of Theorem~\ref{thm:minimal_budget}.}
+\emph{Part~1 (\textsc{R-Signal}):} Assuming $\beta_w F\le\bar{L}_{\mathrm{fp}}$,
+\begin{align*}
+V B^{\mathrm{S}}(p_{\mathrm{rev}})
+&= (c_b+\omega_0 p_{\mathrm{rev}})(a_{\mathrm{var}}+c_{\mathrm{var}}/p_{\mathrm{rev}}) \\
+&= (\sqrt{c_b a_{\mathrm{var}}}+\sqrt{\omega_0 c_{\mathrm{var}}})^2 + (\sqrt{\omega_0 a_{\mathrm{var}}\,p_{\mathrm{rev}}}-\sqrt{c_b c_{\mathrm{var}}/p_{\mathrm{rev}}})^2.
+\end{align*}
+Writing $K^{\mathrm{S}}(p_{\mathrm{rev}})\equiv(c_b+\omega_0 p_{\mathrm{rev}})\Phi(p_{\mathrm{rev}})=V B^{\mathrm{S}}(p_{\mathrm{rev}})$, we obtain $\Phi''(p_{\mathrm{rev}})=2 c_{\mathrm{var}}/p_{\mathrm{rev}}^3>0$ and $(K^{\mathrm{S}})''(p_{\mathrm{rev}})=2 c_b c_{\mathrm{var}}/p_{\mathrm{rev}}^3>0$, so $(B^{\mathrm{S}})''(p_{\mathrm{rev}})=2 c_b c_{\mathrm{var}}/(V p_{\mathrm{rev}}^3)>0$. Strict convexity on $(0,1]$ implies that $p_{\mathrm{rev}}^*=\mathrm{clip}(\tilde{p},p_{\mathrm{inc}}(F),p_{\max})$ uniquely minimizes $B^{\mathrm{S}}$ on $[p_{\mathrm{inc}}(F),p_{\max}]$, yielding Eq.~\eqref{eq:complete_square}.
+
+\emph{Part~2 (\textsc{R-Truth}):} The due-process cap $\beta_w(1-p_1)F\le\bar{L}_{\mathrm{fp}}$ gives $p_1\ge p_{1,\mathrm{dp}}$. Substituting $m_j=N p_j$ transforms the objective into $c_b N+\omega_0 m_0+\omega_1 m_1$ with linear deterrence, due-process, and box constraints ($0<m_j\le N$) and strictly convex precision constraint $g(N,m_0,m_1)=a_T/N + c_0/m_0 + c_1/m_1\le V$, whose Hessian $\nabla^2 g = \mathrm{diag}(2a_T/N^3,2c_0/m_0^3,2c_1/m_1^3)\succ 0$ on the positive orthant when $a_T,c_0,c_1>0$ (since the remaining constraints are homogeneous of degree one and costs are positive, $g\le V$ binds at any optimum, ensuring a unique global minimizer). Under Slater's condition (failing only at degenerate boundaries such as $a_0+a_1=\kappa_{\mathrm{det}}$ or $p_{1,\mathrm{dp}}=1$), KKT optimality is necessary and sufficient. Dividing Lagrangian stationarity $\partial_{p_j}[B-\mu_{\mathrm{inc}}(a^\top \mathbf{p}_{\mathrm{rev}}-\kappa_{\mathrm{det}})-\mu_{\mathrm{dp}}(p_1-p_{1,\mathrm{dp}})+\sum_k\mu_{k,\mathrm{cap}}(p_k-1)]=0$ by $\Phi(\mathbf{p}_{\mathrm{rev}})/V$ gives
+\[
+\omega_j-\frac{V}{\Phi(\mathbf{p}_{\mathrm{rev}})}\big(\mu_{\mathrm{inc}}a_j+\mu_{\mathrm{dp}}\mathbf{1}_{\{j=1\}}-\mu_{j,\mathrm{cap}}\big)
+= \frac{(c_b+\omega^\top\mathbf{p}_{\mathrm{rev}})c_j}{\Phi(\mathbf{p}_{\mathrm{rev}})p_j^2}>0.
+\]
+On strict interior solutions ($0<p_0^*,p_1^*<1$, so $\mu_{0,\mathrm{cap}}=\mu_{1,\mathrm{cap}}=0$), $\omega_j^{\mathrm{eff}}(\mu)>0$ holds unconditionally and yields Eq.~\eqref{eq:modified_neyman}; if $p_j^*=1$ binds, the positive multiplier $+\frac{V}{\Phi(\mathbf{p}_{\mathrm{rev}}^*)}\mu_{j,\mathrm{cap}}$ prevents extending the unmodified Neyman ratio across capped strata.
+
+\medskip
+\noindent\textbf{Proof of Theorem~\ref{thm:nested_switching}.} Sequentially enforcing incentive/due-process and control-stability/welfare constraints shrinks the admissible domains $\mathcal{F}_{\mathrm{stable}}^m\subseteq\mathcal{F}_{\mathrm{noise}}^m\subseteq\mathcal{F}_{\mathrm{governance}}^m\subseteq\mathcal{F}_{\mathrm{statistical}}^m$, implying the nested budget ordering. In the general coupled conditional local-optimization formulation, where $\mathbf{\Phi}_{\mathrm{sh}}^m(\mathbf{p}_{\mathrm{rev}})$ and $H_\theta^m(\mathbf{p}_{\mathrm{rev}})$ are evaluated at a valid policy-consistent local equilibrium linearization for $(m,\mathbf{p}_{\mathrm{rev}})$, minimizing $K_m(\mathbf{p}_{\mathrm{rev}})/V_{\mathrm{allow}}^m(\mathbf{p}_{\mathrm{rev}})$ over $\{\mathbf{p}_{\mathrm{rev}}\in\mathcal{F}_{\mathrm{gov}}^m : \rho(\mathbf{\Phi}_{\mathrm{sh}}^m(\mathbf{p}_{\mathrm{rev}}))<1,\, V_{\mathrm{allow}}^m(\mathbf{p}_{\mathrm{rev}})>0\}$ yields Eq.~\eqref{eq:coupled_budgets}. Specializing to frozen local dynamics fixes $H_\theta^m(\mathbf{p}_{\mathrm{rev}})\equiv H_\theta$ with $\rho(\mathbf{\Phi}_{\mathrm{sh}})<1$, simplifying $B_{\min}^{m,\mathrm{noise}}=K_{\mathrm{gov}}^m/V_{\mathrm{eff}}(\theta)$ ($V_{\mathrm{eff}}(\theta)=\min(V,\bar{V}_c/H_\theta)=\widetilde{V}_c/H_\theta$).
+
+For \textsc{R-Truth} under frozen local dynamics with $q_0>0$ and $\widetilde{p}_{1,w}\in(p_{1,\mathrm{dp}},1)$, define the welfare-ceiling variance $V_w(p_1)\equiv[\ell_{\mathrm{fp}}/(q_0(1-p_1))-F^2]/(k_w^2 H_\theta)$. Note that $V_w(p_1)$ increases strictly on $[0,1)$, with $V_w(\widetilde{p}_{1,w})=\widetilde{V}_c/H_\theta$ and $V_w(1-\ell_{\mathrm{fp}}/(q_0 F^2))=0$. On $(p_{1,\min},\widetilde{p}_{1,w})$ we have $0<V_w(p_1)<\widetilde{V}_c/H_\theta$, so $V_{\mathrm{allow}}^{\mathrm{T}}(p_1)=V_w(p_1)$ and the welfare constraint is strictly active. Writing $\ell_{\mathrm{fp}}/[q_0(1-p_1)]=F^2+k_w^2(\widetilde{V}_c-\delta_w(p_1))$ with $\delta_w(p_1)\in(0,\widetilde{V}_c)$ yields
+\[
+\frac{d}{dp_1}\ln V_w(p_1)=\frac{1}{1-p_1}\left(1+\frac{F^2}{k_w^2(\widetilde{V}_c-\delta_w(p_1))}\right)>\frac{F^2}{k_w^2\widetilde{V}_c}.
+\]
+Meanwhile, for fixed $p_1$ and any feasible $p_0\in(0,1]$, define $K_{\mathrm{T}}(p_0,p_1)\equiv(c_b+\omega_0 p_0+\omega_1 p_1)(a_T+c_0/p_0+c_1/p_1)$ and $K^*(p_1)\equiv\min_{p_0\in[p_{0,\mathrm{low}}(p_1),1]} K_{\mathrm{T}}(p_0,p_1)$, where $p_{0,\mathrm{low}}(p_1)=\max(0,(\kappa_{\mathrm{det}}-a_1 p_1)/a_0)$ is nonincreasing in $p_1$. At any optimal $p_0$, the directional envelope derivative satisfies
+\[
+D_+ \ln K^*(p_1)\le \partial_{p_1}\ln K_{\mathrm{T}}(p_0,p_1)=\frac{\omega_1}{c_b+\omega_0 p_0+\omega_1 p_1}-\frac{c_1/p_1^2}{a_T+c_0/p_0+c_1/p_1}<\frac{\omega_1}{c_b+\omega_1 p_{1,\min}}.
+\]
+Combining the two bounds under Eq.~\eqref{eq:th6_sufficient} gives $D_+\ln(K^*(p_1)/V_{\mathrm{allow}}^{\mathrm{T}}(p_1))<\frac{\omega_1}{c_b+\omega_1 p_{1,\min}}-\frac{F^2}{k_w^2\widetilde{V}_c}\le 0$ throughout $(p_{1,\min},\widetilde{p}_{1,w})$, so the minimal budget decreases strictly across the welfare-active interval. On $[\widetilde{p}_{1,w},1]$, $V_{\mathrm{allow}}^{\mathrm{T}}(p_1)=\widetilde{V}_c/H_\theta$ is constant (the precision/control-active interval), forcing every global minimizer to satisfy $p_1^*\ge \max(p_{1,\mathrm{dp}},\widetilde{p}_{1,w})$.
+
+In the degenerate cases, $(1-p_1)q_0=0$ at $p_1=1$ makes the welfare constraint inactive; at $k_w=0$, $V_w$ drops out and feasibility reduces to $p_1\ge 1-\ell_{\mathrm{fp}}/(q_0 F^2)$; and at $q_0=0$, the welfare constraint vanishes globally. Under frozen local dynamics with $H_{\mathrm{wf}} = P_{\delta\delta}+\frac{2F}{x^* k_w}P_{x\delta}>0$ from Eq.~\eqref{eq:welfare_cov_expansion}, the control-variance constraint retains $H_\theta$ and $V_{\mathrm{eff}}(\theta)=\min(V,\bar{V}_c/H_\theta)$, while the second-order welfare branch substitutes $H_{\mathrm{wf}}$. This yields $V_w^{\mathrm{wf}}(p_1)=[\ell_{\mathrm{fp}}/(q_0(1-p_1))-F^2]/(k_w^2 H_{\mathrm{wf}})$, switching threshold $\widetilde{p}_{1,w}^{\,\mathrm{wf}}=1-\ell_{\mathrm{fp}}/[q_0(F^2+k_w^2 H_{\mathrm{wf}} V_{\mathrm{eff}}(\theta))]$, and sufficient condition $\frac{\omega_1}{c_b+\omega_1 p_{1,\min}}\le \frac{F^2}{k_w^2 H_{\mathrm{wf}} V_{\mathrm{eff}}(\theta)}$, under which the piecewise derivative argument carries over unchanged.
+
+\medskip
+\noindent\textbf{Proof of Theorem~\ref{thm:filter_hopf}.}
+Applying Schur complements to $\det\!\begin{psmallmatrix}sI-J_{\mathrm{plant}} & -\mathbf{g} \\ -\boldsymbol{\ell}^\top/\tau_f & s+1/\tau_f\end{psmallmatrix}$ yields Eq.~\eqref{eq:aug_charpoly}.
+
+\emph{Part~1 (3D core face):} Expanding $\det(sI-J_3)$ on $(w,x_w,\delta_{\hat{u}})$ with general regulator penalty coupling $G_w$ gives $P_3(s)=s^3+\tau_f^{-1}s^2+(A_w B_w'+G_x/\tau_f)s+(A_w B_w'+B_w' G_w)/\tau_f$ and $H_2=(G_x-\tau_f B_w' G_w)/\tau_f^2$, which stays strictly positive ($G_x/\tau_f^2>0$) for all $\tau_f>0$ when $G_w=0$.
+
+\emph{Part~2 (shrinkage slice) and Part~3 (4D coupling):} On the $(x_w,z,\delta_{\hat{u}})$ slice for general $\eta_w\in(0,1]$ ($z^*=1-h_w/\eta_w$, $J_{12}=x_w^*(1-x_w^*)F_{w0}\alpha_w\eta_w(1-\xi)$, $v_z=(1-x_w^*)\alpha_w\eta_w$), the linearized Jacobian is
+\[
+J_{\mathrm{slice}} = \begin{pmatrix} 0 & J_{12} & G_x \\ J_{21} & 0 & 0 \\ \psi_x/\tau_f & \psi_z/\tau_f & -1/\tau_f \end{pmatrix}, \qquad
+\psi_x = -(1-\lambda)+\lambda v_x,\quad \psi_z=\lambda v_z,
+\]
+with characteristic polynomial $P(s)=s^3+\tau_f^{-1}s^2+(-J_{12}J_{21}-G_x\psi_x/\tau_f)s-J_{21}(J_{12}+G_x\psi_z)/\tau_f$. Crossing $H_2=G_x(J_{21}\psi_z\tau_f-\psi_x)/\tau_f^2=0$ at $\tau_{\mathrm{crit}}=\psi_x/(J_{21}\psi_z)>0$ yields $P(s)=(s+\tau_f^{-1})(s^2-J_{12}J_{21}-G_x\psi_x/\tau_{\mathrm{crit}})$, which specializes to the unit-ceiling slice at $\eta_w=1$. Finally, on the 4D endogenous system at any Hopf root $H_3=0$ with $c_1,c_3,c_4,H_2>0$, $P_4(s)$ factors as $(s^2+\omega_c^2)(s^2+c_1 s + c_4/\omega_c^2)$ with $\omega_c^2=c_3/c_1>0$, guaranteeing two roots with strictly negative real parts alongside $\pm i\omega_c$.
+
+\subsection{Invariant-Face Lyapunov Stabilization, Cost Paradox, Delay Hopf, and Comparative Statics}
+On $\{x_c=0,y=0,z=1\}$ with $k_w=0$ and fixed $R_{g,w}$, defining $K_m(s)=m\ln(m/s)+(1-m)\ln((1-m)/(1-s))$, the function $H(w,x_w)=b K_{w^*}(w)+a K_{x_w^*}(x_w)$ ($a,b>0$) satisfies $\dot{H}\equiv 0$, while undelayed feedback $-d(w)x_w(1-x_w)(x_w-x_w^*)$ ($d(w)>0$) yields $\dot{H}=-a d(w)(x_w-x_w^*)^2\le 0$ (the 5D prototype within $\mathcal{I}=\{D=0\}$ at $(1/2,3/4,1/3,0,1)$ with $(k_w,k_c)=(4,2)$ has eigenvalues $-0.131613\pm 0.451778i,-0.129135,-0.875,-0.7$ and Lyapunov $P\succ 0$, $\lambda_{\min}=4/7$). Under quadratic surcharges $F_a(w)=F_{a0}+\gamma_a(1-w)^2$, stability over $[1/4,3/4]$ needs $\gamma_a>112/45$, and positive $\gamma_a$ generates up to three internal cost roots. Under delayed logit feedback $\lambda^2+b_0\lambda e^{-\lambda\tau}+c_0=0$, $\partial\tau_c/\partial\beta_w$ switches sign ($-4.61444$ at $w^*=0.12$ vs.\ $+2.77647$ at $w^*=0.50$). Active-branch total derivatives $-G_s^{-1}G_\psi$ at $(1/2,1/4,1/3,0,1)$ give $\partial x_c^*/\partial F_{w0}=-0.5000$ and $\partial x_c^*/\partial\alpha_w=-3.3333$ under S0, flipping to $+4/41\approx +0.0976$ and $-10/123\approx -0.0813$ under S1 ($\delta_w=0.6$).
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the author used Google Gemini and OpenAI ChatGPT to improve English language clarity and readability and assist with LaTeX formatting. After using these tools/services, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references_amc}
+\end{document}
